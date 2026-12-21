@@ -3,7 +3,7 @@
 importScripts('/shared/sw-core.js?v=1');
 
 self.initShellServiceWorker({
-  cacheName: 'family-hub-shell-v10',
+  cacheName: 'family-hub-shell-v11',
   cachePrefix: 'family-hub-shell-',
   allowPrefixes: ['/family/', '/shared/', '/app_family_suite/'],
   denyFamilyPrefix: false,

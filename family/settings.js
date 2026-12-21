@@ -3,7 +3,7 @@ import {
   memberDisplayName, MEMBERS, random, removeMemberPasskey,
   unlockWithContentKey, updateMemberCredentials,
 } from './vault.js?v=1';
-import { accessPath } from './routes.js?v=2';
+import { accessPath } from './routes.js?v=3';
 import { clearSession, readSession } from './session.js?v=2';
 import { fingerprint as archiveFingerprint, readLocalVault, readPublishedVault, saveLocalVault } from './vault-store.js?v=1';
 import {
@@ -11,7 +11,7 @@ import {
   loadFamilyWriteToken, maskWriteToken, saveFamilyWriteToken,
 } from './write-token.js?v=1';
 import { clearFamilyCache, FamilyGitHubStore, getCacheStats } from './family-db.js?v=2';
-import { exportFamilyMarkdown, exportFamilySqlite } from './family-export.js?v=1';
+import { exportFamilyMarkdown, exportFamilySqlite } from './family-export.js?v=2';
 
 const el = (id) => document.getElementById(id);
 const passwordForm = el('change-password');
@@ -61,15 +61,6 @@ function readTabFromUrl() {
 function setActiveTab(tab, { updateUrl = true } = {}) {
   const child = Boolean(session && isChildMember(session.member));
   activeTab = normalizeTab(tab, child);
-
-  document.querySelectorAll('[data-settings-tab]').forEach((btn) => {
-    const key = btn.dataset.settingsTab;
-    const hidden = child && key === 'sync';
-    btn.hidden = hidden;
-    const selected = !hidden && key === activeTab;
-    btn.classList.toggle('active', selected);
-    btn.setAttribute('aria-selected', selected ? 'true' : 'false');
-  });
 
   for (const key of ['account', 'security', 'sync']) {
     const panel = el(`panel-${key}`);
@@ -359,14 +350,6 @@ function evaluatePasskey(id, salt) {
     },
   });
 }
-
-document.querySelectorAll('[data-settings-tab]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    if (!session || busy) return;
-    setActiveTab(btn.dataset.settingsTab, { updateUrl: true });
-    if (activeTab === 'sync') refreshCacheStats();
-  });
-});
 
 el('enroll')?.addEventListener('click', () => {
   run(async (started) => {

@@ -5,28 +5,28 @@
 import { loadSqlJs, parseJsonl, queryRows, sortEvents } from './family-db.js?v=2';
 
 export const EXPORT_DOMAIN_ORDER = Object.freeze([
+  'vault',
   'finance',
   'storage',
   'weather',
-  'wishlist',
   'tasks',
+  'wishlist',
   'journal',
   'health',
-  'vault',
   'orbit',
 ]);
 
 export const EXPORT_DOMAIN_LABELS = Object.freeze({
   all: '全部 9 个模块',
+  vault: 'Vault（证件与银行卡）',
   finance: 'Finance（家庭账本）',
   storage: 'Storage（家庭库存）',
   weather: 'Weather（家庭晴雨表）',
+  tasks: 'Tasks（家庭待办）',
   wishlist: 'Wishlist（心愿单）',
-  tasks: 'Tasks（任务与雷达）',
-  journal: 'Journal（成长日志）',
-  health: 'Health（健康与疫苗）',
-  vault: 'Vault（证照与卡包）',
-  orbit: 'Orbit（升学路线）',
+  journal: 'Journal（家庭日志）',
+  health: 'Health（健康档案与疫苗）',
+  orbit: 'Orbit（双城备份预案）',
 });
 
 const FINANCE_CONFIG_SHARDS = Object.freeze({
@@ -1040,9 +1040,9 @@ function computeFinanceSummary(fin) {
   return { balances, monthly, catMap, accMap, fxMap };
 }
 
-function renderFinanceMarkdown(fin, contents) {
+function renderFinanceMarkdown(fin, contents, secNo = 2) {
   const { balances, monthly, catMap, accMap, fxMap } = computeFinanceSummary(fin);
-  const lines = ['## 1. Finance（家庭账本）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.finance}`, ''];
   const activeBalances = balances.filter((b) => !b.archived);
   const netWorthSgd = activeBalances.reduce((s, b) => s + b.balance_sgd, 0);
   lines.push(`- 活跃账户数：${activeBalances.length}（总账户 ${balances.length}），折合净资产：**SGD ${fmtNum(netWorthSgd)}**`);
@@ -1112,8 +1112,8 @@ function renderFinanceMarkdown(fin, contents) {
   return { section: lines.join('\n'), count: fin.transactions.length };
 }
 
-function renderStorageMarkdown(st) {
-  const lines = ['## 2. Storage（家庭库存）', ''];
+function renderStorageMarkdown(st, secNo = 3) {
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.storage}`, ''];
   const lowItems = st.items.filter((it) => {
     const low = Number(it.low_threshold ?? 1);
     const total = Number(it.stock ?? 0) + Number(it.opened ?? 0);
@@ -1174,10 +1174,10 @@ function renderStorageMarkdown(st) {
   return { section: lines.join('\n').trimEnd(), count: st.items.length };
 }
 
-function renderWeatherMarkdown(events, contents) {
+function renderWeatherMarkdown(events, contents, secNo = 4) {
   const rows = [...(replayEntityBuckets(events, new Set(['weather'])).weather?.values() || [])]
     .sort((a, b) => (b.record_date || '').localeCompare(a.record_date || '') || (b.updated_at || '').localeCompare(a.updated_at || ''));
-  const lines = ['## 3. Weather（家庭晴雨表）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.weather}`, ''];
   if (!rows.length) {
     lines.push('暂无晴雨记录。');
   } else {
@@ -1198,10 +1198,10 @@ function renderWeatherMarkdown(events, contents) {
   return { section: lines.join('\n'), count: rows.length };
 }
 
-function renderWishlistMarkdown(events, contents) {
+function renderWishlistMarkdown(events, contents, secNo = 6) {
   const rows = [...(replayEntityBuckets(events, new Set(['wish'])).wish?.values() || [])]
     .sort((a, b) => (a.status || 'open').localeCompare(b.status || 'open') || (b.updated_at || '').localeCompare(a.updated_at || ''));
-  const lines = ['## 4. Wishlist（心愿单）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.wishlist}`, ''];
   if (!rows.length) {
     lines.push('暂无心愿记录。');
   } else {
@@ -1222,10 +1222,10 @@ function renderWishlistMarkdown(events, contents) {
   return { section: lines.join('\n'), count: rows.length };
 }
 
-function renderTasksMarkdown(events) {
+function renderTasksMarkdown(events, secNo = 5) {
   const rows = [...(replayEntityBuckets(events, new Set(['task'])).task?.values() || [])]
     .sort((a, b) => (a.status === '已完成' ? 1 : 0) - (b.status === '已完成' ? 1 : 0) || (a.target_date || '9999').localeCompare(b.target_date || '9999'));
-  const lines = ['## 5. Tasks（任务与雷达）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.tasks}`, ''];
   if (!rows.length) {
     lines.push('暂无任务记录。');
   } else {
@@ -1247,10 +1247,10 @@ function renderTasksMarkdown(events) {
   return { section: lines.join('\n'), count: rows.length };
 }
 
-function renderJournalMarkdown(events, contents) {
+function renderJournalMarkdown(events, contents, secNo = 7) {
   const rows = [...(replayEntityBuckets(events, new Set(['journal'])).journal?.values() || [])]
     .sort((a, b) => (b.record_date || '').localeCompare(a.record_date || ''));
-  const lines = ['## 6. Journal（成长日志）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.journal}`, ''];
   if (!rows.length) {
     lines.push('暂无日志记录。');
   } else {
@@ -1268,7 +1268,7 @@ function renderJournalMarkdown(events, contents) {
   return { section: lines.join('\n'), count: rows.length };
 }
 
-function renderHealthMarkdown(events, contents) {
+function renderHealthMarkdown(events, contents, secNo = 8) {
   const buckets = replayEntityBuckets(events, new Set(['health_profile', 'measurement', 'medical']));
   const profiles = [...(buckets.health_profile?.values() || [])];
   const measurements = [...(buckets.measurement?.values() || [])]
@@ -1276,7 +1276,7 @@ function renderHealthMarkdown(events, contents) {
   const medical = [...(buckets.medical?.values() || [])]
     .sort((a, b) => (b.record_date || '').localeCompare(a.record_date || ''));
 
-  const lines = ['## 7. Health（健康与疫苗）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.health}`, ''];
   if (profiles.length) {
     lines.push('### 健康档案', '');
     lines.push(makeTable(
@@ -1322,15 +1322,15 @@ function renderHealthMarkdown(events, contents) {
   return { section: lines.join('\n').trimEnd(), count: profiles.length + measurements.length + medical.length };
 }
 
-function renderVaultMarkdown(events, contents) {
+function renderVaultMarkdown(events, contents, secNo = 1) {
   const rows = [...(replayEntityBuckets(events, new Set(['vault_item'])).vault_item?.values() || [])]
     .sort((a, b) => (a.category || '').localeCompare(b.category || '') || (a.expiry_date || '9999').localeCompare(b.expiry_date || '9999'));
-  const lines = ['## 8. Vault（证照与卡包）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.vault}`, ''];
   if (!rows.length) {
-    lines.push('暂无证照或卡包记录。');
+    lines.push('暂无证件或银行卡记录。');
   } else {
     lines.push(makeTable(
-      ['分类', '成员', '名称', '号码', '到期日', '年费/续保日', '机构/银行', '备注'],
+      ['分类', '成员', '名称', '号码', '到期日', '年费日', '机构/银行', '备注'],
       rows.map((r) => [
         r.category || '',
         memberLabel(r.member || 'family', contents),
@@ -1346,19 +1346,19 @@ function renderVaultMarkdown(events, contents) {
   return { section: lines.join('\n'), count: rows.length };
 }
 
-function renderOrbitMarkdown(events) {
+function renderOrbitMarkdown(events, secNo = 9) {
   const buckets = replayEntityBuckets(events, new Set(['education_meta', 'school']));
   const eduEntries = [...(buckets.education_meta?.entries() || [])];
   const schools = [...(buckets.school?.values() || [])];
-  const lines = ['## 9. Orbit（升学路线）', ''];
+  const lines = [`## ${secNo}. ${EXPORT_DOMAIN_LABELS.orbit}`, ''];
   if (eduEntries.length) {
-    lines.push('### 升学路线关键信息', '');
+    lines.push('### 核心现状与底牌', '');
     lines.push(makeTable(
       ['项目', '说明'],
       eduEntries.map(([k, row]) => [k, String(row.value ?? '')]),
     ), '');
   }
-  lines.push('### 目标学校调研', '');
+  lines.push('### 双城备选与保底学校', '');
   if (schools.length) {
     lines.push(makeTable(
       ['城市', '学校名称', '类型', '阶段', '区域', '状态', '备注'],
@@ -1401,26 +1401,28 @@ export async function exportFamilyMarkdown(store, scope = 'all', { contents = nu
 
   const sections = [];
   const counts = {};
-  for (const domain of domains) {
+  for (let idx = 0; idx < domains.length; idx += 1) {
+    const domain = domains[idx];
+    const secNo = idx + 1;
     let res;
     if (domain === 'finance') {
-      res = renderFinanceMarkdown(replayFinance(bundle.data.finance.config, bundle.data.finance.events), contents);
+      res = renderFinanceMarkdown(replayFinance(bundle.data.finance.config, bundle.data.finance.events), contents, secNo);
     } else if (domain === 'storage') {
-      res = renderStorageMarkdown(replayStorage(bundle.data.storage.config, bundle.data.storage.events));
+      res = renderStorageMarkdown(replayStorage(bundle.data.storage.config, bundle.data.storage.events), secNo);
     } else if (domain === 'weather') {
-      res = renderWeatherMarkdown(bundle.data.weather.events, contents);
+      res = renderWeatherMarkdown(bundle.data.weather.events, contents, secNo);
     } else if (domain === 'wishlist') {
-      res = renderWishlistMarkdown(bundle.data.wishlist.events, contents);
+      res = renderWishlistMarkdown(bundle.data.wishlist.events, contents, secNo);
     } else if (domain === 'tasks') {
-      res = renderTasksMarkdown(bundle.data.tasks.events);
+      res = renderTasksMarkdown(bundle.data.tasks.events, secNo);
     } else if (domain === 'journal') {
-      res = renderJournalMarkdown(bundle.data.journal.events, contents);
+      res = renderJournalMarkdown(bundle.data.journal.events, contents, secNo);
     } else if (domain === 'health') {
-      res = renderHealthMarkdown(bundle.data.health.events, contents);
+      res = renderHealthMarkdown(bundle.data.health.events, contents, secNo);
     } else if (domain === 'vault') {
-      res = renderVaultMarkdown(bundle.data.vault.events, contents);
+      res = renderVaultMarkdown(bundle.data.vault.events, contents, secNo);
     } else if (domain === 'orbit') {
-      res = renderOrbitMarkdown(bundle.data.orbit.events);
+      res = renderOrbitMarkdown(bundle.data.orbit.events, secNo);
     }
     if (res) {
       sections.push(res.section);

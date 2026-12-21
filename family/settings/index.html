@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/home.css?v=4">
-  <link rel="stylesheet" href="/family/style.css?v=3">
+  <link rel="stylesheet" href="/family/style.css?v=4">
   <link rel="preload" href="/family/vendor/sql-wasm.wasm" as="fetch" crossorigin>
-  <script type="module" src="/family/settings.js?v=3"></script>
+  <script type="module" src="/family/settings.js?v=4"></script>
 </head>
 <body class="family-theme">
   <main class="outer">
@@ -45,12 +45,6 @@
       <div class="group-header">
         <h2 id="settings-section-title" class="group-label">系统管理</h2>
         <div class="group-rule" aria-hidden="true"></div>
-      </div>
-
-      <div class="settings-tabs" role="tablist" aria-label="系统管理分类">
-        <button class="settings-tab" type="button" role="tab" data-settings-tab="account" aria-selected="true">账号管理</button>
-        <button class="settings-tab" type="button" role="tab" data-settings-tab="security" aria-selected="false">安全设置</button>
-        <button class="settings-tab" type="button" role="tab" data-settings-tab="sync" aria-selected="false">数据同步</button>
       </div>
 
       <div id="panel-account" role="tabpanel">
@@ -150,15 +144,15 @@
               <label class="export-field">导出范围
                 <select id="export-scope">
                   <option value="all">全部 9 个模块（全量备份）</option>
-                  <option value="finance">Finance（家庭账本）</option>
-                  <option value="storage">Storage（家庭库存）</option>
-                  <option value="weather">Weather（家庭晴雨表）</option>
-                  <option value="wishlist">Wishlist（心愿单）</option>
-                  <option value="tasks">Tasks（任务与雷达）</option>
-                  <option value="journal">Journal（成长日志）</option>
-                  <option value="health">Health（健康与疫苗）</option>
-                  <option value="vault">Vault（证照与卡包）</option>
-                  <option value="orbit">Orbit（升学路线）</option>
+                  <option value="vault">Vault · 证件与银行卡</option>
+                  <option value="finance">Finance · 家庭账本</option>
+                  <option value="storage">Storage · 家庭库存</option>
+                  <option value="weather">Weather · 家庭晴雨表</option>
+                  <option value="tasks">Tasks · 家庭待办</option>
+                  <option value="wishlist">Wishlist · 心愿单</option>
+                  <option value="journal">Journal · 家庭日志</option>
+                  <option value="health">Health · 健康档案与疫苗</option>
+                  <option value="orbit">Orbit · 双城备份预案</option>
                 </select>
               </label>
               <div class="actions">

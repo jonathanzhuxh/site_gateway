@@ -43,18 +43,6 @@ body.fam-body {
   padding: 24px 32px calc(48px + env(safe-area-inset-bottom));
 }
 
-.fam-lead {
-  margin: 0 0 16px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--fam-accent-soft);
-  border: 1px solid var(--fam-accent-border);
-  color: var(--fam-text);
-  font-size: 13.5px;
-}
-.fam-link-accent { color: var(--fam-accent); font-weight: 600; text-decoration: none; }
-.fam-link-accent:hover { text-decoration: underline; }
-
 .fam-section { margin-bottom: 24px; }
 .fam-section-title {
   margin: 0 0 12px;
@@ -91,25 +79,6 @@ body.fam-body {
   font-variant-numeric: tabular-nums;
 }
 .fam-kpi-sub { margin-top: 4px; font-size: 12px; color: var(--fam-muted); }
-
-.fam-chart-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
-}
-@media (max-width: 820px) {
-  .fam-chart-grid { grid-template-columns: 1fr; }
-}
-.fam-chart-card {
-  padding: 16px;
-  background: var(--fam-surface);
-  border: 1px solid var(--fam-border);
-  border-radius: var(--fam-radius);
-  box-shadow: var(--fam-shadow-sm);
-  overflow-x: auto;
-}
-.fam-chart-card svg { width: 100%; height: auto; display: block; }
 
 .fam-toolbar {
   display: flex;
