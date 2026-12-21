@@ -107,21 +107,50 @@ export function saveModuleOrder(member, order) {
   }
 }
 
-export function renderSuiteShellHeader(container, { title, accentText = '', displayName = '', onSync = null, onLock = null, homeHref = '/family/' }) {
+export function renderSuiteShellHeader(container, { title, displayName = '', homeHref = '/family/' }) {
   if (!container) return;
   container.className = 'project-shell-bar';
   container.innerHTML = `
     <div class="project-shell-identity">
-      <a class="project-shell-home project-shell-action" href="${escapeHtml(homeHref)}" title="返回 Family Space" aria-label="返回 Family Space">←</a>
-      <h1 class="project-shell-title">${escapeHtml(title)}${accentText ? ` <b>${escapeHtml(accentText)}</b>` : ''}</h1>
-      ${displayName ? `<span class="project-shell-member">${escapeHtml(displayName)}</span>` : ''}
+      <a class="project-shell-home project-shell-action" href="${escapeHtml(homeHref)}" title="返回 Family Space" aria-label="返回 Family Space">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+      </a>
+      <h1 class="project-shell-title"><b>${escapeHtml(title)}</b></h1>
     </div>
     <div class="project-shell-tools">
-      <span id="suite-sync-status" class="fam-badge">就绪</span>
-      ${onSync ? '<button id="suite-sync-btn" class="project-shell-action" type="button">同步</button>' : ''}
-      ${onLock ? '<button id="suite-lock-btn" class="project-shell-action" type="button">锁定</button>' : ''}
+      ${displayName ? `<span class="project-shell-member">${escapeHtml(displayName)}</span>` : ''}
     </div>
   `;
-  if (onSync) container.querySelector('#suite-sync-btn')?.addEventListener('click', onSync);
-  if (onLock) container.querySelector('#suite-lock-btn')?.addEventListener('click', onLock);
+}
+
+export function renderSettingsTab(container, { moduleName, syncText = '就绪', onSync = null, onLock = null }) {
+  if (!container) return;
+  container.innerHTML = `
+    <div class="fam-list">
+      <div class="fam-row-card">
+        <div class="fam-row-main">
+          <div class="fam-row-title">数据同步（${escapeHtml(moduleName)}）</div>
+          <div class="fam-row-meta"><span>状态：</span><span id="settings-sync-status" class="fam-badge fam-badge-accent">${escapeHtml(syncText)}</span></div>
+        </div>
+        <div class="fam-row-actions">
+          ${onSync ? '<button id="settings-sync-btn" class="fam-btn fam-btn-primary fam-btn-sm" type="button">立即同步</button>' : ''}
+        </div>
+      </div>
+      <div class="fam-row-card">
+        <div class="fam-row-main">
+          <div class="fam-row-title">账户与会话</div>
+          <div class="fam-row-meta"><span>管理成员密码、通行密钥与回写令牌，或立即锁定当前设备</span></div>
+        </div>
+        <div class="fam-row-actions">
+          <a class="fam-btn fam-btn-sm" href="/family/settings/">用户管理</a>
+          ${onLock ? '<button id="settings-lock-btn" class="fam-btn fam-btn-danger fam-btn-sm" type="button">锁定</button>' : ''}
+        </div>
+      </div>
+    </div>
+  `;
+  if (onSync) container.querySelector('#settings-sync-btn')?.addEventListener('click', onSync);
+  if (onLock) container.querySelector('#settings-lock-btn')?.addEventListener('click', onLock);
 }
