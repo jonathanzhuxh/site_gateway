@@ -8,8 +8,6 @@ Disallow: /app_lifewiki/
 Disallow: /app_career_studio/
 Disallow: /app_newspaper/
 Disallow: /project_eps/
-Disallow: /app_family_finance/
-Disallow: /app_family_storage/
-Disallow: /app_little_orbit/
+Disallow: /app_family_suite/
 
 Sitemap: https://jonathanzhuxh.github.io/sitemap.xml
