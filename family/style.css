@@ -60,14 +60,77 @@ body.family-theme::before {
   .family-header-nav { flex-basis: 100%; }
 }
 
-.family-card-grid .proj-card { min-height: 184px; }
+.family-card-grid .proj-card { min-height: 168px; }
 .family-theme .proj-card:hover { border-color: var(--accent-border); }
 .family-theme .proj-card .proj-arrow,
 .family-theme .section-group .group-label { color: var(--accent); }
 
+@media (min-width: 960px) {
+  .family-card-grid.family-module-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.fam-module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+.fam-module-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.45rem 1.5rem 1.15rem;
+  color: inherit;
+  text-decoration: none;
+}
+.fam-module-card .fam-reorder-bar {
+  display: flex;
+  gap: .5rem;
+  padding: 0 1.5rem 1.1rem;
+}
+.fam-order-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.fam-order-head .group-rule { flex: 1; }
+.fam-order-btn {
+  min-height: 36px;
+  padding: .3rem .85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 9999px;
+  background: var(--card);
+  color: var(--accent);
+  font: 600 .8rem/1.2 var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fam-order-btn:hover { background: var(--accent-soft); border-color: var(--accent-border); }
+
+.family-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .9rem;
+}
 @media (min-width: 760px) {
+  .family-kpi-grid { grid-template-columns: repeat(4, 1fr); }
   .settings-grid { grid-template-columns: repeat(2, 1fr); }
 }
+.family-kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.1rem 1.25rem;
+}
+.family-kpi-label { font: 600 .78rem/1.3 var(--font-sans); color: var(--muted); }
+.family-kpi-value {
+  margin-top: .35rem;
+  font: 700 1.35rem/1.2 var(--font-display);
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+.family-kpi-sub { margin-top: .25rem; font-size: .78rem; color: var(--muted); }
 
 .auth-panel, .settings-panel {
   background: var(--card);

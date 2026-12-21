@@ -54,10 +54,10 @@ function renderOverview() {
   wrap.innerHTML = cards
     .map(
       (c) => `
-      <div class="fam-kpi-card">
-        <div class="fam-kpi-label">${escapeHtml(c.label)}</div>
-        <div class="fam-kpi-value">${escapeHtml(c.value)}</div>
-        <div class="fam-kpi-sub">${escapeHtml(c.sub)}</div>
+      <div class="family-kpi-card">
+        <div class="family-kpi-label">${escapeHtml(c.label)}</div>
+        <div class="family-kpi-value">${escapeHtml(c.value)}</div>
+        <div class="family-kpi-sub">${escapeHtml(c.sub)}</div>
       </div>`,
     )
     .join('');
@@ -83,22 +83,28 @@ function renderModules() {
   grid.innerHTML = modules
     .map((m, idx) => {
       const subtitle = child && m.slug === 'finance' ? '我的小小存钱罐' : m.subtitle;
-      const reorderControls = reordering
-        ? `<div class="fam-reorder-bar">
-             <button class="fam-btn fam-btn-sm" type="button" data-move="-1" data-slug="${m.slug}" ${idx === 0 ? 'disabled' : ''}>← 前移</button>
-             <button class="fam-btn fam-btn-sm" type="button" data-move="1" data-slug="${m.slug}" ${idx === modules.length - 1 ? 'disabled' : ''}>后移 →</button>
-           </div>`
-        : '';
-      return `
-        <div class="proj-card fam-module-card ${reordering ? 'is-reordering' : ''}">
-          <a href="${escapeHtml(m.path)}" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;flex:1;">
+      if (!reordering) {
+        return `
+          <a class="proj-card" href="${escapeHtml(m.path)}">
             <div class="proj-body">
               <h3 class="proj-title">${escapeHtml(m.title)}</h3>
               <p class="proj-desc">${escapeHtml(subtitle)}</p>
             </div>
             <div class="proj-footer"><span class="proj-fullname">打开 ${escapeHtml(m.title)}</span><span class="proj-arrow" aria-hidden="true">→</span></div>
+          </a>`;
+      }
+      return `
+        <div class="proj-card fam-module-card is-reordering">
+          <a class="fam-module-link" href="${escapeHtml(m.path)}">
+            <div class="proj-body">
+              <h3 class="proj-title">${escapeHtml(m.title)}</h3>
+              <p class="proj-desc">${escapeHtml(subtitle)}</p>
+            </div>
           </a>
-          ${reorderControls}
+          <div class="fam-reorder-bar">
+            <button class="fam-order-btn" type="button" data-move="-1" data-slug="${m.slug}" ${idx === 0 ? 'disabled' : ''}>← 前移</button>
+            <button class="fam-order-btn" type="button" data-move="1" data-slug="${m.slug}" ${idx === modules.length - 1 ? 'disabled' : ''}>后移 →</button>
+          </div>
         </div>`;
     })
     .join('');
