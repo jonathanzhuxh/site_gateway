@@ -12,6 +12,12 @@ export const FAMILY_MODULES = Object.freeze([
   { slug: 'orbit', title: 'Orbit', subtitle: '升学路线与疫苗决策看板', path: '/app_family_suite/orbit/', childAllowed: false },
 ]);
 
+export const FAMILY_SYSTEM_CARDS = Object.freeze([
+  { slug: 'account', title: '账号管理', subtitle: '修改登录密码与家庭成员账号', path: '/family/settings/?tab=account', childAllowed: true },
+  { slug: 'security', title: '安全设置', subtitle: '通行密钥、加密档案与设备锁定', path: '/family/settings/?tab=security', childAllowed: true },
+  { slug: 'sync', title: '数据同步', subtitle: '回写令牌、同步缓存与全量备份导出', path: '/family/settings/?tab=sync', childAllowed: false },
+]);
+
 export const FAMILY_APPS = new Map(FAMILY_MODULES.map((m) => [m.slug, m.path]));
 
 // Legacy route aliases for backward compatibility

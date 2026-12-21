@@ -81,33 +81,7 @@ export function closeDialog(dialog) {
   }
 }
 
-const ORDER_KEY_PREFIX = 'family-module-order-v1:';
-
-export function loadModuleOrder(member, modules) {
-  const fallback = modules.map((m) => m.slug);
-  try {
-    const raw = JSON.parse(localStorage.getItem(`${ORDER_KEY_PREFIX}${member}`) || '[]');
-    if (!Array.isArray(raw)) return fallback;
-    const valid = raw.filter((s) => fallback.includes(s));
-    for (const s of fallback) {
-      if (!valid.includes(s)) valid.push(s);
-    }
-    return valid;
-  } catch {
-    return fallback;
-  }
-}
-
-export function saveModuleOrder(member, order) {
-  try {
-    localStorage.setItem(`${ORDER_KEY_PREFIX}${member}`, JSON.stringify(order));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export function renderSuiteShellHeader(container, { title, displayName = '', homeHref = '/family/' }) {
+export function renderSuiteShellHeader(container, { title, displayName = '', homeHref = '/family/', onSync = null }) {
   if (!container) return;
   container.className = 'project-shell-bar';
   container.innerHTML = `
@@ -121,36 +95,43 @@ export function renderSuiteShellHeader(container, { title, displayName = '', hom
       <h1 class="project-shell-title"><b>${escapeHtml(title)}</b></h1>
     </div>
     <div class="project-shell-tools">
+      <button id="suite-sync-btn" class="project-shell-sync" type="button" data-state="idle" title="同步状态：就绪 · 点击立即同步" aria-label="同步数据">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+          <path d="M16 16h5v5"/>
+        </svg>
+      </button>
       ${displayName ? `<span class="project-shell-member">${escapeHtml(displayName)}</span>` : ''}
     </div>
   `;
+  if (typeof onSync === 'function') {
+    container.querySelector('#suite-sync-btn')?.addEventListener('click', onSync);
+  }
 }
 
-export function renderSettingsTab(container, { moduleName, syncText = '就绪', onSync = null, onLock = null }) {
-  if (!container) return;
-  container.innerHTML = `
-    <div class="fam-list">
-      <div class="fam-row-card">
-        <div class="fam-row-main">
-          <div class="fam-row-title">数据同步（${escapeHtml(moduleName)}）</div>
-          <div class="fam-row-meta"><span>状态：</span><span id="settings-sync-status" class="fam-badge fam-badge-accent">${escapeHtml(syncText)}</span></div>
-        </div>
-        <div class="fam-row-actions">
-          ${onSync ? '<button id="settings-sync-btn" class="fam-btn fam-btn-primary fam-btn-sm" type="button">立即同步</button>' : ''}
-        </div>
-      </div>
-      <div class="fam-row-card">
-        <div class="fam-row-main">
-          <div class="fam-row-title">账户与会话</div>
-          <div class="fam-row-meta"><span>管理成员密码、通行密钥与回写令牌，或立即锁定当前设备</span></div>
-        </div>
-        <div class="fam-row-actions">
-          <a class="fam-btn fam-btn-sm" href="/family/settings/">用户管理</a>
-          ${onLock ? '<button id="settings-lock-btn" class="fam-btn fam-btn-danger fam-btn-sm" type="button">锁定</button>' : ''}
-        </div>
-      </div>
-    </div>
-  `;
-  if (onSync) container.querySelector('#settings-sync-btn')?.addEventListener('click', onSync);
-  if (onLock) container.querySelector('#settings-lock-btn')?.addEventListener('click', onLock);
+export function updateShellSyncButton(target = 'suite-sync-btn', kind = 'idle', text = '') {
+  const btn = typeof target === 'string' ? document.getElementById(target) : target;
+  if (!btn) return;
+  const state = ['idle', 'ok', 'syncing', 'error'].includes(kind) ? kind : 'idle';
+  btn.dataset.state = state;
+  if (state === 'syncing') {
+    btn.setAttribute('aria-busy', 'true');
+  } else {
+    btn.removeAttribute('aria-busy');
+  }
+  const cleanText = String(text || '').trim();
+  let title;
+  if (state === 'syncing') {
+    title = cleanText || '同步中…';
+  } else if (state === 'error') {
+    title = cleanText ? `${cleanText} · 点击重试` : '同步失败 · 点击重试';
+  } else if (state === 'ok') {
+    title = cleanText ? `${cleanText} · 点击立即同步` : '已同步 · 点击立即同步';
+  } else {
+    title = cleanText ? `${cleanText} · 点击立即同步` : '同步状态：就绪 · 点击立即同步';
+  }
+  btn.title = title;
+  btn.setAttribute('aria-label', title);
 }

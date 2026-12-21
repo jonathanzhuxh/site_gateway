@@ -3,13 +3,15 @@ import {
   memberDisplayName, MEMBERS, random, removeMemberPasskey,
   unlockWithContentKey, updateMemberCredentials,
 } from './vault.js?v=1';
-import { accessPath } from './routes.js?v=1';
+import { accessPath } from './routes.js?v=2';
 import { clearSession, readSession } from './session.js?v=2';
 import { fingerprint as archiveFingerprint, readLocalVault, readPublishedVault, saveLocalVault } from './vault-store.js?v=1';
 import {
   clearFamilyWriteToken, deriveFamilyTokenKey, downloadJson,
   loadFamilyWriteToken, maskWriteToken, saveFamilyWriteToken,
 } from './write-token.js?v=1';
+import { clearFamilyCache, FamilyGitHubStore, getCacheStats } from './family-db.js?v=2';
+import { exportFamilyMarkdown, exportFamilySqlite } from './family-export.js?v=1';
 
 const el = (id) => document.getElementById(id);
 const passwordForm = el('change-password');
@@ -17,12 +19,20 @@ const partnerForm = el('partner-form');
 const writeTokenForm = el('write-token-form');
 const canUsePasskey = Boolean(window.PublicKeyCredential && navigator.credentials);
 
+const TAB_LABELS = Object.freeze({
+  account: '账号管理',
+  security: '安全设置',
+  sync: '数据同步',
+});
+
 let vault = null;
 let publishedVault = null;
 let vaultBase = null;
 let checkingPublication = false;
 let session = null;
 let sessionPersistent = false;
+let sessionExpires = 0;
+let activeTab = 'account';
 let writeTokenKey = null;
 let activeWriteToken = '';
 let writeTokenSource = '';
@@ -32,6 +42,54 @@ let pendingPasskey = null;
 let ready = false;
 let busy = false;
 let generation = 0;
+
+function normalizeTab(rawTab, child = false) {
+  const valid = ['account', 'security', 'sync'].includes(rawTab) ? rawTab : 'account';
+  if (child && valid === 'sync') return 'account';
+  return valid;
+}
+
+function readTabFromUrl() {
+  try {
+    const params = new URLSearchParams(location.search);
+    return params.get('tab') || 'account';
+  } catch {
+    return 'account';
+  }
+}
+
+function setActiveTab(tab, { updateUrl = true } = {}) {
+  const child = Boolean(session && isChildMember(session.member));
+  activeTab = normalizeTab(tab, child);
+
+  document.querySelectorAll('[data-settings-tab]').forEach((btn) => {
+    const key = btn.dataset.settingsTab;
+    const hidden = child && key === 'sync';
+    btn.hidden = hidden;
+    const selected = !hidden && key === activeTab;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+  });
+
+  for (const key of ['account', 'security', 'sync']) {
+    const panel = el(`panel-${key}`);
+    if (panel) panel.hidden = key !== activeTab || (child && key === 'sync');
+  }
+
+  const label = TAB_LABELS[activeTab] || '系统管理';
+  if (el('settings-section-title')) el('settings-section-title').textContent = label;
+  document.title = `${label} · Family Space`;
+
+  if (updateUrl) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('tab', activeTab);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history API errors in restricted contexts.
+    }
+  }
+}
 
 function otherMembers() {
   return MEMBERS.filter((m) => m !== session?.member);
@@ -48,6 +106,41 @@ function status(message = '', error = false) {
   feedback.textContent = message;
   feedback.hidden = !message;
   feedback.toggleAttribute('data-error', error);
+}
+
+function setExportStatus(message = '', error = false) {
+  const node = el('export-status');
+  if (!node) return;
+  node.textContent = message;
+  node.hidden = !message;
+  node.toggleAttribute('data-error', error);
+}
+
+function formatBytes(bytes) {
+  const n = Number(bytes || 0);
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+async function refreshCacheStats() {
+  const node = el('cache-stats');
+  if (!node) return;
+  const { count, totalBytes } = await getCacheStats();
+  node.textContent = count > 0
+    ? `已缓存 ${count} 个分片文件，共 ${formatBytes(totalBytes)}`
+    : '本机暂无同步缓存（首次打开各模块后会自动写入）';
+}
+
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 function saveLocal() {
@@ -143,6 +236,20 @@ function renderPartnerSelector() {
   el('partner-username').value = session.contents.members?.[target]?.username ?? DEFAULT_USERNAMES[target] ?? '';
 }
 
+function renderSessionSecurity(myName) {
+  if (el('session-member')) el('session-member').textContent = myName;
+  if (el('session-mode')) {
+    el('session-mode').textContent = sessionPersistent ? '本机已记住 30 天' : '标准会话（8 小时）';
+  }
+  if (el('session-expires')) {
+    if (sessionExpires > 0) {
+      el('session-expires').textContent = new Date(sessionExpires).toLocaleString('zh-CN', { hour12: false });
+    } else {
+      el('session-expires').textContent = '—';
+    }
+  }
+}
+
 function render() {
   const unlocked = Boolean(session);
   el('family-nav').hidden = !unlocked;
@@ -151,6 +258,7 @@ function render() {
 
   const myName = displayNameFor(session.member);
   const child = isChildMember(session.member);
+  const pendingVault = hasLocalChanges();
 
   el('member-badge').textContent = `当前成员：${myName} · ${sessionPersistent ? '本机已记住 30 天' : '标准会话'}`;
   el('account-name').value = session.contents.members?.[session.member]?.username ?? myName;
@@ -160,9 +268,14 @@ function render() {
   if (partnerPanel) partnerPanel.hidden = child;
   if (tokenPanel) tokenPanel.hidden = child;
   if (!child) renderPartnerSelector();
-  el('publish-note').hidden = !hasLocalChanges();
+  if (el('account-vault-notice')) el('account-vault-notice').hidden = !pendingVault;
+  el('publish-note').hidden = !pendingVault;
+
+  setActiveTab(activeTab, { updateUrl: false });
+  renderSessionSecurity(myName);
   renderPasskeys();
   renderWriteToken();
+  if (!child) refreshCacheStats();
 }
 
 function conceal() {
@@ -170,6 +283,7 @@ function conceal() {
   generation += 1;
   session?.rawKey.fill(0);
   session = null;
+  sessionExpires = 0;
   writeTokenKey = null;
   activeWriteToken = '';
   writeTokenSource = '';
@@ -178,6 +292,7 @@ function conceal() {
   passwordForm?.reset();
   partnerForm?.reset();
   writeTokenForm?.reset();
+  setExportStatus();
   status();
   render();
 }
@@ -189,11 +304,14 @@ async function showUnlocked(opened, started, expires, persistent) {
   }
   session = opened;
   sessionPersistent = Boolean(persistent);
+  sessionExpires = Number(expires || 0);
+  activeTab = normalizeTab(readTabFromUrl(), isChildMember(opened.member));
   const remaining = Math.max(0, expires - Date.now());
   if (remaining < 2147483647) {
     expiryTimer = setTimeout(lock, remaining);
   }
   status();
+  setActiveTab(activeTab, { updateUrl: true });
   render();
   try {
     const key = await deriveFamilyTokenKey(opened.rawKey);
@@ -212,14 +330,14 @@ async function showUnlocked(opened, started, expires, persistent) {
 async function run(callback, fallback) {
   if (busy) return;
   busy = true;
-  const controls = [...document.querySelectorAll('button, input')];
+  const controls = [...document.querySelectorAll('button, input, select')];
   for (const node of controls) node.disabled = true;
   status();
   const started = generation;
   try {
     await callback(started);
   } catch (err) {
-    if (started === generation) status(err?.userMessage || fallback, true);
+    if (started === generation) status(err?.userMessage || err?.message || fallback, true);
   } finally {
     busy = false;
     for (const node of controls) node.disabled = false;
@@ -241,6 +359,14 @@ function evaluatePasskey(id, salt) {
     },
   });
 }
+
+document.querySelectorAll('[data-settings-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!session || busy) return;
+    setActiveTab(btn.dataset.settingsTab, { updateUrl: true });
+    if (activeTab === 'sync') refreshCacheStats();
+  });
+});
 
 el('enroll')?.addEventListener('click', () => {
   run(async (started) => {
@@ -303,10 +429,13 @@ el('enroll')?.addEventListener('click', () => {
   }, '当前设备或浏览器不支持 PRF 通行密钥，仍可使用密码 + 30 天本机记住模式。');
 });
 
-el('download')?.addEventListener('click', () => {
+function handleDownloadVault() {
   if (!session || !vault) return;
   downloadJson('vault.json', vault);
-});
+}
+
+el('download')?.addEventListener('click', handleDownloadVault);
+el('account-download-vault')?.addEventListener('click', handleDownloadVault);
 
 writeTokenForm?.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -357,6 +486,60 @@ el('clear-write-token')?.addEventListener('click', () => {
 el('download-write-token')?.addEventListener('click', () => {
   if (!pendingWriteTokenBox) return;
   downloadJson('write-token.enc.json', pendingWriteTokenBox);
+});
+
+el('export-sqlite-btn')?.addEventListener('click', () => {
+  if (!session || isChildMember(session.member)) return;
+  const scope = el('export-scope')?.value || 'all';
+  run(async (started) => {
+    setExportStatus('正在准备导出 SQLite…');
+    const store = new FamilyGitHubStore(activeWriteToken, session.member);
+    const result = await exportFamilySqlite(store, scope, {
+      onProgress: (msg) => {
+        if (started === generation) setExportStatus(msg);
+      },
+    });
+    if (started !== generation) return;
+    downloadBlob(result.filename, result.blob);
+    const srcNote = result.summary.source === 'remote'
+      ? 'meta_family 最新数据'
+      : (result.summary.source === 'cache' ? '本机同步缓存' : '远端与缓存混合');
+    setExportStatus(`✓ 已导出 ${result.filename}（来源：${srcNote}）`);
+    await refreshCacheStats();
+  }, '导出 SQLite 失败，请检查网络或本机缓存状态。');
+});
+
+el('export-md-btn')?.addEventListener('click', () => {
+  if (!session || isChildMember(session.member)) return;
+  const scope = el('export-scope')?.value || 'all';
+  run(async (started) => {
+    setExportStatus('正在准备导出 Markdown…');
+    const store = new FamilyGitHubStore(activeWriteToken, session.member);
+    const result = await exportFamilyMarkdown(store, scope, {
+      contents: session.contents,
+      onProgress: (msg) => {
+        if (started === generation) setExportStatus(msg);
+      },
+    });
+    if (started !== generation) return;
+    downloadBlob(result.filename, result.blob);
+    const srcNote = result.summary.source === 'remote'
+      ? 'meta_family 最新数据'
+      : (result.summary.source === 'cache' ? '本机同步缓存' : '远端与缓存混合');
+    setExportStatus(`✓ 已导出 ${result.filename}（来源：${srcNote}）`);
+    await refreshCacheStats();
+  }, '导出 Markdown 失败，请检查网络或本机缓存状态。');
+});
+
+el('clear-cache-btn')?.addEventListener('click', () => {
+  if (!session || busy || isChildMember(session.member)) return;
+  if (!window.confirm('清除本机 IndexedDB 同步缓存？不会影响登录状态或回写令牌。')) return;
+  run(async (started) => {
+    await clearFamilyCache();
+    if (started !== generation) return;
+    await refreshCacheStats();
+    status('已清除本机同步缓存。');
+  }, '清除同步缓存失败。');
 });
 
 passwordForm?.addEventListener('submit', (event) => {
@@ -418,6 +601,7 @@ function lock() {
 }
 
 el('lock')?.addEventListener('click', lock);
+el('security-lock-btn')?.addEventListener('click', lock);
 window.addEventListener('pagehide', conceal);
 window.addEventListener('pageshow', (event) => {
   if (event.persisted && !session) location.reload();

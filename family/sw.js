@@ -3,7 +3,7 @@
 importScripts('/shared/sw-core.js?v=1');
 
 self.initShellServiceWorker({
-  cacheName: 'family-hub-shell-v9',
+  cacheName: 'family-hub-shell-v10',
   cachePrefix: 'family-hub-shell-',
   allowPrefixes: ['/family/', '/shared/', '/app_family_suite/'],
   denyFamilyPrefix: false,
@@ -23,6 +23,7 @@ self.initShellServiceWorker({
     './vault-store.js',
     './write-token.js',
     './family-db.js',
+    './family-export.js',
     './vendor/sql-wasm.js',
     './vendor/sql-wasm.wasm',
     './manifest.webmanifest',

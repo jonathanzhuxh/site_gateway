@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/home.css?v=4">
-  <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./family-shell.css?v=1">
-  <script type="module" src="./app.js?v=4"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./family-shell.css?v=2">
+  <script type="module" src="./app.js?v=5"></script>
 </head>
 <body class="family-project family-theme">
   <main class="outer">
@@ -45,32 +45,19 @@
     <div id="dashboard" hidden>
       <section class="section-group">
         <div class="group-header">
-          <h2 class="group-label">总览 Dashboard</h2>
-          <div class="group-rule" aria-hidden="true"></div>
-        </div>
-        <div id="overview-kpis" class="family-kpi-grid"></div>
-      </section>
-
-      <section class="section-group">
-        <div class="grid family-card-grid">
-          <a class="proj-card" href="/family/settings/">
-            <div class="proj-body">
-              <h3 class="proj-title">用户管理</h3>
-              <p class="proj-desc">修改密码、通行密钥、启用 Jerry 账号与共享令牌。</p>
-            </div>
-            <div class="proj-footer"><span class="proj-fullname">打开用户管理</span><span class="proj-arrow" aria-hidden="true">→</span></div>
-          </a>
-        </div>
-        <p id="pending-changes" class="muted vault-notice" hidden>有未上传的家庭档案更改。<a href="/family/settings/">前往账户管理下载上传</a></p>
-      </section>
-
-      <section class="section-group">
-        <div class="group-header fam-order-head">
           <h2 class="group-label">全部功能</h2>
           <div class="group-rule" aria-hidden="true"></div>
-          <button id="toggle-reorder" class="fam-order-btn" type="button">调整顺序</button>
         </div>
-        <div id="module-grid" class="grid family-card-grid family-module-grid"></div>
+        <div id="module-grid" class="grid family-card-grid"></div>
+      </section>
+
+      <section class="section-group">
+        <div class="group-header">
+          <h2 class="group-label">系统管理</h2>
+          <div class="group-rule" aria-hidden="true"></div>
+        </div>
+        <div id="system-grid" class="grid family-card-grid"></div>
+        <p id="pending-changes" class="muted vault-notice" hidden>有未上传的家庭档案更改。<a href="/family/settings/?tab=security">前往安全设置下载上传</a></p>
       </section>
     </div>
 

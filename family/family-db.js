@@ -109,6 +109,41 @@ async function idbGetByPrefix(prefix) {
   }
 }
 
+export async function getCacheStats() {
+  try {
+    const db = await openCacheDb();
+    const records = await new Promise((resolve, reject) => {
+      const tx = db.transaction('files', 'readonly');
+      const req = tx.objectStore('files').getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+    let totalBytes = 0;
+    for (const item of records) {
+      totalBytes += encoder.encode(String(item?.text || '')).byteLength;
+    }
+    return { count: records.length, totalBytes };
+  } catch {
+    return { count: 0, totalBytes: 0 };
+  }
+}
+
+export async function clearFamilyCache() {
+  try {
+    const db = await openCacheDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(['files', 'meta'], 'readwrite');
+      tx.objectStore('files').clear();
+      tx.objectStore('meta').clear();
+      tx.oncomplete = () => resolve();
+      tx.onabort = () => reject(tx.error);
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ============================================================================
 // Vendored SQLite WASM loader (/family/vendor/sql-wasm.js + .wasm)
 // ============================================================================
