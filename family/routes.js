@@ -5,10 +5,10 @@ export const FAMILY_MODULES = Object.freeze([
   { slug: 'finance', title: 'Finance', subtitle: '家庭账本与小小存钱罐', path: '/app_family_suite/finance/', childAllowed: true },
   { slug: 'storage', title: 'Storage', subtitle: '家庭日用品库存余量', path: '/app_family_suite/storage/', childAllowed: false },
   { slug: 'weather', title: 'Weather', subtitle: '家庭晴雨表与改过销案', path: '/app_family_suite/weather/', childAllowed: true },
-  { slug: 'tasks', title: 'Tasks', subtitle: '家庭待办与证件到期提醒', path: '/app_family_suite/tasks/', childAllowed: false },
+  { slug: 'tasks', title: 'Tasks', subtitle: '家庭待办与库存、证件、疫苗联动', path: '/app_family_suite/tasks/', childAllowed: false },
   { slug: 'wishlist', title: 'Wishlist', subtitle: '想吃想玩想买心愿单', path: '/app_family_suite/wishlist/', childAllowed: true },
   { slug: 'journal', title: 'Journal', subtitle: '家庭生活与成长日志', path: '/app_family_suite/journal/', childAllowed: true },
-  { slug: 'health', title: 'Health', subtitle: '身高体重、疫苗接种与就医档案', path: '/app_family_suite/health/', childAllowed: false },
+  { slug: 'health', title: 'Health', subtitle: '身高体重、疫苗接种与就医记录', path: '/app_family_suite/health/', childAllowed: false },
   { slug: 'orbit', title: 'Orbit', subtitle: '上海 · 新加坡双城备份预案', path: '/app_family_suite/orbit/', childAllowed: false },
 ]);
 

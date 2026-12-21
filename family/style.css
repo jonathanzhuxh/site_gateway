@@ -21,6 +21,11 @@ body.family-theme::before {
 .family-loading { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
 @media (scripting: none) { .family-loading { display: none; } }
 #space-header, #dashboard :is(.group-header, .proj-card) { animation: none; opacity: 1; }
+.family-theme .profile-header.no-divider { margin-bottom: 28px; }
+.settings-main { padding-top: 28px; }
+@media (max-width: 599px) {
+  .settings-main { padding-top: 20px; }
+}
 
 .family-avatar {
   width: 76px;

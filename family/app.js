@@ -1,5 +1,5 @@
 import { isChildMember, memberDisplayName, unlockWithContentKey } from './vault.js?v=1';
-import { accessPath, FAMILY_APPS, FAMILY_MODULES, FAMILY_SYSTEM_CARDS, safeRoute } from './routes.js?v=3';
+import { accessPath, FAMILY_APPS, FAMILY_MODULES, FAMILY_SYSTEM_CARDS, safeRoute } from './routes.js?v=4';
 import { clearSession, readSession } from './session.js?v=2';
 import { fingerprint as archiveFingerprint, readLocalVault, readPublishedVault, saveLocalVault } from './vault-store.js?v=1';
 import { escapeHtml } from './family-ui.js?v=3';
@@ -72,7 +72,6 @@ function render() {
   const unlocked = Boolean(session);
   el('space-loading').hidden = unlocked;
   el('space-header').hidden = !unlocked;
-  el('space-footer').hidden = !unlocked;
   el('family-nav').hidden = !unlocked;
   el('dashboard').hidden = !unlocked;
   el('pending-changes').hidden = !unlocked || !hasLocalChanges();

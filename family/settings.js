@@ -3,7 +3,7 @@ import {
   memberDisplayName, MEMBERS, random, removeMemberPasskey,
   unlockWithContentKey, updateMemberCredentials,
 } from './vault.js?v=1';
-import { accessPath } from './routes.js?v=3';
+import { accessPath } from './routes.js?v=4';
 import { clearSession, readSession } from './session.js?v=2';
 import { fingerprint as archiveFingerprint, readLocalVault, readPublishedVault, saveLocalVault } from './vault-store.js?v=1';
 import {
@@ -11,7 +11,7 @@ import {
   loadFamilyWriteToken, maskWriteToken, saveFamilyWriteToken,
 } from './write-token.js?v=1';
 import { clearFamilyCache, FamilyGitHubStore, getCacheStats } from './family-db.js?v=2';
-import { exportFamilyMarkdown, exportFamilySqlite } from './family-export.js?v=2';
+import { exportFamilyMarkdown, exportFamilySqlite } from './family-export.js?v=3';
 
 const el = (id) => document.getElementById(id);
 const passwordForm = el('change-password');
@@ -243,7 +243,8 @@ function renderSessionSecurity(myName) {
 
 function render() {
   const unlocked = Boolean(session);
-  el('family-nav').hidden = !unlocked;
+  el('settings-loading').hidden = unlocked;
+  el('settings-header').hidden = !unlocked;
   el('settings').hidden = !unlocked;
   if (!unlocked) return;
 
@@ -251,7 +252,7 @@ function render() {
   const child = isChildMember(session.member);
   const pendingVault = hasLocalChanges();
 
-  el('member-badge').textContent = `当前成员：${myName} · ${sessionPersistent ? '本机已记住 30 天' : '标准会话'}`;
+  el('member-badge').textContent = myName;
   el('account-name').value = session.contents.members?.[session.member]?.username ?? myName;
   el('own-password-title').textContent = `修改我的密码（${myName}）`;
   const partnerPanel = el('partner-panel');
@@ -583,7 +584,6 @@ function lock() {
   location.replace(accessPath('settings'));
 }
 
-el('lock')?.addEventListener('click', lock);
 el('security-lock-btn')?.addEventListener('click', lock);
 window.addEventListener('pagehide', conceal);
 window.addEventListener('pageshow', (event) => {

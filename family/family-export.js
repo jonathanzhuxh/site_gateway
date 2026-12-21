@@ -22,10 +22,10 @@ export const EXPORT_DOMAIN_LABELS = Object.freeze({
   finance: 'Finance（家庭账本）',
   storage: 'Storage（家庭库存）',
   weather: 'Weather（家庭晴雨表）',
-  tasks: 'Tasks（家庭待办）',
+  tasks: 'Tasks（家庭待办与联动）',
   wishlist: 'Wishlist（心愿单）',
   journal: 'Journal（家庭日志）',
-  health: 'Health（健康档案与疫苗）',
+  health: 'Health（身高体重与疫苗就医）',
   orbit: 'Orbit（双城备份预案）',
 });
 
