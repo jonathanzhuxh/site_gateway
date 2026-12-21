@@ -2,7 +2,9 @@ import { isChildMember, memberDisplayName, unlockWithContentKey } from './vault.
 import { accessPath, FAMILY_APPS, FAMILY_MODULES, safeRoute } from './routes.js?v=1';
 import { clearSession, readSession } from './session.js?v=2';
 import { fingerprint as archiveFingerprint, readLocalVault, readPublishedVault, saveLocalVault } from './vault-store.js?v=1';
-import { escapeHtml, loadModuleOrder, saveModuleOrder } from './family-ui.js?v=1';
+import { FamilyGitHubStore, sortEvents } from './family-db.js?v=1';
+import { deriveFamilyTokenKey, loadFamilyWriteToken } from './write-token.js?v=1';
+import { daysUntil, escapeHtml, formatMoney, loadModuleOrder, saveModuleOrder, todayIso } from './family-ui.js?v=1';
 
 const el = (id) => document.getElementById(id);
 let vault = null;
@@ -167,6 +169,81 @@ async function checkPublication() {
   }
 }
 
+function replayLive(events, entity) {
+  const m = new Map();
+  for (const ev of sortEvents(events || [])) {
+    if (entity && ev.entity !== entity) continue;
+    if (!ev.id) continue;
+    if (ev.op === 'delete') m.delete(ev.id);
+    else m.set(ev.id, { ...(ev.data || {}), id: ev.id });
+  }
+  return [...m.values()];
+}
+
+async function loadOverviewStats(rawKey, member) {
+  const child = isChildMember(member);
+  try {
+    const tokenKey = await deriveFamilyTokenKey(rawKey);
+    const { token } = await loadFamilyWriteToken(tokenKey);
+    if (!token) return;
+    const store = new FamilyGitHubStore(token, member);
+    const now = new Date();
+    const diff = (now.getDay() + 6) % 7;
+    const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff);
+    const weekIso = todayIso(weekStart);
+
+    if (child) {
+      const [weatherEvs, wishEvs, accRes, ledgerEvs] = await Promise.all([
+        store.loadDomainShards('weather/events'),
+        store.loadDomainShards('wishlist/events'),
+        store.readFile('finance/config/accounts.json'),
+        store.loadDomainShards('finance/ledger'),
+      ]);
+      const weather = replayLive(weatherEvs, 'weather');
+      const childStars = weather.filter((w) => w.member === 'J' && w.kind === 'sunny').reduce((s, w) => s + Number(w.points || 1), 0);
+      const childWishes = replayLive(wishEvs, 'wish').filter((w) => w.status !== 'done' && (w.member === 'J' || w.category === '孩子心愿')).length;
+      const childAccIds = new Set((accRes ? JSON.parse(accRes.text).items || [] : []).filter((a) => a.owner === 'J' && !a.archived).map((a) => a.id));
+      let childBal = 0;
+      const txMap = new Map();
+      for (const ev of sortEvents(ledgerEvs)) {
+        if (!ev.id) continue;
+        if (ev.op === 'delete') txMap.delete(ev.id);
+        else txMap.set(ev.id, ev);
+      }
+      for (const tx of txMap.values()) {
+        if (tx.kind === 'income' && childAccIds.has(tx.account_id)) childBal += Number(tx.amount || 0);
+        if (tx.kind === 'expense' && childAccIds.has(tx.account_id)) childBal -= Number(tx.amount || 0);
+        if (tx.kind === 'balance_update' && childAccIds.has(tx.account_id)) childBal = Number(tx.amount || 0);
+      }
+      overviewStats = { childStars, childWishes, childBalance: childAccIds.size ? formatMoney(childBal, 'SGD') : '未开通' };
+    } else {
+      const [taskEvs, vaultEvs, weatherEvs, wishEvs] = await Promise.all([
+        store.loadDomainShards('tasks/events'),
+        store.loadDomainShards('vault/events'),
+        store.loadDomainShards('weather/events'),
+        store.loadDomainShards('wishlist/events'),
+      ]);
+      const tasks = replayLive(taskEvs, 'task');
+      const openTasks = tasks.filter((t) => t.status !== '已完成');
+      const vaultItems = replayLive(vaultEvs, 'vault_item');
+      let radarCount = openTasks.filter((t) => { const d = daysUntil(t.target_date); return d !== null && d <= 30; }).length;
+      for (const v of vaultItems) {
+        const d1 = daysUntil(v.expiry_date);
+        const d2 = daysUntil(v.annual_fee_date);
+        if ((d1 !== null && d1 <= 180) || (d2 !== null && d2 <= 60)) radarCount += 1;
+      }
+      const weekWeather = replayLive(weatherEvs, 'weather').filter((w) => (w.record_date || '') >= weekIso);
+      const sunny = weekWeather.filter((w) => w.kind === 'sunny').length;
+      const rainy = weekWeather.filter((w) => w.kind === 'rainy' && !w.resolved).length;
+      const openWishes = replayLive(wishEvs, 'wish').filter((w) => w.status !== 'done').length;
+      overviewStats = { radarCount, weatherSummary: `☀️ ${sunny} / 🌧️ ${rainy}`, openWishes, openTasks: openTasks.length };
+    }
+    if (session) renderOverview();
+  } catch {
+    // Keep dashboard usable if offline or token unconfigured.
+  }
+}
+
 async function init() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/family/sw.js', { scope: '/' }).catch(() => {});
@@ -210,6 +287,7 @@ async function init() {
       expiryTimer = setTimeout(lock, remaining);
     }
     render();
+    loadOverviewStats(opened.rawKey, opened.member);
   } catch {
     saved.rawKey.fill(0);
     clearSession();
