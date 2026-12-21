@@ -4,7 +4,14 @@
 const VERSION = 2;
 const DOMAIN = 'jonathan-family-v1';
 const PBKDF2_ITERATIONS = 600000;
-export const MEMBERS = ['Z', 'S'];
+export const MEMBERS = ['Z', 'S', 'J'];
+export const MEMBER_ROLES = Object.freeze({ Z: 'parent', S: 'parent', J: 'child' });
+export const DEFAULT_USERNAMES = Object.freeze({ Z: 'Jonathan', S: 'ShinyRyo', J: 'Jerry' });
+export function memberRole(member) { return MEMBER_ROLES[member] || 'child'; }
+export function isChildMember(member) { return memberRole(member) === 'child'; }
+export function memberDisplayName(contents, member) {
+  return contents?.members?.[member]?.username || DEFAULT_USERNAMES[member] || member;
+}
 export const MIN_PASSWORD_LENGTH = 10;
 export const MAX_VAULT_LENGTH = 3500000;
 

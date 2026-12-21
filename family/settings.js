@@ -1,5 +1,6 @@
 import {
-  addMemberPasskey, changeOwnPassword, decode, random, removeMemberPasskey,
+  addMemberPasskey, changeOwnPassword, decode, DEFAULT_USERNAMES, isChildMember,
+  memberDisplayName, MEMBERS, random, removeMemberPasskey,
   unlockWithContentKey, updateMemberCredentials,
 } from './vault.js?v=1';
 import { accessPath } from './routes.js?v=1';
@@ -32,8 +33,14 @@ let ready = false;
 let busy = false;
 let generation = 0;
 
-function otherMember() {
-  return session?.member === 'Z' ? 'S' : 'Z';
+function otherMembers() {
+  return MEMBERS.filter((m) => m !== session?.member);
+}
+
+function selectedTargetMember() {
+  const sel = el('partner-member');
+  if (sel && MEMBERS.includes(sel.value) && sel.value !== session?.member) return sel.value;
+  return otherMembers()[0] || 'S';
 }
 
 function status(message = '', error = false) {
@@ -60,10 +67,10 @@ function renderWriteToken() {
   const connected = Boolean(activeWriteToken);
   stateEl.toggleAttribute('data-connected', connected);
   if (connected) {
-    const scopeText = writeTokenSource === 'remote' ? '双人设备已共享' : '仅本设备生效';
+    const scopeText = writeTokenSource === 'remote' ? '全家设备已共享' : '仅本设备生效';
     stateEl.textContent = `✓ 已连接 meta_family（${maskWriteToken(activeWriteToken)} · ${scopeText}）`;
   } else {
-    stateEl.textContent = '未配置家庭数据回写令牌（保存后 Family Finance / Storage / Little Orbit 共用）';
+    stateEl.textContent = '未配置家庭数据回写令牌（保存后 Family Suite 全模块共用）';
   }
   if (clearBtn) clearBtn.hidden = !connected;
   if (dlBtn) dlBtn.hidden = !pendingWriteTokenBox;
@@ -71,7 +78,7 @@ function renderWriteToken() {
 }
 
 function displayNameFor(member) {
-  return session?.contents?.members?.[member]?.username || member;
+  return memberDisplayName(session?.contents, member);
 }
 
 function renderPasskeys() {
@@ -117,6 +124,25 @@ function renderPasskeys() {
   el('enroll').textContent = pendingPasskey ? '完成通行密钥绑定' : `为 ${myName} 添加本机通行密钥`;
 }
 
+function renderPartnerSelector() {
+  const sel = el('partner-member');
+  if (!sel || !session) return;
+  const prev = sel.value;
+  const others = otherMembers();
+  sel.replaceChildren();
+  for (const m of others) {
+    const opt = document.createElement('option');
+    opt.value = m;
+    const configured = vault?.users?.some((u) => u.member === m);
+    const label = displayNameFor(m);
+    opt.textContent = configured ? label : `${label}（尚未启用）`;
+    sel.append(opt);
+  }
+  sel.value = others.includes(prev) ? prev : others[0];
+  const target = selectedTargetMember();
+  el('partner-username').value = session.contents.members?.[target]?.username ?? DEFAULT_USERNAMES[target] ?? '';
+}
+
 function render() {
   const unlocked = Boolean(session);
   el('family-nav').hidden = !unlocked;
@@ -124,14 +150,16 @@ function render() {
   if (!unlocked) return;
 
   const myName = displayNameFor(session.member);
-  const partner = otherMember();
-  const partnerName = displayNameFor(partner);
+  const child = isChildMember(session.member);
 
   el('member-badge').textContent = `当前成员：${myName} · ${sessionPersistent ? '本机已记住 30 天' : '标准会话'}`;
-  el('account-name').value = session.contents.members?.[session.member]?.username ?? '';
+  el('account-name').value = session.contents.members?.[session.member]?.username ?? myName;
   el('own-password-title').textContent = `修改我的密码（${myName}）`;
-  el('partner-title').textContent = `管理成员 ${partnerName} 账号`;
-  el('partner-username').value = session.contents.members?.[partner]?.username ?? '';
+  const partnerPanel = el('partner-panel');
+  const tokenPanel = el('write-token-panel');
+  if (partnerPanel) partnerPanel.hidden = child;
+  if (tokenPanel) tokenPanel.hidden = child;
+  if (!child) renderPartnerSelector();
   el('publish-note').hidden = !hasLocalChanges();
   renderPasskeys();
   renderWriteToken();
@@ -357,10 +385,15 @@ passwordForm?.addEventListener('submit', (event) => {
   }, '更改密码失败，请确认当前密码正确且新密码不少于 10 个字符。');
 });
 
+el('partner-member')?.addEventListener('change', () => {
+  const target = selectedTargetMember();
+  el('partner-username').value = session?.contents?.members?.[target]?.username ?? DEFAULT_USERNAMES[target] ?? '';
+});
+
 partnerForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!session) return;
-  const target = otherMember();
+  if (!session || isChildMember(session.member)) return;
+  const target = selectedTargetMember();
   const username = el('partner-username').value.normalize('NFC').trim();
   const pw = el('partner-password').value;
   run(async (started) => {
@@ -371,11 +404,11 @@ partnerForm?.addEventListener('submit', (event) => {
       session = await unlockWithContentKey(vault, session.rawKey.slice(), session.member);
       saveLocal();
       render();
-      status(`已更新成员 ${target} 的用户名与密码。请下载并上传新版 vault.json 以同步。`);
+      status(`已更新成员 ${username} 的用户名与密码。请下载并上传新版 vault.json 以同步。`);
     } finally {
       el('partner-password').value = '';
     }
-  }, `更新成员 ${target} 失败，请确认用户名有效且密码不少于 10 个字符。`);
+  }, `更新成员 ${displayNameFor(target)} 失败，请确认用户名有效且密码不少于 10 个字符。`);
 });
 
 function lock() {

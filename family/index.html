@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b45309">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Family Space</title>
   <link rel="icon" type="image/svg+xml" href="./assets/family-icon.svg">
   <link rel="apple-touch-icon" href="./assets/family-icon.svg">
@@ -17,12 +17,14 @@
   <link rel="stylesheet" href="../assets/home.css?v=4">
   <link rel="stylesheet" href="./style.css?v=1">
   <link rel="stylesheet" href="./family-shell.css?v=1">
-  <script type="module" src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./family-ui.css?v=1">
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body class="family-project family-theme">
   <main class="outer">
     <p id="space-loading" class="family-loading project-shell-loading" role="status">加载中</p>
     <noscript>请启用 JavaScript，再前往<a href="/family/login/">登录</a>。</noscript>
+
     <header id="space-header" class="profile-header" hidden>
       <div class="family-avatar" aria-hidden="true">
         <svg viewBox="0 0 192 192" fill="none">
@@ -43,46 +45,37 @@
 
     <div id="dashboard" hidden>
       <section class="section-group">
+        <div class="group-header">
+          <h2 class="group-label">总览 Dashboard</h2>
+          <div class="group-rule" aria-hidden="true"></div>
+        </div>
+        <div id="overview-kpis" class="fam-kpi-grid"></div>
+      </section>
+
+      <section class="section-group">
+        <div class="group-header">
+          <h2 class="group-label">用户管理</h2>
+          <div class="group-rule" aria-hidden="true"></div>
+        </div>
         <div class="grid family-card-grid">
           <a class="proj-card" href="/family/settings/">
             <div class="proj-body">
-              <h3 class="proj-title">账户管理</h3>
-              <p class="proj-desc">个人资料与密码管理</p>
+              <h3 class="proj-title">账户与成员管理</h3>
+              <p class="proj-desc">修改密码、通行密钥、启用 Jerry 账号与共享令牌</p>
             </div>
-            <div class="proj-footer"><span class="proj-fullname">打开账户管理</span><span class="proj-arrow" aria-hidden="true">→</span></div>
+            <div class="proj-footer"><span class="proj-fullname">打开用户管理</span><span class="proj-arrow" aria-hidden="true">→</span></div>
           </a>
         </div>
         <p id="pending-changes" class="muted vault-notice" hidden>有未上传的家庭档案更改。<a href="/family/settings/">前往账户管理下载上传</a></p>
       </section>
 
       <section class="section-group">
-        <div class="group-header">
-          <h2 class="group-label">家庭应用</h2>
+        <div class="group-header fam-order-head">
+          <h2 class="group-label">全部功能</h2>
           <div class="group-rule" aria-hidden="true"></div>
+          <button id="toggle-reorder" class="fam-btn fam-btn-sm" type="button">调整顺序</button>
         </div>
-        <div class="grid family-card-grid">
-          <a class="proj-card" href="/app_family_finance/">
-            <div class="proj-body">
-              <h3 class="proj-title">Family Finance</h3>
-              <p class="proj-desc">家庭账本与财务仪表盘</p>
-            </div>
-            <div class="proj-footer"><span class="proj-fullname">打开 Family Finance</span><span class="proj-arrow" aria-hidden="true">→</span></div>
-          </a>
-          <a class="proj-card" href="/app_family_storage/">
-            <div class="proj-body">
-              <h3 class="proj-title">Family Storage</h3>
-              <p class="proj-desc">家庭日用品库存管理</p>
-            </div>
-            <div class="proj-footer"><span class="proj-fullname">打开 Family Storage</span><span class="proj-arrow" aria-hidden="true">→</span></div>
-          </a>
-          <a class="proj-card" href="/app_little_orbit/">
-            <div class="proj-body">
-              <h3 class="proj-title">Little Orbit</h3>
-              <p class="proj-desc">孩子成长轨迹与待办事项</p>
-            </div>
-            <div class="proj-footer"><span class="proj-fullname">打开 Little Orbit</span><span class="proj-arrow" aria-hidden="true">→</span></div>
-          </a>
-        </div>
+        <div id="module-grid" class="grid family-card-grid"></div>
       </section>
     </div>
 

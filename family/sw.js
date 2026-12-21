@@ -3,9 +3,9 @@
 importScripts('/shared/sw-core.js?v=1');
 
 self.initShellServiceWorker({
-  cacheName: 'family-hub-shell-v5',
+  cacheName: 'family-hub-shell-v6',
   cachePrefix: 'family-hub-shell-',
-  allowPrefixes: ['/family/', '/shared/'],
+  allowPrefixes: ['/family/', '/shared/', '/app_family_suite/'],
   denyFamilyPrefix: false,
   immutablePrefixes: ['/family/vendor/'],
   fallbackToRoot: false,

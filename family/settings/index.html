@@ -58,19 +58,22 @@
           </form>
         </section>
 
-        <section class="settings-panel">
-          <h3 id="partner-title" class="proj-title">管理另一位成员账号</h3>
-          <p class="muted">若对方忘记密码，可直接在此重设其用户名与密码（重设后需上传新版 <code>vault.json</code>）。</p>
+        <section id="partner-panel" class="settings-panel">
+          <h3 id="partner-title" class="proj-title">管理其他成员账号</h3>
+          <p class="muted">可在此创建第 3 位成员（如 Jerry）或重设对方密码；保存后请下载并上传新版 <code>vault.json</code>。</p>
           <form id="partner-form" method="post" autocomplete="off">
+            <label>选择成员
+              <select id="partner-member"></select>
+            </label>
             <label>成员用户名 <input id="partner-username" type="text" required minlength="1" maxlength="48"></label>
-            <label>重设新密码（至少 10 位）<input id="partner-password" type="password" required minlength="10" maxlength="128"></label>
+            <label>设置 / 重设密码（至少 10 位）<input id="partner-password" type="password" required minlength="10" maxlength="128"></label>
             <button id="save-partner" class="family-button" type="submit">保存成员凭证</button>
           </form>
         </section>
 
-        <section class="settings-panel">
+        <section id="write-token-panel" class="settings-panel">
           <h3 class="proj-title">meta_family 数据回写令牌</h3>
-          <p class="muted">Family Finance、Family Storage、Little Orbit 共用这 1 个 Fine-Grained PAT。遵循最小权限，只需勾选私有仓库 <code>meta_family</code> 的 <code>Contents: Read and write</code>（不授权 <code>meta_obsidian</code>）。</p>
+          <p class="muted">Family Suite 全模块共用这 1 个 Fine-Grained PAT。遵循最小权限，只需勾选私有仓库 <code>meta_family</code> 的 <code>Contents: Read and write</code>（不授权 <code>meta_obsidian</code>）。</p>
           <p id="write-token-state" class="token-state">正在检查回写令牌状态…</p>
           <form id="write-token-form">
             <label>GitHub Fine-Grained PAT
@@ -82,7 +85,7 @@
               <button id="download-write-token" class="family-button" type="button" hidden>下载 write-token.enc.json</button>
             </div>
           </form>
-          <p id="write-token-upload-note" class="muted vault-notice" hidden>请下载 <code>write-token.enc.json</code> 并上传至 <a href="https://github.com/jonathanzhuxh/jonathanzhuxh.github.io/upload/main/family" target="_blank" rel="noopener noreferrer">主站 family/ 目录</a>，之后双方所有手机均会自动免配共享。</p>
+          <p id="write-token-upload-note" class="muted vault-notice" hidden>请下载 <code>write-token.enc.json</code> 并上传至 <a href="https://github.com/jonathanzhuxh/jonathanzhuxh.github.io/upload/main/family" target="_blank" rel="noopener noreferrer">主站 family/ 目录</a>，之后全家设备均会自动免配共享。</p>
         </section>
 
         <section class="settings-panel">
