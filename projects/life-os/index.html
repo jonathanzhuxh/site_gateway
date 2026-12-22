@@ -421,20 +421,20 @@
     <div class="act-copy">
       <div class="act-tag green"><span class="i18n-en">Act 02 · Data First, Apps Second</span><span class="i18n-zh">第二幕 · 数据永远比应用活得久</span></div>
       <h2 class="act-title">
-        <span class="i18n-en">Apps are just disposable views. The data foundation is permanent.</span>
-        <span class="i18n-zh">前端应用只是可替换的“视图”，底层数据底座才是永久资产。</span>
+        <span class="i18n-en">Views are replaceable. The underlying data suites are permanent.</span>
+        <span class="i18n-zh">前端界面随时可换，底层数据底座才是永久资产。</span>
       </h2>
       <p>
-        <span class="i18n-en">The biggest lesson from rebuilding banking systems applies directly here: <strong>never trap your data inside an application</strong>. I built the data foundation first — plain-text Markdown in Obsidian (Personal Knowledge Base) for personal knowledge and career history, and append-only event logs compiled into a standard SQLite archive (Family Data Repo) for household operations.</span>
-        <span class="i18n-zh">从银行架构带出来的第一条铁律就是：<strong>绝不把数据锁死在具体应用里</strong>。我先建好了两套干净的底层数据仓——个人知识、编年史与核实过的职业经历全部沉淀在纯文本 Obsidian 仓（个人冷备份库）；家庭财务、库存与育儿记录则沉淀在标准化事件流与 SQLite 归档库（家庭数据仓）。</span>
+        <span class="i18n-en">The first rule from rebuilding banking systems applies directly here: <strong>never trap your data inside an application</strong>. I built two clean private data foundations first — plain-text Markdown and structured JSON in the <strong>Private Data Repo</strong> for career facts, personal chronicles, and automated daily briefings; and sharded event logs compiled into a validated <strong>SQLite Schema v2</strong> archive in the <strong>Family Data Repo</strong> for household operations.</span>
+        <span class="i18n-zh">从银行架构带出来的第一条铁律就是：<strong>绝不把数据锁死在具体应用里</strong>。我先建好了两座干净的私有数据底座——<strong>个人数据仓</strong>以纯文本 Markdown 与结构化 JSON 沉淀职业事实、个人记忆与每日自动简报（同步镜像冷备）；<strong>家庭数据仓</strong>则以按成员分片的事件流编译为标准 <strong>SQLite Schema v2</strong> 归档库。</span>
       </p>
       <p>
-        <span class="i18n-en">Only then did I build lightweight mobile-ready web apps (<strong>Family Finance, Family Storage, Little Orbit, Career Studio, Newspaper, Private Memory</strong>) on top. If I dislike an interface tomorrow, I can rebuild the view in an afternoon — without losing a single byte of history.</span>
-        <span class="i18n-zh">有了底座，前端长出来的 <strong>Family Finance、Family Storage、Little Orbit、Career Studio、Newspaper、Private Memory</strong> 全都只是轻量的“交互视图”。哪怕明天我不喜欢某个界面，随时推翻重画，历史数据一丝不损。</span>
+        <span class="i18n-en">On top of them sit two cohesive, mobile-first PWA suites: <strong>Family Suite</strong> (9 equal-status modules: Finance, Storage, Weather, Wishlist, Tasks, Journal, Health, Vault, Orbit) and <strong>Private Suite</strong> (3 modules: Memory, Career, and automated daily Newspaper). If an interface ever feels dated, I can redesign the suite without losing a single byte of history.</span>
+        <span class="i18n-zh">底座之上，长出两套高度统一的单 PWA 应用套件：<strong>Family Suite</strong>（涵盖 Finance、Storage、Weather、Wishlist、Tasks、Journal、Health、Vault、Orbit 九大平权模块）与 <strong>Private Suite</strong>（涵盖 Memory、Career 与每日定时自动出报的 Newspaper 三大模块）。界面只是轻量的视图层，随时推翻重画，历史数据一丝不损。</span>
       </p>
       <div class="thought-quote green">
-        <span class="i18n-en">“Design the data contract first. Once the Single Source of Truth is clean, every app becomes simple.”</span>
-        <span class="i18n-zh">“先定数据契约，再长应用。只要单一事实源干净了，上层所有应用都会变得极简。”</span>
+        <span class="i18n-en">“Design the data contract first. Once the Single Source of Truth is clean, every suite stays simple.”</span>
+        <span class="i18n-zh">“先定数据契约，再长应用套件。只要单一事实源干净了，上层所有交互都会变得极简。”</span>
       </div>
     </div>
 
@@ -442,46 +442,41 @@
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
         <rect x="24" y="50" width="392" height="90" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
-        <rect x="38" y="84" width="112" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <rect x="164" y="84" width="112" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <rect x="290" y="84" width="112" height="42" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <path d="M 130 140 L 130 170 M 310 140 L 310 170" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+        <rect x="38" y="80" width="176" height="48" rx="7" fill="#fffbeb" stroke="#fbbf24"/>
+        <rect x="226" y="80" width="176" height="48" rx="7" fill="#f0fdfa" stroke="#5eead4"/>
+        <path d="M 126 140 L 126 170 M 314 140 L 314 170" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
         <rect x="24" y="172" width="188" height="94" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
         <rect x="228" y="172" width="188" height="94" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
         <g class="i18n-en">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#065f46" letter-spacing="1.2">DECOUPLED VIEWS OVER PERMANENT DATA</text>
-          <text x="220" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Disposable Web Views (PWAs)</text>
-          <text x="94" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Family Finance</text>
-          <text x="94" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">Storage · Little Orbit</text>
-          <text x="220" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Career Studio</text>
-          <text x="220" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">Tailored CV &amp; Prep</text>
-          <text x="346" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Private Memory</text>
-          <text x="346" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">Newspaper · EPS</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#065f46" letter-spacing="1.2">COHESIVE SUITES OVER PERMANENT DATA</text>
+          <text x="220" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Two Single-PWA Suites (12 Modules)</text>
+          <text x="126" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Family Suite (9 Modules)</text>
+          <text x="126" y="117" text-anchor="middle" font-size="8.6" fill="#b45309">Finance · Storage · Orbit · Vault +5</text>
+          <text x="314" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">Private Suite (3 Modules)</text>
+          <text x="314" y="117" text-anchor="middle" font-size="8.6" fill="#115e59">Memory · Career · Auto Newspaper</text>
           <text x="118" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Family Data Repo</text>
           <text x="118" y="218" text-anchor="middle" font-size="9.5" fill="#047857">Conflict-free JSONL shards</text>
-          <text x="118" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ Compiled SQLite Archive</text>
+          <text x="118" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ Compiled SQLite Schema v2</text>
           <text x="118" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">Exportable anytime ✓</text>
-          <text x="322" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Obsidian Vault</text>
-          <text x="322" y="218" text-anchor="middle" font-size="9.5" fill="#047857">Plain-text Markdown</text>
-          <text x="322" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ Single Source of Truth</text>
+          <text x="322" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Private Data Repo</text>
+          <text x="322" y="218" text-anchor="middle" font-size="9.5" fill="#047857">Plain-text Markdown &amp; JSON</text>
+          <text x="322" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ Mirrored to Cold Backup</text>
           <text x="322" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">Zero vendor lock-in ✓</text>
         </g>
         <g class="i18n-zh">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#065f46" letter-spacing="1">视图可随时替换，数据底座永久自持</text>
-          <text x="220" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">轻量移动端视图层（可替换 PWA）</text>
-          <text x="94" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">家庭金融 / 库存</text>
-          <text x="94" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">Little Orbit 育儿档案</text>
-          <text x="220" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Career Studio</text>
-          <text x="220" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">定向简历与面试工作台</text>
-          <text x="346" y="103" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e40af">Private Memory</text>
-          <text x="346" y="117" text-anchor="middle" font-size="8.8" fill="#64748b">早晚报 · EPS 白皮书</text>
-          <text x="118" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">家庭数据仓</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#065f46" letter-spacing="1">视图套件可替换，底层数据永久自持</text>
+          <text x="220" y="69" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">双域单 PWA 套件层（共 12 个生产模块）</text>
+          <text x="126" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Family Suite（9 大模块）</text>
+          <text x="126" y="117" text-anchor="middle" font-size="8.6" fill="#b45309">财务 · 库存 · 育儿 · 证件 等 9 模块</text>
+          <text x="314" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">Private Suite（3 大模块）</text>
+          <text x="314" y="117" text-anchor="middle" font-size="8.6" fill="#115e59">Memory · Career · 每日自动出报</text>
+          <text x="118" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">家庭数据仓（私有）</text>
           <text x="118" y="218" text-anchor="middle" font-size="9.5" fill="#047857">按成员分片无冲突日志</text>
-          <text x="118" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ 自动编译标准 SQLite</text>
+          <text x="118" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ 编译 SQLite Schema v2</text>
           <text x="118" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">随时一键整库导出 ✓</text>
-          <text x="322" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Obsidian 笔记库</text>
-          <text x="322" y="218" text-anchor="middle" font-size="9.5" fill="#047857">纯文本 Markdown 原件</text>
-          <text x="322" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ 个人唯一事实源</text>
+          <text x="322" y="198" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">个人数据仓（私有）</text>
+          <text x="322" y="218" text-anchor="middle" font-size="9.5" fill="#047857">纯文本 Markdown 与 JSON</text>
+          <text x="322" y="234" text-anchor="middle" font-size="9.5" fill="#047857">→ 单向冷备与直连读写</text>
           <text x="322" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">零第三方平台锁定 ✓</text>
         </g>
       </svg>
@@ -490,32 +485,32 @@
 
   <article class="act reveal" id="act-3">
     <div class="act-copy">
-      <div class="act-tag teal"><span class="i18n-en">Act 03 · Strict Domain Isolation</span><span class="i18n-zh">第三幕 · 把边界画死：个人域 vs 家庭域</span></div>
+      <div class="act-tag teal"><span class="i18n-en">Act 03 · Strict Domain Isolation</span><span class="i18n-zh">第三幕 · 三域独立与零交叉隔离</span></div>
       <h2 class="act-title">
         <span class="i18n-en">Systemic thinking means knowing what must never touch.</span>
         <span class="i18n-zh">真正的全局观，首先体现在“把不该混在一起的东西彻底隔开”。</span>
       </h2>
       <p>
-        <span class="i18n-en">Personal thoughts, career drafts, and private briefings belong to me alone. Household finances, pantry inventory, and our son's medical records must be shared smoothly between two partners on mobile. Mixing them into one repository or one permission key would be a design failure.</span>
-        <span class="i18n-zh">个人的职业底稿、私人编年史和每日简报，属于绝对的个人空间；而家庭账本、日用品补货和孩子成长档案，需要夫妻两人在手机上随时协同录入。如果图省事把它们塞进同一个仓库或同一把钥匙，就是架构上的失职。</span>
+        <span class="i18n-en">Personal thoughts, career drafts, and daily briefings belong to me alone. Household finances, pantry inventory, and child growth records must be shared smoothly across <strong>3 role-tiered family accounts (parent / child)</strong> on mobile. Mixing them into one repository, one domain, or one permission key would be a design failure.</span>
+        <span class="i18n-zh">个人的职业底稿、私人编年史和每日简报，属于绝对的个人空间；而家庭账本、日用品补货和孩子成长档案，需要通过 <strong>3 账号权限分级（parent / child）</strong> 在手机端顺畅协同。如果把它们塞进同一个仓库或同一把钥匙，就是架构上的失职。</span>
       </p>
       <p>
-        <span class="i18n-en">So I split the entire infrastructure into two hard-isolated domains — <strong>Private Space (Teal)</strong> and <strong>Family Space (Amber)</strong> — with separate data repositories, separate client-side encryption boundaries, and single-repo least-privilege tokens. Toggle the two spaces on the right to inspect the boundary.</span>
-        <span class="i18n-zh">因此，整套基础设施从第一天就画死了两道硬边界——<strong>私人领域（Teal 主题）</strong>与<strong>家庭领域（Amber 主题）</strong>：数据仓库物理隔离、访问令牌严格限定单库权限、浏览器本地缓存互不越界。点击右侧按钮，看看两个域各自的运行逻辑。</span>
+        <span class="i18n-en">So the entire platform is split into three independent custom domains — <strong>Public Gateway (<code>jonathanzhuxh.com</code>)</strong>, <strong>Private Suite (<code>private.jonathanzhuxh.com</code>, Teal)</strong>, and <strong>Family Suite (<code>family.jonathanzhuxh.com</code>, Amber)</strong>. Both suites share a symmetrical direct-access model: public shell repos hold only static UIs and client-side encrypted credentials; once unlocked in browser memory, each suite uses a strictly single-repo PAT to read and write its own private data repo directly.</span>
+        <span class="i18n-zh">因此，整个平台从域名到数据仓库彻底拆分为三座独立子域：<strong>公开主站（<code>jonathanzhuxh.com</code>）</strong>、<strong>Private Suite（<code>private.jonathanzhuxh.com</code> · Teal）</strong>与 <strong>Family Suite（<code>family.jonathanzhuxh.com</code> · Amber）</strong>。两套应用采用完全对等的直连模式：公开壳仓只存静态界面与客户端对称加密凭据；在浏览器内存解锁后，各自凭严格限定单库的 PAT 直连读写对应私有数据仓。</span>
       </p>
       <div class="thought-quote teal">
-        <span class="i18n-en">“A family token can never touch personal notes. A cached shell can never leak decrypted data.”</span>
-        <span class="i18n-zh">“家庭空间的写入权限绝对碰不到个人笔记库；离线缓存外壳绝对不留存任何明文或密文载荷。”</span>
+        <span class="i18n-en">“A family token can never touch personal notes. A cached shell can never hold sensitive payloads.”</span>
+        <span class="i18n-zh">“家庭空间的写入令牌绝对碰不到个人数据仓；Service Worker 离线缓存只留静态壳，绝不留存任何敏感数据。”</span>
       </div>
     </div>
 
     <div class="act-art">
       <div class="art-toggle-row">
         <button class="art-toggle-btn active-teal" id="btnDomPrivate">
-          <span class="i18n-en">Private Domain (Solo)</span><span class="i18n-zh">私人领域（个人加密域）</span>
+          <span class="i18n-en">Private Suite (Solo)</span><span class="i18n-zh">Private Suite（个人套件）</span>
         </button>
         <button class="art-toggle-btn" id="btnDomFamily">
-          <span class="i18n-en">Family Domain (Dual-User)</span><span class="i18n-zh">家庭领域（双人协同域）</span>
+          <span class="i18n-en">Family Suite (3 Accounts)</span><span class="i18n-zh">Family Suite（3 账号协同）</span>
         </button>
       </div>
       <div id="domainVisual"></div>
@@ -524,59 +519,52 @@
 
   <article class="act reverse reveal" id="act-4">
     <div class="act-copy">
-      <div class="act-tag blue"><span class="i18n-en">Act 04 · Standards Before Scale</span><span class="i18n-zh">第四幕 · 先立规范，再让 AI 规模化交付</span></div>
+      <div class="act-tag blue"><span class="i18n-en">Act 04 · Standards Before Scale</span><span class="i18n-zh">第四幕 · 先立标准，再规模化交付套件</span></div>
       <h2 class="act-title">
-        <span class="i18n-en">Anyone can prompt one toy app. Keeping 7+ apps coherent takes governance.</span>
-        <span class="i18n-zh">用 AI 写一个工具很容易；让 7+ 个应用长期不乱，靠的是底层规范。</span>
+        <span class="i18n-en">Anyone can prompt one toy app. Keeping a 7-repo, 12-module ecosystem coherent takes one unified standard.</span>
+        <span class="i18n-zh">用 AI 写一个玩具很容易；让 7 个仓库、12 个模块长期整齐如一，靠的是统一标准。</span>
       </h2>
       <p>
-        <span class="i18n-en">As the number of apps grew, the real risk wasn't coding speed — it was <strong>entropy</strong>: inconsistent UIs, duplicated encryption scripts, drifting security rules, and AI assistants accidentally breaking old patterns.</span>
-        <span class="i18n-zh">当应用数量从 1 个长到 7 个以上时，真正的风险从来不是“写得够不够快”，而是<strong>系统熵增</strong>：视觉风格越走越偏、加解密脚本到处复制粘贴、AI 在新项目里顺手破坏旧约定。</span>
+        <span class="i18n-en">As capabilities grew, the real risk wasn't coding speed — it was <strong>entropy</strong>: inconsistent UIs, duplicated auth helpers, drifting security rules, and AI assistants accidentally breaking old patterns across repositories.</span>
+        <span class="i18n-zh">随着能力不断增加，真正的风险从来不是“写得够不够快”，而是<strong>系统熵增</strong>：视觉风格越走越偏、鉴权与同步逻辑到处重复、AI 在新改动里顺手破坏旧约定。</span>
       </p>
       <p>
-        <span class="i18n-en">So I extracted two dedicated governance repositories before scaling further: <strong>工程规范库（Standards）</strong> (design tokens, security boundaries, repo skeletons, and a full platform index) and <strong>AI 上下文库（AI Context）</strong> (my thinking models, collaboration rules, and explicit AI boundaries). Every new app inherits the exact same DNA out of the box.</span>
-        <span class="i18n-zh">于是我在扩张之前先抽出了两套专门的治理底座：<strong>工程规范库（Standards）</strong>（统一视觉 Token、安全红线、新应用标准骨架与全平台索引矩阵）和 <strong>AI 上下文库（AI Context）</strong>（沉淀我的思维模型、协作协议与 AI 禁用边界）。此后每一个新应用，都像标准化工厂里装配出来的产品一样整齐可控。</span>
+        <span class="i18n-en">Everything converged into a symmetrical <strong>7-repo architecture</strong> governed by one unified hub: <strong><code>meta_workspace</code></strong>. It pairs engineering standards (design tokens, Light-only UI rules, SW cache redlines, 7-repo index) with AI context and architecture decisions (ADR) — so both suites share the exact same single-PWA structure, responsive grid, and security contract.</span>
+        <span class="i18n-zh">最终整套体系收敛为结构严整的<strong>7 仓对称架构</strong>，并由唯一的治理中心 <strong><code>meta_workspace</code></strong> 统一约束：把工程规范（视觉 Token、Light-only 基线、Service Worker 缓存红线、全平台权限索引）与 AI 上下文、架构决策日志（ADR）合而为一——两套 Suite 从此共享完全同构的骨架、设置模型与安全契约。</span>
       </p>
       <div class="thought-quote">
-        <span class="i18n-en">“I don't compete on syntax. I act as the System Architect &amp; Standard Setter — and AI executes inside the guardrails.”</span>
-        <span class="i18n-zh">“我不去拼手写底层语法的速度；我负责定架构、立规矩、划护栏，AI 在我定义的标准框架内高速实现。”</span>
+        <span class="i18n-en">“I don't compete on syntax. I design the Suite and its Standard — and AI builds inside the guardrails.”</span>
+        <span class="i18n-zh">“我不去拼手写语法的速度；我负责定义 Suite 的边界与背后的一套标准，AI 在护栏内高效实现。”</span>
       </div>
     </div>
 
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <rect x="24" y="50" width="188" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-        <rect x="228" y="50" width="188" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-        <path d="M 118 122 L 220 148 M 322 122 L 220 148" stroke="#2563eb" stroke-width="2"/>
+        <rect x="24" y="50" width="392" height="72" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+        <path d="M 220 122 L 220 148" stroke="#2563eb" stroke-width="2"/>
         <rect x="24" y="150" width="392" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
         <path d="M 220 204 L 220 220" stroke="#059669" stroke-width="2"/>
         <rect x="24" y="222" width="392" height="48" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
         <g class="i18n-en">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1.2">3-TIER GOVERNANCE ARCHITECTURE</text>
-          <text x="118" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Engineering Standards</text>
-          <text x="118" y="95" text-anchor="middle" font-size="9.5" fill="#1e40af">Design Tokens · Security Rules</text>
-          <text x="118" y="110" text-anchor="middle" font-size="9.5" fill="#2563eb">Templates · Platform Index</text>
-          <text x="322" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">AI Context</text>
-          <text x="322" y="95" text-anchor="middle" font-size="9.5" fill="#1e40af">Thinking Models · Working Style</text>
-          <text x="322" y="110" text-anchor="middle" font-size="9.5" fill="#2563eb">Human-AI Contract &amp; Guardrails</text>
-          <text x="220" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Shared Runtime &amp; Data Pipelines</text>
-          <text x="220" y="192" text-anchor="middle" font-size="9.5" fill="#475569">jonathanzhuxh.github.io (/private/ &amp; /family/) · CI Builders</text>
-          <text x="220" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">7+ Cohesive Production Apps</text>
-          <text x="220" y="260" text-anchor="middle" font-size="9.3" fill="#047857">Consistent UX · Zero secret leaks · Rapid delivery</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1.2">UNIFIED GOVERNANCE &amp; SYMMETRIC ARCHITECTURE</text>
+          <text x="220" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">Unified Hub · meta_workspace</text>
+          <text x="220" y="94" text-anchor="middle" font-size="9.5" fill="#1e40af">DESIGN.md · Security &amp; SW Rules · 7-Repo Index</text>
+          <text x="220" y="109" text-anchor="middle" font-size="9.5" fill="#2563eb">Thinking Models · Decisions (ADR) · Human-AI Guardrails</text>
+          <text x="220" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">3 Independent Domains · Symmetrical Direct-Repo Shells</text>
+          <text x="220" y="192" text-anchor="middle" font-size="9.5" fill="#475569">jonathanzhuxh.com (Gateway) · family.* · private.*</text>
+          <text x="220" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">7-Repo Ecosystem · 12 Production Modules (9 + 3)</text>
+          <text x="220" y="260" text-anchor="middle" font-size="9.3" fill="#047857">One standard UX · Zero RSA overhead · Least-privilege isolation</text>
         </g>
         <g class="i18n-zh">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1">三层元仓库治理架构</text>
-          <text x="118" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">工程规范库</text>
-          <text x="118" y="95" text-anchor="middle" font-size="9.5" fill="#1e40af">视觉 Token · 安全红线规范</text>
-          <text x="118" y="110" text-anchor="middle" font-size="9.5" fill="#2563eb">标准模板 · 全平台运维索引</text>
-          <text x="322" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">AI 上下文库</text>
-          <text x="322" y="95" text-anchor="middle" font-size="9.5" fill="#1e40af">思维模型 · 工程协作偏好</text>
-          <text x="322" y="110" text-anchor="middle" font-size="9.5" fill="#2563eb">人机协作契约与越界护栏</text>
-          <text x="220" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">共享运行时底座与自动化编译流水线</text>
-          <text x="220" y="192" text-anchor="middle" font-size="9.5" fill="#475569">主站双域运行时 (/private/ &amp; /family/) · CI 自动构建</text>
-          <text x="220" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">7+ 个高度一致的生产级应用</text>
-          <text x="220" y="260" text-anchor="middle" font-size="9.3" fill="#047857">交互统一 · 零密钥泄露 · 标准化快速装配</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1">统一治理中心与 7 仓对称架构</text>
+          <text x="220" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">统一元规范中心 · meta_workspace</text>
+          <text x="220" y="94" text-anchor="middle" font-size="9.5" fill="#1e40af">视觉 Token · 安全与缓存红线 · 7 仓运维矩阵</text>
+          <text x="220" y="109" text-anchor="middle" font-size="9.5" fill="#2563eb">思维模型 · 关键决策日志 (ADR) · AI 越界护栏</text>
+          <text x="220" y="174" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">三域独立子域 · 零 RSA 同构直连底座</text>
+          <text x="220" y="192" text-anchor="middle" font-size="9.5" fill="#475569">jonathanzhuxh.com（主站网关）· family.* · private.*</text>
+          <text x="220" y="244" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">7 仓对称生态 · 双套件共 12 个生产模块（9 + 3）</text>
+          <text x="220" y="260" text-anchor="middle" font-size="9.3" fill="#047857">交互高度一致 · 零密钥泄露 · 标准化快速演进</text>
         </g>
       </svg>
     </div>
@@ -584,22 +572,22 @@
 
   <article class="act reveal" id="act-5">
     <div class="act-copy">
-      <div class="act-tag amber"><span class="i18n-en">Act 05 · One Continuous Lineage</span><span class="i18n-zh">第五幕 · 一脉相承的底层基因</span></div>
+      <div class="act-tag amber"><span class="i18n-en">Act 05 · One Continuous Lineage</span><span class="i18n-zh">第五幕 · 一脉相承：交付 Suite 与标准</span></div>
       <h2 class="act-title">
-        <span class="i18n-en">From OD/EL and CRRA to LifeOS — the exact same DNA, evolved.</span>
-        <span class="i18n-zh">从 OD/EL、CRRA 到 LifeOS：换了战场，底层基因一脉相承。</span>
+        <span class="i18n-en">From OD/EL and CRRA to LifeOS — never just one tool, always a Suite and a Standard.</span>
+        <span class="i18n-zh">从 OD/EL、CRRA 到 LifeOS：交付的从来不是单一工具，而是一套 Suite 与背后的标准。</span>
       </h2>
       <p>
-        <span class="i18n-en">Looking back, <strong>Personal Data Infrastructure</strong> isn't a departure from my banking career — it's the purest proof of it. In 2021 (<strong>OD/EL</strong>), I learned to fix messy operations by building a clean data model first. In 2023 (<strong>CRRA</strong>), I scaled that into decoupled layers and sustainable handover standards across 900+ reports.</span>
-        <span class="i18n-zh">回头看，<strong>人生基础设施（LifeOS）</strong>根本不是离开银行后的“跨界副业”，而是我过去 12 年能力最纯粹的延续。2021 年的 <strong>OD/EL</strong>，教会我用统一数据模型和日常习惯终结救火；2023 年的 <strong>CRRA</strong>，让我把解耦架构、安全边界与交接规范落到了 900+ 张报表上。</span>
+        <span class="i18n-en">Looking across every chapter, the pattern is unmistakable: I have never built isolated one-off scripts. In 2021 (<strong>OD/EL</strong>), I delivered a 5-layer reporting suite and a daily pre-validation routine that turned a 6-day crisis into 30 minutes across 5 regulatory returns. In 2023 (<strong>CRRA</strong>), I scaled that into an auditable 3+6 automation suite and a bank-wide reporting standard across 900+ report instances.</span>
+        <span class="i18n-zh">把时间线拉长来看，一个核心规律无比清晰：<strong>我交付的从来不是单一工具或零散脚本，而是一套完整的 Suite（套件）与其背后的一套标准（Standard）</strong>。2021 年的 <strong>OD/EL</strong>，交付的是支撑 5 类周期报表的小型套件与每日 5 分钟数据清洁标准；2023 年的 <strong>CRRA</strong>，交付的是覆盖 900+ 报表实例的可审计套件与跨业务线沿用的部门级标准。</span>
       </p>
       <p>
-        <span class="i18n-en">In 2026 (<strong>LifeOS</strong>), without an enterprise IT department or expensive low-code licenses, that exact same architectural thinking — paired with AI execution — built an entire living operating system that my family relies on every day.</span>
-        <span class="i18n-zh">到了 2026 年的 <strong>LifeOS</strong>，没有大行的 IT 团队，也没有动辄数十万的商业软件，同一套系统性架构思维配合 AI 执行，直接长成了一套我和家人每天都在手机上真实运转的活系统。</span>
+        <span class="i18n-en">In 2026 (<strong>LifeOS</strong>), without an enterprise IT team or commercial SaaS licenses, that exact same discipline converged into two cohesive PWA suites (<strong>Family Suite</strong> &amp; <strong>Private Suite</strong>) governed by one unified <code>meta_workspace</code> standard — running cleanly every day across 7 symmetrical repositories.</span>
+        <span class="i18n-zh">到了 2026 年的 <strong>LifeOS</strong>，没有大行的 IT 团队，也没有昂贵的商业软件，同一套方法论最终收敛为 <strong>7 仓对称架构</strong>下的两大生产套件（<strong>Family Suite</strong> 与 <strong>Private Suite</strong>）与统一的 <code>meta_workspace</code> 标准体系，每天稳稳运转在真实生活里。</span>
       </p>
       <div class="thought-quote amber">
-        <span class="i18n-en">“Tools change from Excel to Dataiku to AI. Systemic thinking is the constant that compounds.”</span>
-        <span class="i18n-zh">“工具从 Excel 变成 Dataiku 再变成 AI；真正能够复利、穿越周期的，永远是系统性的全局思维。”</span>
+        <span class="i18n-en">“Tools change from Excel to Dataiku to AI. What compounds across every era is delivering a cohesive Suite backed by a repeatable Standard.”</span>
+        <span class="i18n-zh">“工具从 Excel 变成 Dataiku 再变成 AI；真正穿越周期的，永远是「一套协同运转的 Suite + 一套可复用的 Standard」。”</span>
       </div>
     </div>
 
@@ -610,22 +598,22 @@
         <rect x="24" y="124" width="392" height="62" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
         <rect x="24" y="198" width="392" height="68" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
         <g class="i18n-en">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">THE EVOLUTION OF ONE METHODOLOGY</text>
-          <text x="42" y="75" font-size="12" font-weight="800" fill="#0f172a">2021 · OD/EL (Data Model First)</text>
-          <text x="42" y="96" font-size="10.2" fill="#475569">Clean 5-layer model + daily hygiene replaced 6-day crisis</text>
-          <text x="42" y="149" font-size="12" font-weight="800" fill="#1e3a8a">2023 · CRRA (Decoupling &amp; Governance)</text>
-          <text x="42" y="170" font-size="10.2" fill="#1e40af">3+6 model + low-code isolation outlived builder &amp; platform</text>
-          <text x="42" y="223" font-size="12" font-weight="800" fill="#065f46">2026 · LifeOS (Systemic AI Architecture)</text>
-          <text x="42" y="244" font-size="10.2" fill="#047857">Data ownership + domain isolation + meta standards at zero cost</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">THE EVOLUTION: ALWAYS A SUITE &amp; A STANDARD</text>
+          <text x="42" y="75" font-size="12" font-weight="800" fill="#0f172a">2021 · OD/EL (Reporting Suite &amp; Routine)</text>
+          <text x="42" y="96" font-size="10.2" fill="#475569">5-layer model + daily hygiene standard across 5 returns</text>
+          <text x="42" y="149" font-size="12" font-weight="800" fill="#1e3a8a">2023 · CRRA (Enterprise Suite &amp; Standard)</text>
+          <text x="42" y="170" font-size="10.2" fill="#1e40af">3+6 model + governance standard scaled to 900+ reports</text>
+          <text x="42" y="223" font-size="12" font-weight="800" fill="#065f46">2026 · LifeOS (7-Repo Suites &amp; Unified Standard)</text>
+          <text x="42" y="244" font-size="10.2" fill="#047857">Family (9) + Private (3) PWA suites under meta_workspace</text>
         </g>
         <g class="i18n-zh">
-          <text x="24" y="32" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1">同一套方法论的三次演进</text>
-          <text x="42" y="75" font-size="12" font-weight="800" fill="#0f172a">2021 · OD/EL（数据模型优先）</text>
-          <text x="42" y="96" font-size="10.2" fill="#475569">5 层模型 + 每日 5 分钟清洁，终结 6 天报送困局</text>
-          <text x="42" y="149" font-size="12" font-weight="800" fill="#1e3a8a">2023 · CRRA（解耦与可持续治理）</text>
-          <text x="42" y="170" font-size="10.2" fill="#1e40af">3+6 解耦模型 + 白盒规范，穿越人员离职与平台退役</text>
-          <text x="42" y="223" font-size="12" font-weight="800" fill="#065f46">2026 · LifeOS（AI 时代全局基础设施）</text>
-          <text x="42" y="244" font-size="10.2" fill="#047857">数据主权 + 双域隔离 + 元规范治理，零成本落地生产级系统</text>
+          <text x="24" y="32" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1">三次演进：始终交付「一套 Suite + 一套标准」</text>
+          <text x="42" y="75" font-size="12" font-weight="800" fill="#0f172a">2021 · OD/EL（小型套件与日常标准）</text>
+          <text x="42" y="96" font-size="10.2" fill="#475569">5 层模型 + 每日 5 分钟清洁标准，支撑 5 类周期报表</text>
+          <text x="42" y="149" font-size="12" font-weight="800" fill="#1e3a8a">2023 · CRRA（部门级套件与标准）</text>
+          <text x="42" y="170" font-size="10.2" fill="#1e40af">3+6 解耦模型 + 白盒标准，规模化覆盖 900+ 报表</text>
+          <text x="42" y="223" font-size="12" font-weight="800" fill="#065f46">2026 · LifeOS（双域套件与统一元标准）</text>
+          <text x="42" y="244" font-size="10.2" fill="#047857">7 仓对称架构：9+3 双 Suite 协同，由 meta_workspace 统一治理</text>
         </g>
       </svg>
     </div>
@@ -639,12 +627,12 @@
           <span class="i18n-zh">第二层 · 全局架构与底层规范</span>
         </div>
         <h2 class="bridge-title">
-          <span class="i18n-en">Inspect the Topology, Data Contracts &amp; Governance Standards</span>
-          <span class="i18n-zh">进入架构深挖页：全局拓扑、数据规范与双域隔离设计</span>
+          <span class="i18n-en">Inspect the 7-Repo Topology, Data Contracts &amp; Suite Standard</span>
+          <span class="i18n-zh">进入架构深挖页：7 仓对称拓扑、数据契约与双 Suite 标准</span>
         </h2>
         <p class="bridge-desc">
-          <span class="i18n-en">Step into Page 2 for the interactive ecosystem map, the data &amp; development contracts that keep 7+ apps coherent, and the 1-to-1 architectural lineage with CRRA and OD/EL.</span>
-          <span class="i18n-zh">欢迎进入第二页——用交互式拓扑图查看整套系统如何分层运转，拆解支撑 7+ 应用不失控的数据规范与工程标准，以及它与 CRRA / OD/EL 一脉相承的设计决策。</span>
+          <span class="i18n-en">Step into Page 2 for the interactive 7-repo ecosystem map, the data &amp; engineering contracts governing all 12 modules across two cohesive suites, and the 1-to-1 lineage with CRRA and OD/EL.</span>
+          <span class="i18n-zh">欢迎进入第二页——用交互式拓扑图查看 7 仓对称系统如何协同运转，拆解支撑双套件 12 个模块的数据契约与 <code>meta_workspace</code> 统一规范，以及它与 CRRA / OD/EL 一脉相承的 Suite 演进逻辑。</span>
         </p>
         <a href="./deep-dive.html" class="bridge-btn">
           <span class="i18n-en">Enter Architecture Deep-Dive →</span>
@@ -658,10 +646,10 @@
           <span class="i18n-zh">第二页核心内容</span>
         </div>
         <ul class="bridge-list">
-          <li><span class="bridge-dot"></span><span class="i18n-en">Interactive 4-Layer Ecosystem Topology</span><span class="i18n-zh">可点击 4 层全局拓扑图（数据流 / 安全流 / 治理流）</span></li>
-          <li><span class="bridge-dot"></span><span class="i18n-en">Data Contracts Before UI (Sharded JSONL &amp; Vault)</span><span class="i18n-zh">数据规范先于应用（无冲突分片日志与加密信封）</span></li>
-          <li><span class="bridge-dot"></span><span class="i18n-en">Private vs. Family Isolation Matrix</span><span class="i18n-zh">私人域 vs 家庭域的物理与权限隔离矩阵</span></li>
-          <li><span class="bridge-dot"></span><span class="i18n-en">1-to-1 Lineage: OD/EL → CRRA → LifeOS</span><span class="i18n-zh">一脉相承：OD/EL → CRRA → LifeOS 演进对照</span></li>
+          <li><span class="bridge-dot"></span><span class="i18n-en">Interactive 7-Repo &amp; 3-Domain Topology</span><span class="i18n-zh">可点击 7 仓三域全局拓扑图（家庭流 / 私人流 / 治理流）</span></li>
+          <li><span class="bridge-dot"></span><span class="i18n-en">Data Contracts (Sharded JSONL SQLite v2 &amp; Markdown)</span><span class="i18n-zh">数据契约先于应用（分片 JSONL 编译 SQLite v2 与纯文本底座）</span></li>
+          <li><span class="bridge-dot"></span><span class="i18n-en">Symmetrical Zero-RSA Direct-Repo Security Model</span><span class="i18n-zh">双 Suite 零 RSA 对等直连与单库最小权限隔离矩阵</span></li>
+          <li><span class="bridge-dot"></span><span class="i18n-en">Suite &amp; Standard Lineage: OD/EL → CRRA → LifeOS</span><span class="i18n-zh">一脉相承：OD/EL → CRRA → LifeOS 套件与标准演进对照</span></li>
           <li><span class="bridge-dot"></span><span class="i18n-en">Human-Architected, AI-Accelerated Contract</span><span class="i18n-zh">人定架构与规范、AI 负责实现的协作边界</span></li>
         </ul>
       </div>
@@ -703,68 +691,68 @@
     if (domainMode === 'private') {
       const c = lang === 'zh'
         ? {
-            title: '私人领域 · Private Space（#0f766e Teal）',
-            sub: '单人专属 · 静态加密 · 绝对不与家庭库混用',
-            apps: 'Career Studio · Private Memory · Newspaper · EPS',
+            title: 'Private Suite · private.jonathanzhuxh.com（#0f766e）',
+            sub: '单人专属 · 零 RSA 壳仓 · 浏览器直连个人数据仓',
+            apps: 'Memory · Career · Newspaper（每日 20:00 自动出报）',
             dataTitle: '数据与安全边界',
-            data1: '• 数据源：Obsidian Vault → 单向公钥加密发布',
-            data2: '• 解密：仅在浏览器本地内存完成，密钥用完即清零',
-            data3: '• 权限：回写令牌严格限定单库，绝不触碰其他空间'
+            data1: '• 凭据：PAT 与 API Key 客户端对称加密存储，内存解锁直连',
+            data2: '• 数据：个人数据仓明文 Markdown/JSON 读写，同步冷备',
+            data3: '• 隔离：令牌严格限定个人数据仓，SW 绝不缓存敏感路径'
           }
         : {
-            title: 'Private Domain · Solo Space (#0f766e Teal)',
-            sub: 'Single-owner · Client-encrypted · Isolated from Family',
-            apps: 'Career Studio · Private Memory · Newspaper · EPS',
+            title: 'Private Suite · private.jonathanzhuxh.com (#0f766e)',
+            sub: 'Single-owner · Zero-RSA shell · Direct private-repo R/W',
+            apps: 'Memory · Career · Newspaper (Automated Daily 20:00 SGT)',
             dataTitle: 'Data & Security Boundary',
-            data1: '• Source: Obsidian Vault → One-way encrypted publish',
-            data2: '• Decrypt: In-browser memory only; keys wiped after use',
-            data3: '• Scope: Write token strictly scoped to personal repo only'
+            data1: '• Auth: PAT & API key encrypted client-side; unlocked in memory',
+            data2: '• Data: Plain-text Markdown & JSON in Private Repo + cold backup',
+            data3: '• Scope: PAT scoped to Private Repo only; SW never caches data'
           };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
           <rect x="22" y="20" width="396" height="68" rx="10" fill="#ffffff" stroke="#99f6e4"/>
-          <text x="220" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">${c.title}</text>
+          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">${c.title}</text>
           <text x="220" y="64" text-anchor="middle" font-size="10" fill="#115e59">${c.sub}</text>
-          <text x="220" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">${c.apps}</text>
+          <text x="220" y="79" text-anchor="middle" font-size="9.3" font-weight="700" fill="#0f766e">${c.apps}</text>
           <rect x="22" y="104" width="396" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="40" y="129" font-size="11.5" font-weight="800" fill="#0f172a">${c.dataTitle}</text>
-          <text x="40" y="154" font-size="10.2" fill="#334155">${c.data1}</text>
-          <text x="40" y="177" font-size="10.2" fill="#334155">${c.data2}</text>
-          <text x="40" y="200" font-size="10.2" font-weight="600" fill="#0f766e">${c.data3}</text>
+          <text x="40" y="154" font-size="10.1" fill="#334155">${c.data1}</text>
+          <text x="40" y="177" font-size="10.1" fill="#334155">${c.data2}</text>
+          <text x="40" y="200" font-size="10.1" font-weight="600" fill="#0f766e">${c.data3}</text>
         </svg>`;
     } else {
       const c = lang === 'zh'
         ? {
-            title: '家庭领域 · Family Space（#b45309 Amber）',
-            sub: '两个家庭用户移动端协同 · 并发写入零冲突',
-            apps: 'Family Finance · Family Storage · Little Orbit',
+            title: 'Family Suite · family.jonathanzhuxh.com（#b45309）',
+            sub: '3 账号权限分级（parent / child）· 9 大平权模块单 PWA',
+            apps: 'Finance · Storage · Weather · Wishlist · Tasks · Journal · Health · Vault · Orbit',
             dataTitle: '协同与隔离契约',
-            data1: '• 写入：两个家庭用户各自追加独立 JSONL 分片，手机端永不撞车',
-            data2: '• 编译：Actions 自动汇总为带外键校验的 SQLite 数据库',
-            data3: '• 隔离：家庭令牌仅限家庭数据仓，绝对碰不到个人笔记'
+            data1: '• 写入：分片 JSONL 并发零冲突；Vault 字段端侧对称加密',
+            data2: '• 编译：Actions 编译 SQLite Schema v2（整数货币单位）',
+            data3: '• 隔离：家庭 PAT 严格限定家庭数据仓，绝不触碰个人数据仓'
           }
         : {
-            title: 'Family Domain · Dual-User Space (#b45309 Amber)',
-            sub: 'Two household members · Zero-conflict concurrent writes',
-            apps: 'Family Finance · Family Storage · Little Orbit',
+            title: 'Family Suite · family.jonathanzhuxh.com (#b45309)',
+            sub: '3-account RBAC (parent / child) · 9 equal modules in 1 PWA',
+            apps: 'Finance · Storage · Weather · Wishlist · Tasks · Journal · Health · Vault · Orbit',
             dataTitle: 'Collaboration & Isolation Contract',
-            data1: '• Writes: Two household members append to separate JSONL shards — zero conflicts',
-            data2: '• Compile: CI builds validated SQLite with foreign-key checks',
-            data3: '• Isolation: Family token scoped ONLY to the Family Data Repo'
+            data1: '• Writes: Sharded JSONL prevents collisions; Vault fields AES-GCM',
+            data2: '• Compile: CI builds SQLite Schema v2 (integer currency units)',
+            data3: '• Isolation: Family PAT scoped ONLY to the Family Data Repo'
           };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
           <rect x="22" y="20" width="396" height="68" rx="10" fill="#ffffff" stroke="#fde68a"/>
-          <text x="220" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">${c.title}</text>
+          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">${c.title}</text>
           <text x="220" y="64" text-anchor="middle" font-size="10" fill="#92400e">${c.sub}</text>
-          <text x="220" y="79" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">${c.apps}</text>
+          <text x="220" y="79" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">${c.apps}</text>
           <rect x="22" y="104" width="396" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="40" y="129" font-size="11.5" font-weight="800" fill="#0f172a">${c.dataTitle}</text>
-          <text x="40" y="154" font-size="10.2" fill="#334155">${c.data1}</text>
-          <text x="40" y="177" font-size="10.2" fill="#334155">${c.data2}</text>
-          <text x="40" y="200" font-size="10.2" font-weight="600" fill="#b45309">${c.data3}</text>
+          <text x="40" y="154" font-size="10.1" fill="#334155">${c.data1}</text>
+          <text x="40" y="177" font-size="10.1" fill="#334155">${c.data2}</text>
+          <text x="40" y="200" font-size="10.1" font-weight="600" fill="#b45309">${c.data3}</text>
         </svg>`;
     }
   }
