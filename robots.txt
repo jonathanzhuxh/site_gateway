@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /private/
-Disallow: /family/
 
 Sitemap: https://jonathanzhuxh.com/sitemap.xml
