@@ -932,24 +932,56 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
-@media (max-width: 480px) {
-      .meta-strip { grid-template-columns: 1fr; }
+.arch-workspace > *,
+.model-layout > *,
+.ba-grid > *,
+.decisions > *,
+.cta-grid > *,
+.hero-kpis > *,
+.meta-strip > * {
+      min-width: 0;
+    }
+.svg-stage,
+.code-snippet {
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+.meta-item-val,
+.md-title,
+.inspector-title,
+.decision-choice,
+.ba-steps li {
+      overflow-wrap: break-word;
     }
 @media (max-width: 960px) {
       .arch-workspace { grid-template-columns: 1fr; }
-    }
-@keyframes flowDash {
-      to { stroke-dashoffset: -26; }
-    }
-@media (max-width: 600px) {
-      .step-body { padding: 14px 18px 18px; }
-    }
-@media (max-width: 680px) {
-      .decisions { grid-template-columns: 1fr; }
+      .inspector { position: static; top: auto; }
     }
 @media (max-width: 800px) {
       .bridge-card { grid-template-columns: 1fr; padding: 30px 22px; gap: 24px; }
     }
 @media (max-width: 720px) {
       .nav-back, .nav-deep, .lang-toggle, .art-toggle-btn { min-height: 44px; display: inline-flex; align-items: center; }
+    }
+@media (max-width: 680px) {
+      .decisions { grid-template-columns: 1fr; }
+    }
+@media (max-width: 640px) {
+      .kpi-card { padding: 14px 16px; }
+      .kpi-val { font-size: clamp(1.35rem, 5vw, 1.85rem); }
+      .kpi-val span { font-size: 0.72em; }
+      .model-detail, .inspector, .ba-card { padding: 18px 16px; }
+      .svg-stage { padding: 10px; }
+      .tab-bar { gap: 6px; }
+      .tab-btn { padding: 8px 12px; font-size: 12.5px; }
+      .code-snippet { font-size: 11px; padding: 10px 12px; }
+    }
+@media (max-width: 600px) {
+      .step-body { padding: 14px 18px 18px; }
+    }
+@media (max-width: 480px) {
+      .meta-strip { grid-template-columns: 1fr; }
+    }
+@keyframes flowDash {
+      to { stroke-dashoffset: -26; }
     }
