@@ -201,23 +201,21 @@
         }
     .cal-label {
           font-size: 13px; font-weight: 700; color: var(--heading);
-          display: flex; align-items: center; gap: 8px;
+          display: flex; align-items: flex-start; gap: 8px; line-height: 1.45;
         }
     .cal-tag {
           font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
           text-transform: uppercase; letter-spacing: 0.06em;
+          flex-shrink: 0; margin-top: 2px;
         }
     .cal-tag.bad  { background: var(--rose-soft); color: #be123c; }
     .cal-tag.good { background: var(--green-soft); color: #065f46; }
     .cal-summary { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 600; }
     .cal-strip {
           display: grid;
-          grid-template-columns: repeat(22, 1fr) 6px repeat(6, 1fr);
+          grid-template-columns: repeat(22, minmax(0, 1fr)) 6px repeat(6, minmax(0, 1fr));
           gap: 4px;
           align-items: end;
-        }
-    @media (max-width: 720px) {
-          .cal-strip { gap: 2px; }
         }
     .cal-cell {
           height: 30px;
@@ -227,6 +225,7 @@
           font-family: var(--font-mono);
           font-size: 9px;
           font-weight: 600;
+          min-width: 0;
         }
     .cal-cell.idle { background: #f1f5f9; border: 1px solid #e2e8f0; color: #94a3b8; }
     .cal-cell.panic { background: #ffe4e6; border: 1px solid #fda4af; color: #be123c; height: 42px; }
@@ -235,9 +234,17 @@
     .cal-cell.free { background: #f8fafc; border: 1px dashed #cbd5e1; color: #94a3b8; }
     .cal-divider { height: 42px; width: 2px; background: var(--border-strong); justify-self: center; border-radius: 2px; }
     .cal-axis {
-          display: flex; justify-content: space-between;
+          display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px;
           margin-top: 8px;
           font-size: 11px; color: var(--muted);
+        }
+    @media (max-width: 720px) {
+          .cal-strip { gap: 2px; }
+        }
+    @media (max-width: 640px) {
+          .cal-box { padding: 16px 14px; }
+          .cal-strip { grid-template-columns: repeat(22, minmax(0, 1fr)) 4px repeat(6, minmax(0, 1fr)); gap: 2px; }
+          .cal-cell { font-size: 0; border-radius: 3px; }
         }
     .tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab-btn.active { background: var(--heading); border-color: var(--heading); color: #fff; box-shadow: var(--shadow-sm); }
