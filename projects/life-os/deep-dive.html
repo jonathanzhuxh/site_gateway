@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Data Infrastructure — Architecture &amp; Governance | Jonathan Zhu</title>
-  <meta name="description" content="Architecture &amp; governance deep-dive: how a 7-repo symmetric architecture, zero-RSA direct access, and unified meta_workspace standards power 12 personal and family modules across two PWA suites." />
+  <title>Personal &amp; Family Infrastructure — Architecture &amp; Governance | Jonathan Zhu</title>
+  <meta name="description" content="Architecture &amp; governance deep-dive: how a 7-repo symmetric architecture, zero-RSA direct access, and unified meta_workspace standards power 14 personal and family modules across two PWA suites." />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="Personal Data Infrastructure — Architecture &amp; Governance | Jonathan Zhu" />
+  <meta property="og:title" content="Personal &amp; Family Infrastructure — Architecture &amp; Governance | Jonathan Zhu" />
   <meta property="og:description" content="Systemic thinking, data standards, and human-AI governance across a zero-backend personal data platform." />
   <meta name="theme-color" content="#2563eb" />
   <link rel="canonical" href="https://jonathanzhuxh.com/projects/life-os/deep-dive.html" />
@@ -171,13 +171,13 @@
 
   <header class="hero">
     <div class="hero-eyebrow">
-      <span class="i18n-en">Architecture &amp; Governance Deep-Dive · Project LifeOS</span>
-      <span class="i18n-zh">全局架构与治理规范深挖 · 项目 LifeOS</span>
+      <span class="i18n-en">Architecture &amp; Governance Deep-Dive · Personal &amp; Family Infrastructure</span>
+      <span class="i18n-zh">全局架构与治理规范深挖 · 人生基础设施与家庭基础设施</span>
     </div>
 
     <h1 class="hero-title">
-      <span class="i18n-en"><em>Personal Data Infrastructure</em>: 7-Repo Architecture, Isolation &amp; Standards</span>
-      <span class="i18n-zh"><em>人生基础设施</em>：7 仓对称架构、三域隔离与双套件标准</span>
+      <span class="i18n-en"><em>Personal &amp; Family Infrastructure</em>: 7-Repo Architecture, Isolation &amp; Standards</span>
+      <span class="i18n-zh"><em>人生基础设施与家庭基础设施</em>：7 仓对称架构、三域隔离与双套件标准</span>
     </h1>
 
     <p class="hero-lead">
@@ -191,15 +191,15 @@
 
     <div class="hero-actions">
       <a href="./" class="hero-btn ghost">
-        <span class="i18n-en">← Read the 2-Min Story First</span>
+        <span class="i18n-en">← Read the Retrospective Story First</span>
         <span class="i18n-zh">← 先看故事页总览</span>
       </a>
     </div>
 
     <div class="hero-kpis">
       <div class="kpi-card">
-        <div class="kpi-val">12<span> (9+3)</span></div>
-        <div class="kpi-label"><span class="i18n-en">Modules across 2 PWA suites</span><span class="i18n-zh">双套件 9+3 生产级模块</span></div>
+        <div class="kpi-val">14<span> (9+5)</span></div>
+        <div class="kpi-label"><span class="i18n-en">Production modules across 2 PWA suites</span><span class="i18n-zh">双套件 9+5 生产级模块</span></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">7</div>
@@ -230,7 +230,7 @@
       </div>
       <div>
         <div class="meta-item-label"><span class="i18n-en">Methodology Lineage</span><span class="i18n-zh">方法论渊源</span></div>
-        <div class="meta-item-val"><span class="i18n-en">Suite &amp; Standard: OD/EL → CRRA → LifeOS</span><span class="i18n-zh">Suite 与标准一脉相承：OD/EL → CRRA → LifeOS</span></div>
+        <div class="meta-item-val"><span class="i18n-en">Suite &amp; Standard: OD/EL → CRRA → Personal &amp; Family Infrastructure</span><span class="i18n-zh">Suite 与标准一脉相承：OD/EL → CRRA → 人生与家庭基础设施</span></div>
       </div>
     </div>
   </header>
@@ -253,8 +253,8 @@
         <span class="i18n-zh">场景 B：9 大平权家庭套件</span>
       </button>
       <button class="tab-btn" data-scenario="career">
-        <span class="i18n-en">Scenario C: Private Suite (3 Modules)</span>
-        <span class="i18n-zh">场景 C：个人套件与每日自动出报</span>
+        <span class="i18n-en">Scenario C: Private Suite (5 Modules)</span>
+        <span class="i18n-zh">场景 C：个人套件（5 大生产模块）</span>
       </button>
     </div>
 
@@ -359,8 +359,8 @@
             <g class="svg-node" data-node="private_data">
               <rect class="node-box" x="504" y="132" width="156" height="80" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
               <text x="582" y="153" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e"><tspan class="i18n-en">meta_private</tspan><tspan class="i18n-zh">meta_private（个人仓）</tspan></text>
-              <text x="582" y="171" text-anchor="middle" font-size="9" fill="#115e59">Career · Memory</text>
-              <text x="582" y="189" text-anchor="middle" font-size="8.8" fill="#475569">Daily Auto Newspaper</text>
+              <text x="582" y="171" text-anchor="middle" font-size="8.8" fill="#115e59">Accounts · Memory · Career</text>
+              <text x="582" y="189" text-anchor="middle" font-size="8.6" fill="#475569">Newspaper (20:00 SGT Auto)</text>
             </g>
 
             <!-- Data <-> Suite Direct Scoped PAT Flows -->
@@ -382,7 +382,7 @@
               <rect class="node-box" x="238" y="278" width="204" height="68" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
               <text x="340" y="298" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1e3a8a">site_gateway</text>
               <text x="340" y="315" text-anchor="middle" font-size="9.2" fill="#2563eb">jonathanzhuxh.com</text>
-              <text x="340" y="332" text-anchor="middle" font-size="8.7" fill="#475569">/projects/ · /shared/ Core · Gateways</text>
+              <text x="340" y="332" text-anchor="middle" font-size="8.7" fill="#475569">Portfolio · /projects/ · Pure Static</text>
             </g>
 
             <g class="svg-node" data-node="private_suite">
@@ -403,15 +403,15 @@
               <rect class="node-box" x="8" y="386" width="324" height="94" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
               <text x="170" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#92400e"><tspan class="i18n-en">Family Suite · 9 Equal Modules (Amber)</tspan><tspan class="i18n-zh">Family Suite · 9 大平权模块（Amber）</tspan></text>
               <text x="170" y="427" text-anchor="middle" font-size="9.4" fill="#334155">Finance · Storage · Weather · Wishlist · Tasks</text>
-              <text x="170" y="443" text-anchor="middle" font-size="9.4" fill="#334155">Journal · Health · Vault · Orbit</text>
-              <text x="170" y="464" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">3 Accounts (parent / child) · Vault Field AES-GCM</text>
+              <text x="170" y="443" text-anchor="middle" font-size="9.4" fill="#334155">Journal · Health · Vault · Contact</text>
+              <text x="170" y="464" text-anchor="middle" font-size="8.8" font-weight="600" fill="#b45309">3 Accounts (parent / child) · Vault/Contact AES-GCM</text>
             </g>
 
             <g class="svg-node" data-node="private_apps">
               <rect class="node-box" x="348" y="386" width="324" height="94" rx="12" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-              <text x="510" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Private Suite · 3 Modules (Teal)</tspan><tspan class="i18n-zh">Private Suite · 3 大模块（Teal）</tspan></text>
-              <text x="510" y="428" text-anchor="middle" font-size="9.6" fill="#334155">Memory · Career · Newspaper (20:00 SGT Auto)</text>
-              <text x="510" y="446" text-anchor="middle" font-size="9.2" fill="#475569">Single Owner · Zero-RSA Direct Repo R/W</text>
+              <text x="510" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Private Suite · 5 Production Modules (Teal)</tspan><tspan class="i18n-zh">Private Suite · 5 大生产模块（Teal）</tspan></text>
+              <text x="510" y="428" text-anchor="middle" font-size="9.3" fill="#334155">Accounts · Memory · Resume · Career · Newspaper</text>
+              <text x="510" y="446" text-anchor="middle" font-size="9.0" fill="#475569">Daily 20:00 SGT Auto · Zero-RSA Direct R/W (+ Sandbox)</text>
               <text x="510" y="464" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0f766e">Client AES-GCM Credentials · Strict SW Exclusions</text>
             </g>
           </svg>
@@ -428,8 +428,8 @@
   <section id="contracts">
     <div class="section-tag"><span class="num">03</span> <span class="i18n-en">Data &amp; Engineering Contracts</span><span class="i18n-zh">底层基建 · 数据契约与套件标准</span></div>
     <h2 class="section-title">
-      <span class="i18n-en">Standards that keep <em>7 repos &amp; 12 modules</em> clean without an IT team</span>
-      <span class="i18n-zh">没有 IT 团队，靠什么让 <em>7 个仓库、12 个模块</em>长期整齐不失控？</span>
+      <span class="i18n-en">Standards that keep <em>7 repos &amp; 14 modules</em> clean without an IT team</span>
+      <span class="i18n-zh">没有 IT 团队，靠什么让 <em>7 个仓库、14 个模块</em>长期整齐不失控？</span>
     </h2>
     <p class="section-intro">
       <span class="i18n-en">
@@ -506,8 +506,8 @@
         <div class="decision-q"><span class="i18n-en">Principle 01 · Single Source of Truth</span><span class="i18n-zh">原则 01 · 数出同源</span></div>
         <div class="decision-choice"><span class="i18n-en">CRRA 3+6 Model → meta_family (v2) &amp; meta_private</span><span class="i18n-zh">CRRA 3+6 模型 → 双私有数据仓</span></div>
         <div class="decision-why">
-          <span class="i18n-en">In CRRA, separating stable business facts from volatile reports ended cross-team discrepancies. In LifeOS, separating private data repos from replaceable PWA suites ensures CV facts, finances, and child records never drift out of sync.</span>
-          <span class="i18n-zh">在 CRRA 里，把稳定业务事实与多变报表解耦，终结了跨部门对账大战；在 LifeOS 里，把底层私有仓和上层 PWA 套件解耦，保证简历事实、家庭账本和成长档案永远不会多头打架。</span>
+          <span class="i18n-en">In CRRA, separating stable business facts from volatile reports ended cross-team discrepancies. Here, separating private data repos from replaceable PWA suites ensures Resume facts, finances, and child records never drift out of sync.</span>
+          <span class="i18n-zh">在 CRRA 里，把稳定业务事实与多变报表解耦，终结了跨部门对账大战；在这套基础设施里，把底层私有仓和上层 PWA 套件解耦，保证简历底稿、家庭账本和成长档案永远不会多头打架。</span>
         </div>
       </div>
 
@@ -515,8 +515,8 @@
         <div class="decision-q"><span class="i18n-en">Principle 02 · Standards Before Scale</span><span class="i18n-zh">原则 02 · 先立标准再成套件</span></div>
         <div class="decision-choice"><span class="i18n-en">OD/EL Hygiene → meta_workspace &amp; Schema v2</span><span class="i18n-zh">OD/EL 日常清洁 → meta_workspace 与 Schema v2</span></div>
         <div class="decision-why">
-          <span class="i18n-en">You never automate chaos. Defining integer currency storage, clean enums, unified 744px suite layouts, and shared security contracts upfront keeps 12 modules consistent without an engineering department.</span>
-          <span class="i18n-zh">绝不把烂流程自动化。提前在 <code>meta_workspace</code> 定好整数金额、枚举映射、统一单 PWA 骨架与安全契约，让 12 个模块无需专门 IT 团队也能长期整齐可控。</span>
+          <span class="i18n-en">You never automate chaos. Defining integer currency storage, clean enums, unified 744px suite layouts, and shared security contracts upfront keeps 14 modules consistent without an engineering department.</span>
+          <span class="i18n-zh">绝不把烂流程自动化。提前在 <code>meta_workspace</code> 定好整数金额、枚举映射、统一单 PWA 骨架与安全契约，让 14 个模块无需专门 IT 团队也能长期整齐可控。</span>
         </div>
       </div>
 
@@ -524,8 +524,8 @@
         <div class="decision-q"><span class="i18n-en">Principle 03 · Containment &amp; Isolation</span><span class="i18n-zh">原则 03 · 三域物理与权限隔离</span></div>
         <div class="decision-choice"><span class="i18n-en">Manual Amend Valve → 3-Domain Scoped Direct PAT</span><span class="i18n-zh">CRRA 安全阀 → 三域独立子域与最小权限</span></div>
         <div class="decision-why">
-          <span class="i18n-en">Just as CRRA quarantined manual overrides so they could never corrupt core data, LifeOS isolates Public, Family, and Private across separate custom domains, single-repo PATs, RBAC roles, and Service Worker exclusions.</span>
-          <span class="i18n-zh">就像 CRRA 把人工修正关进隔离区绝不污染核心表一样，LifeOS 在独立子域、单库 PAT、家长/孩子权限分级与 SW 缓存层把公开、家庭与私人彻底隔开。</span>
+          <span class="i18n-en">Just as CRRA quarantined manual overrides so they could never corrupt core data, Personal &amp; Family Infrastructure isolates Public, Family, and Private across separate custom domains, single-repo PATs, RBAC roles, and Service Worker exclusions.</span>
+          <span class="i18n-zh">就像 CRRA 把人工修正关进隔离区绝不污染核心表一样，这套体系在独立子域、单库 PAT、家长/孩子权限分级与 SW 缓存层把公开、家庭与私人彻底隔开。</span>
         </div>
       </div>
 
@@ -533,8 +533,8 @@
         <div class="decision-q"><span class="i18n-en">Principle 04 · Suite &amp; Standard Delivery</span><span class="i18n-zh">原则 04 · 交付 Suite 与 Standard</span></div>
         <div class="decision-choice"><span class="i18n-en">Architect &amp; Standard Setter vs. AI Execution</span><span class="i18n-zh">人定套件边界与标准，AI 负责高速实现</span></div>
         <div class="decision-why">
-          <span class="i18n-en">From OD/EL to CRRA to LifeOS, I never deliver isolated point tools — I deliver a cohesive Suite backed by an explicit Standard. AI accelerates coding inside the guardrails defined in <code>meta_workspace</code>.</span>
-          <span class="i18n-zh">从 OD/EL 到 CRRA 再到 LifeOS，我交付的从来不是零散单点工具，而是一套协同运转的 Suite 与背后的标准。AI 负责在 <code>meta_workspace</code> 的护栏内高速交付实现。</span>
+          <span class="i18n-en">From OD/EL and CRRA to Personal &amp; Family Infrastructure, I never deliver isolated point tools — I deliver a cohesive Suite backed by an explicit Standard. AI accelerates coding inside the guardrails defined in <code>meta_workspace</code>.</span>
+          <span class="i18n-zh">从 OD/EL、CRRA 再到人生基础设施与家庭基础设施，我交付的从来不是零散单点工具，而是一套协同运转的 Suite 与背后的标准。AI 负责在 <code>meta_workspace</code> 的护栏内高速交付实现。</span>
         </div>
       </div>
     </div>
@@ -573,8 +573,8 @@
             <span class="i18n-zh">返回故事页与主站</span>
           </div>
           <div class="cta-desc">
-            <span class="i18n-en">Return to the 5-act visual story of Personal Data Infrastructure or visit the main portfolio homepage.</span>
-            <span class="i18n-zh">返回《人生基础设施》5 幕故事总览页，或回到个人主页查看更多作品与专栏。</span>
+            <span class="i18n-en">Return to the 5-act retrospective of Personal &amp; Family Infrastructure or visit the main portfolio homepage.</span>
+            <span class="i18n-zh">返回《人生基础设施与家庭基础设施》实践复盘故事页，或回到个人主页查看更多作品与专栏。</span>
           </div>
         </div>
         <div class="cta-actions">
@@ -643,13 +643,13 @@
         time: { en: 'Lost in Silos', zh: '记录散落各处' },
         steps: {
           en: [
-            'Child vaccines, height/weight, medical visits, and dual-city schooling timelines sit in chats or vendor clouds.',
-            'Household restocking, tasks, wishlists, and weather/health logs live in disconnected single-purpose apps.',
+            'Child vaccines, height/weight, medical visits, and dual-city schooling notes sit in chats or vendor clouds.',
+            'Household restocking, tasks, wishlists, and everyday phone contacts live in disconnected apps or inside sensitive ID folders.',
             'Sensitive family documents and IDs sit on third-party clouds without client-side field encryption.'
           ],
           zh: [
             '孩子的疫苗、体格记录、就医档案和双城升学节点散落在聊天记录和不同 App 里。',
-            '库存补货、待办任务、心愿单与健康日志各自为政，维护成本极高。',
+            '库存补货、待办任务、心愿单和常用联系人各自为政，查电话还得翻进证件文件夹。',
             '涉及家庭证件与孩子的敏感档案，被迫明文托管在第三方商业服务器上。'
           ]
         },
@@ -660,15 +660,15 @@
         time: { en: 'Unified Single PWA', zh: '统一单 PWA 套件' },
         steps: {
           en: [
-            '9 equal-status modules (Finance, Storage, Weather, Wishlist, Tasks, Journal, Health, Vault, Orbit) run inside one root PWA at family.jonathanzhuxh.com.',
-            '3-account RBAC: parent accounts manage all modules; child account has scoped access (read-only Weather, add-only Wishlist, self-scoped Journal; Finance/Vault parent-only).',
-            'Vault sensitive fields use client-side HKDF + AES-GCM-256 encryption (enc:v1:...) and stay masked by default.',
+            '9 equal-status modules (Finance, Storage, Weather, Tasks, Wishlist, Journal, Vault, Contact, Health) run inside one root PWA at family.jonathanzhuxh.com — with Contact split cleanly from Vault (zero migration) and low-frequency Orbit downgraded to a self-contained HTML attachment under Tasks.',
+            '3-account RBAC: parent accounts manage all modules; child account has scoped access (read-only Weather, add-only Wishlist, self-scoped Journal; Finance/Vault/Contact parent-only).',
+            'Vault and Contact sensitive fields use client-side HKDF + AES-GCM-256 encryption (enc:v1:...) and stay masked by default.',
             'A single scoped PAT connects strictly to meta_family — never touching personal data repos.'
           ],
           zh: [
-            '9 大平权模块（Finance、Storage、Weather、Wishlist、Tasks、Journal、Health、Vault、Orbit）收敛于 family.jonathanzhuxh.com 独立单 PWA。',
-            '3 账号权限分级：家长管理全局，孩子账号按域收口权限（如财务与证件金库仅限家长）。',
-            'Vault 敏感证件号采用浏览器端 HKDF + AES-GCM-256 字段加密（enc:v1:...），默认脱敏展示。',
+            '9 大平权模块（Finance、Storage、Weather、Tasks、Wishlist、Journal、Vault、Contact、Health）收敛于 family.jonathanzhuxh.com 独立单 PWA；其中 Contact 从 Vault 零迁移拆出，原低频 Orbit 降维归并至 Tasks 下的自包含 HTML 附件。',
+            '3 账号权限分级：家长管理全局，孩子账号按域收口权限（如财务、Vault 与 Contact 仅限家长访问）。',
+            'Vault 与 Contact 敏感字段采用浏览器端 HKDF + AES-GCM-256 加密（enc:v1:...），默认脱敏展示。',
             '统一家庭 PAT 严格限定仅读写 meta_family 单仓，绝不触碰个人数据仓。'
           ]
         },
@@ -681,34 +681,34 @@
         time: { en: 'Repetitive & Noisy', zh: '重复劳动且噪音大' },
         steps: {
           en: [
-            'Every job application triggers manual copy-pasting across Word docs, risking inconsistent dates or metrics.',
-            'Generic AI chats forget your real constraints, methodology, and verified experience every new session.',
+            'Every job application triggers manual copy-pasting across Word docs, risking inconsistent dates or metrics — or accidentally editing your baseline CV.',
+            'Logins, email aliases, and personal memories sit scattered across spreadsheets and plain folders.',
             'Daily news feeds flood you with algorithmic noise instead of the focused topics you actually track.'
           ],
           zh: [
-            '每次针对不同岗位改简历都要复制粘贴多份文档，极易出现版本混乱。',
-            '通用 AI 对话每次都要重新喂背景，还容易胡编或遗漏你的真实方法论。',
+            '每次针对不同岗位改简历都要复制粘贴多份文档，极易版本混乱，甚至顺手改乱职业底稿。',
+            '个人注册过的账号、域名邮箱和过往记忆散落在各类表格与文件夹里。',
             '日常资讯软件被算法噪音淹没，真正关心的本地与行业动态反而漏掉。'
           ]
         },
-        verdict: { en: 'Result: Constant context-switching and unverified outputs.', zh: '结果：上下文反复丢失，产出质量不稳定。' }
+        verdict: { en: 'Result: Constant context-switching and scattered personal records.', zh: '结果：上下文反复丢失，个人数据支离破碎。' }
       },
       after: {
-        pill: { en: 'Private Suite (3 Modules)', zh: 'Private Suite（3 大模块）' },
+        pill: { en: 'Private Suite (5 Modules)', zh: 'Private Suite（5 大生产模块）' },
         time: { en: 'Zero-RSA Direct SSOT', zh: '零 RSA 直连事实源' },
         steps: {
           en: [
             'Runs at private.jonathanzhuxh.com with zero RSA overhead: public shell holds only client-side AES-GCM encrypted credentials; once unlocked, browser reads/writes meta_private directly via scoped PAT.',
-            'Career reads verified plain-text Markdown facts to tailor bilingual CVs, gap analysis, and interview prep with direct write-back.',
-            'Newspaper runs a silent scheduled workflow every evening (20:00 SGT) to generate noise-free briefings directly into meta_private, alongside Memory.'
+            'Splits Resume (zero-Gemini plain-text career SSOT maintenance) from Career (JD-tailored bilingual CVs, Snippets, and interview prep), alongside Accounts and Memory.',
+            'Newspaper runs an Antigravity Flash scheduled task daily at 20:00 SGT with zero external LLM API cost to generate noise-free briefings into meta_private (+ Sandbox planned).'
           ],
           zh: [
             '部署于 private.jonathanzhuxh.com，彻底取消 RSA 信封加密：公开壳仓只存客户端 AES-GCM 加密凭据，解锁后浏览器凭最小权限 PAT 直连读写 meta_private。',
-            'Career 直接消费核实过的纯文本 Markdown 经历事实库，生成定向中英文简历与面试准备并支持双向写回。',
-            'Newspaper 由后台定时流水线每日 20:00 SGT 自动生成结构化简报至私有仓，与 Memory 共同组成个人 3 大模块。'
+            '将零 Gemini 依赖的职业事实源维护（Resume）与求职工作台（Career，含 Snippets 与双语简历输出）拆开，并与 Accounts、Memory 共同沉淀个人事实。',
+            'Newspaper 由 Antigravity Flash 定时任务每日 20:00 SGT 零外部 LLM API 自动生成简报至私有仓，构成 5 大生产模块（另规划 Sandbox）。'
           ]
         },
-        verdict: { en: 'Result: Verified, automated personal knowledge infrastructure.', zh: '结果：高信噪比、自动化且可验证的个人知识基础设施。' }
+        verdict: { en: 'Result: Verified, low-maintenance personal infrastructure with zero API overhead.', zh: '结果：高信噪比、低维护且零 API 成本的个人基础设施。' }
       }
     }
   };
@@ -726,13 +726,13 @@
     },
     teal: {
       cls: 'mode-teal',
-      en: 'Private Suite Flow (Teal): backup_obsidian syncs Memory into meta_private and daily-newspaper.yml auto-publishes at 20:00 SGT → app_private_suite (private.jonathanzhuxh.com) unlocks client AES-GCM credentials and reads/writes meta_private directly (zero RSA).',
-      zh: '个人套件直连流（青色）：backup_obsidian 同步记忆至 meta_private 且每日 20:00 SGT 自动出报 → app_private_suite（private.jonathanzhuxh.com）端侧解锁凭据后直连读写 meta_private（零 RSA）。'
+      en: 'Private Suite Flow (Teal): backup_obsidian syncs Memory into meta_private and a zero-Gemini-API Antigravity Flash scheduled task auto-publishes Newspaper at 20:00 SGT → app_private_suite (private.jonathanzhuxh.com) runs 5 production modules directly over scoped PAT (zero RSA).',
+      zh: '个人套件直连流（青色）：backup_obsidian 同步记忆至 meta_private 且每日 20:00 SGT 零 Gemini API 自动出报 → app_private_suite（private.jonathanzhuxh.com）端侧解锁凭据后直连读写 meta_private（5 大生产模块，零 RSA）。'
     },
     blue: {
       cls: 'mode-blue',
-      en: 'Governance & Shared Core (Blue): Unified meta_workspace enforces DESIGN.md, security & SW rules, and ADR decisions across all 7 repos, while site_gateway (jonathanzhuxh.com) provides public case studies, /shared/ core modules, and domain gateways.',
-      zh: '元规范与公共底座（蓝色）：统一仓 meta_workspace 向下输出 DESIGN.md、安全与缓存红线及决策日志；site_gateway（jonathanzhuxh.com）承载公开案例、/shared/ 公共底座与独立子域网关。'
+      en: 'Governance & Public Site (Blue): Unified meta_workspace enforces DESIGN.md, security & SW rules, and ADR decisions across all 7 repos, while site_gateway (jonathanzhuxh.com) stays purely static and decoupled from private/family domains.',
+      zh: '元规范与公开主站（蓝色）：统一仓 meta_workspace 向下输出 DESIGN.md、安全与缓存红线及决策日志；site_gateway（jonathanzhuxh.com）仅承载纯静态主页与公开案例，与私人/家庭域彻底脱钩。'
     }
   };
 
@@ -759,8 +759,8 @@
         zh: '零服务器成本的家庭专属私有数仓。成员各写各的分片日志文件，互不冲突；后台自动校验外键与完整性后，编译为标准 SQLite Schema v2 数据库。'
       },
       deep: {
-        en: 'Uses append-only JSONL sharded by member and month. Schema v2 (user_version = 2) stores currency as exact integer minor units (amount_minor + minor_scale), normalizes lowercase enums, and holds Vault client-encrypted fields (enc:v1:...).',
-        zh: '采用按成员与月份隔离的 JSONL 分片日志。Schema v2（user_version = 2）全面采用整数最小货币单位（amount_minor + minor_scale）与纯小写枚举码，Vault 敏感号码以客户端密文（enc:v1:...）落盘。'
+        en: 'Uses append-only JSONL sharded by member and month. Schema v2 (user_version = 2) stores currency as exact integer minor units (amount_minor + minor_scale), normalizes lowercase enums, holds Vault & Contact client-encrypted fields (enc:v1:...), and keeps education_orbit.html under tasks/docs/.',
+        zh: '采用按成员与月份隔离的 JSONL 分片日志。Schema v2（user_version = 2）全面采用整数最小货币单位（amount_minor + minor_scale）与纯小写枚举码，Vault/Contact 敏感号码以客户端密文（enc:v1:...）落盘，原 Orbit 归档为 tasks/docs/education_orbit.html。'
       },
       snippetLabel: { en: 'Schema v2 & Sharding Pattern', zh: 'Schema v2 与无冲突分片' },
       snippet: `finance/ledger/YYYY-MM.<memberA|memberB>.jsonl\n  --> CI build_sqlite.py (PRAGMA foreign_key_check)\n  --> db/family.sqlite (user_version = 2, amount_minor)`
@@ -783,15 +783,15 @@
       tag: { en: 'Data · Personal SSOT', zh: '数据层 · 个人事实源' },
       title: { en: 'meta_private (Direct R/W & Auto Newspaper)', zh: 'meta_private（个人数据仓 · 直连读写与定时出报）' },
       plain: {
-        en: 'The private single source of truth for Career Markdown, Memory chronicles, and Newspaper editions. With zero RSA encryption overhead, the Private Suite reads and writes directly over GitHub API once unlocked.',
-        zh: '个人域唯一的私有事实源仓，扁平化承载 career/、memory/ 与 newspaper/。彻底移除旧版 RSA 加密后，Private Suite 解锁即可通过 API 直连读写。'
+        en: 'The private single source of truth for Accounts, Memory chronicles, Career Markdown (shared by Resume & Career), and Newspaper editions. With zero RSA encryption overhead, the Private Suite reads and writes directly over GitHub API once unlocked.',
+        zh: '个人域唯一的私有事实源仓，扁平化承载 accounts/、career/（供 Resume 与 Career 复用）、memory/ 与 newspaper/。彻底移除旧版 RSA 加密后，Private Suite 解锁即可通过 API 直连读写。'
       },
       deep: {
-        en: 'Houses career/ Markdown files, memory/archive.json (built by sync-memory.yml), and newspaper/{editions,sources}.json. daily-newspaper.yml runs silently every day at 20:00 SGT (12:00 UTC) to generate structured briefings.',
-        zh: '扁平化托管 career/ 原件、memory/archive.json 与 newspaper/{editions,sources}.json；daily-newspaper.yml 每晚 20:00 SGT 静默定时自动生成简报，零跨仓推送。'
+        en: 'Houses accounts/registry.json, career/ Markdown & applications/snippets, memory/archive.json (built by sync-memory.yml), and newspaper/{editions,sources}.json generated daily at 20:00 SGT via a zero-Gemini-API Antigravity Flash scheduled task.',
+        zh: '扁平化托管 accounts/registry.json、career/ 原件与求职工作区、memory/archive.json（CI 编译）与 newspaper/{editions,sources}.json（Antigravity Flash 定时任务每日 20:00 SGT 零 Gemini API 生成）。'
       },
       snippetLabel: { en: 'Zero-RSA Direct Structure', zh: '零 RSA 扁平结构' },
-      snippet: `meta_private/\n  ├── career/     (Markdown SSOT -> browser bidirectional R/W)\n  ├── memory/     (archive.json compiled by sync-memory.yml)\n  └── newspaper/  (editions.json auto-built daily 20:00 SGT)`
+      snippet: `meta_private/\n  ├── accounts/   (registry.json -> Accounts direct R/W)\n  ├── career/     (Markdown SSOT -> Resume & Career direct R/W)\n  ├── memory/     (archive.json compiled by sync-memory.yml)\n  └── newspaper/  (editions.json auto-built daily 20:00 SGT)`
     },
     family_suite: {
       tag: { en: 'Domain · Family Shell', zh: '独立子域 · 家庭套件壳' },
@@ -808,18 +808,18 @@
       snippet: `DOMAIN:      https://family.jonathanzhuxh.com/ (scope: "/")\nTOKEN_SCOPE: meta_family (Contents: Read & Write ONLY)\nBLOCKED:     meta_private, backup_obsidian, meta_workspace`
     },
     site_gateway: {
-      tag: { en: 'Domain · Public Gateway', zh: '独立主域 · 公开主站网关' },
-      title: { en: 'site_gateway (jonathanzhuxh.com)', zh: 'site_gateway（jonathanzhuxh.com 主站与公共底座）' },
+      tag: { en: 'Domain · Public Site', zh: '独立主域 · 纯静态公开主站' },
+      title: { en: 'site_gateway (jonathanzhuxh.com)', zh: 'site_gateway（jonathanzhuxh.com 公开主站与案例站）' },
       plain: {
-        en: 'The public front door: portfolio homepage, bilingual interactive case studies (OD/EL, CRRA, LifeOS), shared core runtime modules, and clean redirects to the independent Family and Private subdomains. Zero business apps live here.',
-        zh: '公开主站与入口网关：承载个人主页、中英双语交互式案例页（OD/EL、CRRA、LifeOS）、/shared/ 公共基础脚本以及独立子域跳转入口，严守不放交互式业务应用红线。'
+        en: 'The decoupled public front door: bilingual portfolio homepage and interactive case studies (OD/EL, CRRA, Personal & Family Infrastructure). Completely decoupled from private/family domains — no private/family redirects, no Service Worker, and zero business apps.',
+        zh: '彻底脱钩的纯静态公开主站：承载中英双语个人主页与代表案例页（OD/EL、CRRA、人生基础设施与家庭基础设施）。不含私人/家庭跳转入口、不部署 sw.js，严守不放交互式业务应用红线。'
       },
       deep: {
-        en: 'Strictly static and public. Provides /shared/ core primitives (routes-core.js, vault-store-core.js, sw-core.js, shell-base.css) reused across suites while keeping /family/ and /private/ solely as lightweight domain gateways.',
-        zh: '纯静态公开仓，提供全平台复用的 /shared/ 基础底座（路由、金库存储核心、Service Worker 核心与基础样式），主站内 /family/ 与 /private/ 仅保留跳转网关。'
+        en: 'Pure static public site on GitHub Pages. Contains only homepage links/writing, public /projects/{crra,odel,life-os}/ case studies, and shared case-study assets — zero sw.js, zero private/family domain pointers, and zero business data.',
+        zh: '纯静态公开仓，仅包含首页与 /projects/{crra,odel,life-os}/ 公开案例页及配套静态资源；已移除旧版域间跳转入口与 Service Worker，确保公开边界绝对干净。'
       },
-      snippetLabel: { en: 'Gateway Boundary Rule', zh: '主站边界红线' },
-      snippet: `HOST:   https://jonathanzhuxh.com/\nROLE:   Portfolio + /projects/{crra,odel,life-os}/ + /shared/ Core\nRULE:   Zero interactive business apps on the public gateway`
+      snippetLabel: { en: 'Public Boundary Rule', zh: '公开主站边界红线' },
+      snippet: `HOST:   https://jonathanzhuxh.com/\nROLE:   Bilingual Portfolio + /projects/{crra,odel,life-os}/\nRULE:   Pure static · No sw.js · No private/family links or apps`
     },
     private_suite: {
       tag: { en: 'Domain · Private Shell', zh: '独立子域 · 个人套件壳' },
@@ -839,29 +839,29 @@
       tag: { en: 'Suite · 9 Modules (Amber)', zh: '套件层 · 9 大平权模块' },
       title: { en: 'Family Suite: 9 Equal-Status Household Modules', zh: 'Family Suite：9 大平权家庭模块（Amber #b45309）' },
       plain: {
-        en: 'Nine daily household modules unified under one Amber Light-only suite: Finance, Storage, Weather, Wishlist, Tasks, Journal, Health, Vault, and Orbit — customizable card order and strict parent/child permissions.',
-        zh: '统一暖琥珀 Light-only 体系下的 9 大平权家庭模块：Finance、Storage、Weather、Wishlist、Tasks、Journal、Health、Vault、Orbit；支持自定义卡片排序与家长/孩子分级权限。'
+        en: 'Nine daily household modules unified under one Amber Light-only suite: Finance, Storage, Weather, Tasks, Wishlist, Journal, Vault, Contact (split cleanly from Vault), and Health. Low-frequency Orbit was folded back as a self-contained HTML attachment under Tasks.',
+        zh: '统一暖琥珀 Light-only 体系下的 9 大平权家庭模块：Finance、Storage、Weather、Tasks、Wishlist、Journal、Vault、Contact（从 Vault 零迁移拆出）与 Health；低频的原 Orbit 已降维归并至 Tasks 下的 HTML 附件。'
       },
       deep: {
-        en: 'All 9 modules share one PWA shell, 744px 3-column home grid, >=44px touch targets, and meta_family SQLite v2 backend. Finance & Vault are parent-only; Vault fields decrypt only in memory on demand.',
-        zh: '9 大模块共享单 PWA 外壳、744px 三列首页断点与 >=44px 触控规范，统一读写 meta_family；财务与证件金库仅限家长账号，Vault 字段按需端侧解密且默认脱敏。'
+        en: 'All 9 modules share one PWA shell, 744px 3-column home grid, >=44px touch targets, and meta_family SQLite v2 backend. Finance, Vault, and Contact are parent-only; Vault/Contact sensitive numbers decrypt only in memory on demand.',
+        zh: '9 大模块共享单 PWA 外壳、744px 三列首页断点与 >=44px 触控规范，统一读写 meta_family；Finance、Vault 与 Contact 仅限家长账号，敏感字段按需端侧解密且默认脱敏。'
       },
       snippetLabel: { en: '9-Module Suite Pattern', zh: '9 模块套件结构' },
-      snippet: `MODULES: finance · storage · weather · wishlist · tasks · journal · health · vault · orbit\nRBAC:    2 Parent accounts (full) + 1 Child account (scoped modules)`
+      snippet: `MODULES: finance · storage · weather · tasks · wishlist · journal · vault · contact · health\nARCHIVE: Orbit downgraded -> tasks/docs/education_orbit.html\nRBAC:    2 Parent accounts (full) + 1 Child account (scoped modules)`
     },
     private_apps: {
-      tag: { en: 'Suite · 3 Modules (Teal)', zh: '套件层 · 3 大个人模块' },
-      title: { en: 'Private Suite: Memory · Career · Newspaper', zh: 'Private Suite：Memory · Career · Newspaper（Teal #0f766e）' },
+      tag: { en: 'Suite · 5 Production Modules (Teal)', zh: '套件层 · 5 大生产模块' },
+      title: { en: 'Private Suite: Accounts · Memory · Resume · Career · Newspaper', zh: 'Private Suite：Accounts · Memory · Resume · Career · Newspaper（Teal #0f766e）' },
       plain: {
-        en: 'Three focused personal tools under one unified Teal suite: Memory for private chronicles, Career for JD-tailored bilingual CVs & prep from verified facts, and Newspaper for automated daily briefings.',
-        zh: '统一 Teal 体系下的 3 个个人专属模块：Memory 沉淀私人编年史、Career 基于核实事实库做定向双语简历与面试准备、Newspaper 提供每日定时自动出报。'
+        en: 'Five production personal modules under one unified Teal suite: Accounts for login/email registry, Memory for private chronicles, Resume for zero-Gemini career SSOT editing, Career for JD-tailored bilingual CVs & Snippets, and Newspaper for automated daily 20:00 SGT briefings (+ Sandbox planned).',
+        zh: '统一 Teal 体系下的 5 个生产个人模块：Accounts（账号与邮箱台账）、Memory（私人记忆）、Resume（零 Gemini 职业底稿维护）、Career（求职工作台与 Snippets）、Newspaper（每日 20:00 自动出报），另规划 Sandbox。'
       },
       deep: {
         en: 'Built with zero-build ES Modules mirroring app_family_suite (Teal #0f766e, 744px grid, pure Chinese UI with bilingual Career outputs). Reads/writes meta_private directly via scoped PAT without any intermediate encrypted snapshots.',
-        zh: '零构建原生 ES Modules 实现，完全对齐家庭套件交互与 Light-only 规范（仅 Career 在产出物层面保留中英双语），直连读写 meta_private 明文源数据。'
+        zh: '零构建原生 ES Modules 实现，完全对齐家庭套件交互与 Light-only 规范（仅 Career 在产出物层面保留中英双语），直连读写 meta_private 源数据。'
       },
-      snippetLabel: { en: '3-Module Suite Pattern', zh: '3 模块套件结构' },
-      snippet: `MODULES: /memory/ (archive.json) · /career/ (Markdown tree) · /newspaper/ (daily auto)\nUI:      Teal #0f766e · Light-only · Single-PWA root`
+      snippetLabel: { en: '5-Module Suite Pattern', zh: '5 生产模块套件结构' },
+      snippet: `PROD:    /accounts/ · /memory/ · /resume/ (no Gemini) · /career/ · /newspaper/\nPLANNED: /sandbox/\nUI:      Teal #0f766e · Light-only · Single-PWA root`
     }
   };
 
@@ -885,8 +885,8 @@
       badge: { en: 'Data Contract · Schema v2', zh: '数据规范 · Schema v2' },
       name: 'SQLite Schema v2 + Field Encryption',
       desc: {
-        en: 'CI compiles all JSONL shards into a validated SQLite Schema v2 database (user_version = 2): currency values use exact integer minor units (amount_minor + minor_scale), enums use canonical lowercase codes, and Vault IDs use client-side AES-GCM field encryption.',
-        zh: '自动化流水线将分片日志编译为标准 SQLite Schema v2（user_version = 2）：金额统一使用整数最小货币单位（amount_minor + minor_scale）消除浮点误差，枚举统一小写英文码映射，Vault 敏感字段在浏览器端加密后落盘。'
+        en: 'CI compiles all JSONL shards into a validated SQLite Schema v2 database (user_version = 2): currency values use exact integer minor units (amount_minor + minor_scale), enums use canonical lowercase codes, and Vault/Contact IDs use client-side AES-GCM field encryption.',
+        zh: '自动化流水线将分片日志编译为标准 SQLite Schema v2（user_version = 2）：金额统一使用整数最小货币单位（amount_minor + minor_scale）消除浮点误差，枚举统一小写英文码映射，Vault 与 Contact 敏感字段在浏览器端加密后落盘。'
       },
       why: {
         en: 'Lineage from CRRA: Never let downstream views consume unvalidated or imprecise raw inputs.',
@@ -897,16 +897,16 @@
     obsidian_ssot: {
       cat: 'core',
       badge: { en: 'Data Contract · Zero-RSA Direct', zh: '数据规范 · 零 RSA 直连' },
-      name: 'Zero-RSA Private Repo & Auto Newspaper',
+      name: 'Zero-RSA Private Repo & Zero-API Newspaper',
       desc: {
-        en: 'Retired legacy RSA public-key envelopes completely. Private Suite unlocks client-side AES-GCM credentials in browser memory and reads/writes plain-text Markdown & JSON directly in meta_private, while Newspaper runs an automated daily pipeline at 20:00 SGT.',
-        zh: '彻底移除旧版 RSA 信封加密与中间静态快照。Private Suite 在浏览器内存解锁对称加密凭据后，直接读写 meta_private 中的 Markdown 与 JSON；Newspaper 由后台工作流每晚 20:00 SGT 自动生成简报。'
+        en: 'Retired legacy RSA public-key envelopes completely. Private Suite unlocks client-side AES-GCM credentials in browser memory and reads/writes plain-text Markdown & JSON directly in meta_private (Accounts, Memory, Resume, Career), while Newspaper runs a zero-Gemini-API Antigravity Flash scheduled task daily at 20:00 SGT.',
+        zh: '彻底移除旧版 RSA 信封加密与中间静态快照。Private Suite 在浏览器内存解锁对称加密凭据后，直接读写 meta_private 中的 Markdown 与 JSON（Accounts、Memory、Resume、Career）；Newspaper 由 Antigravity Flash 定时任务每日 20:00 SGT 零外部 LLM API 自动出报。'
       },
       why: {
         en: 'Symmetry & Longevity: Identical security architecture to Family Suite, with plain-text Markdown + Git outliving every framework.',
         zh: '架构同构与长期主义：与家庭套件完全对等的安全模型；纯文本 Markdown + Git 活得比任何前端框架都久。'
       },
-      snippet: `Unlock in Browser (HKDF + AES-GCM) -> Scoped PAT\n  ├── Career:    Read/Write meta_private/career/*.md\n  ├── Memory:    Read meta_private/memory/archive.json\n  └── Newspaper: Read auto-built editions.json (20:00 SGT daily)`
+      snippet: `Unlock in Browser (HKDF + AES-GCM) -> Scoped PAT\n  ├── Accounts:  Read/Write meta_private/accounts/registry.json\n  ├── Resume:    Read/Write meta_private/career/*.md (Zero Gemini)\n  ├── Career:    Tailor CVs & Snippets over verified facts\n  ├── Memory:    Read meta_private/memory/archive.json\n  └── Newspaper: Read 20:00 SGT auto editions.json (Zero API cost)`
     },
     domain_isolation: {
       cat: 'gov',
@@ -917,8 +917,8 @@
         zh: '公开主站、家庭空间与私人空间在仓库、独立子域、主题色、Service Worker 缓存、单库 Fine-grained PAT 以及家庭 3 账号分级权限（parent / child）上实现全方位隔离。'
       },
       why: {
-        en: 'Containment by Design: A scoped family token or child session can never access parent-only Finance/Vault data or private personal repositories.',
-        zh: '架构级风险隔离：家庭令牌或孩子会话绝无可能越权访问家长专属财务/证件模块或个人隐私数据仓。'
+        en: 'Containment by Design: A scoped family token or child session can never access parent-only Finance/Vault/Contact data or private personal repositories.',
+        zh: '架构级风险隔离：家庭令牌或孩子会话绝无可能越权访问家长专属财务/证件/联系人模块或个人隐私数据仓。'
       },
       snippet: `FAMILY_PAT:  meta_family ONLY (read/write)\nPRIVATE_PAT: meta_private ONLY (read/write)\nSW_CACHE:    Same-origin static shell ONLY — never auth or data endpoints`
     },
@@ -931,8 +931,8 @@
         zh: '由 meta_workspace 统一规定 Light-only 色板 Token、744px 三列首页断点、>=44px 移动端触控目标、极简纯图标同步指示器（.project-shell-sync）以及双端完全一致的 ?tab={security,sync} 设置页。'
       },
       why: {
-        en: 'Suite & Standard Philosophy: Consistency across 12 modules comes from one enforced standard, not manual pixel-tweaking.',
-        zh: 'Suite 与标准思维：12 个模块体验高度一致靠的是统一标准的约束与复用，而不是每次重复对齐像素。'
+        en: 'Suite & Standard Philosophy: Consistency across 14 modules comes from one enforced standard, not manual pixel-tweaking.',
+        zh: 'Suite 与标准思维：14 个模块体验高度一致靠的是统一标准的约束与复用，而不是每次重复对齐像素。'
       },
       snippet: `meta_workspace/dev/\n  ├── DESIGN.md          (Light-only tokens · 744px grid · 44px targets)\n  ├── PLATFORM_INDEX.md  (7-repo matrix & secret permission boundaries)\n  └── standards/01..04   (Encryption, UI, Sync, SW & Deploy)`
     },
@@ -941,14 +941,14 @@
       badge: { en: 'Governance · AI Control', zh: '治理规范 · 驾驭 AI' },
       name: 'Human-AI Pact & Ratchet Audit Loop',
       desc: {
-        en: 'Defines what humans own (problem framing, domain boundaries, data schemas, security contracts, acceptance) vs. what AI executes — reinforced by periodic cross-repo audits that ratchet real-world lessons directly back into meta_workspace.',
-        zh: '明确划定人机权责边界：人类掌握问题定义、域边界、数据契约与验收；AI 在最小改动原则下高速实现。同时通过周期性跨仓审计，把实战发现持续反哺沉淀进 meta_workspace（棘轮机制）。'
+        en: 'Defines what humans own (problem framing, domain boundaries, data schemas, security contracts, acceptance) vs. what AI executes — reinforced by periodic cross-repo audits that prune clutter and ratchet real-world lessons directly back into meta_workspace.',
+        zh: '明确划定人机权责边界：人类掌握问题定义、域边界、数据契约与验收；AI 在最小改动原则下高速实现。同时通过周期性跨仓审计做减法，把实战发现持续反哺沉淀进 meta_workspace（棘轮机制）。'
       },
       why: {
         en: 'Why It Scales: Rules → Build → Real Use → Cross-Repo Audit → Ratchet raises the quality floor across all 7 repos.',
         zh: '规模化关键：「规范 → 建造 → 真实使用 → 跨仓审计 → 反哺规则」的棘轮闭环，让 7 仓架构底线持续抬升。'
       },
-      snippet: `1. Lock domain, data shape, and standard before creating code\n2. Implement inside minimal diffs + run syntax & security checks\n3. Periodic cross-repo audit -> ratchet back into meta_workspace`
+      snippet: `1. Lock domain, data shape, and standard before creating code\n2. Implement inside minimal diffs + run syntax & security checks\n3. Periodic cross-repo audit -> prune clutter & ratchet into meta_workspace`
     }
   };
 
