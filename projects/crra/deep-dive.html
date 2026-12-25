@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
   <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
   <style>
     :root {
           --bg:            #f8fafc;
@@ -925,6 +925,8 @@
             <path class="svg-flow" data-flow="blue" d="M 603 328 L 603 224 L 154 224 L 154 264" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#m-blue)"/>
           </svg>
         </div>
+
+        <div class="mobile-topo" id="mobileTopo" aria-label="Architecture topology"></div>
 
         <div class="trace-banner" id="traceBanner"></div>
       </div>
@@ -2052,9 +2054,84 @@
     `;
   }
 
+  const MOBILE_TOPO_LAYERS = [
+    {
+      label: { en: '1 · Bank Data Warehouse (3+6 Data Model)', zh: '1 · 银行数仓（3+6 数据模型）' },
+      items: [
+        { id: 'sources', tone: 'slate', title: { en: 'Upstream Feeds', zh: 'Upstream Feeds（上游数据源）' }, sub: { en: 'Bank General Model + Transaction Systems · Single Ingestion Feed', zh: '行内通用模型 + 交易处理系统 · 唯一接入口' } },
+        { id: 'core_tables', tone: 'green', title: { en: '3 Core Tables (本表)', zh: '3 张核心本表（纯业务事实层）' }, sub: { en: 'Corp_Cust · Corp_Loan · Indiv_Loan (PII Collapsed)', zh: 'Corp_Cust · Corp_Loan · Indiv_Loan（个人去库化）' } },
+        { id: 'amend_tables', tone: 'amber', title: { en: '6 Amend Tables (调整表)', zh: '6 张调整表（弹性规则层）' }, sub: { en: '3 Mirror Overrides · SP_Industry · SP_CustID · SP_Deal', zh: '3 张 1:1 镜像表 · SP_Industry · SP_CustID · SP_Deal' } }
+      ]
+    },
+    {
+      label: { en: '2 · Dataiku Control Module', zh: '2 · Dataiku 核心控制模块' },
+      items: [
+        { id: 'auto_query', tone: 'blue', title: { en: 'Auto Query', zh: 'Auto Query（自动统一取数）' }, sub: { en: 'Single scheduled trigger · Frozen snapshot', zh: '单一调度触发 · 统一冻结快照' } },
+        { id: 'dq_control', tone: 'blue', title: { en: 'Data Quality & GL Recon', zh: 'Data Quality & GL Recon（质检与总分核对）' }, sub: { en: 'Blocks bad data at source · 100% gate', zh: '源头拦截错数 · 100% 强制门禁' } },
+        { id: 'data_service', tone: 'green', title: { en: 'Data Service (Handoff)', zh: 'Data Service（受控数据分发）' }, sub: { en: 'Single validated dataset to all reporting engines', zh: '同一份干净底表并行分发三大引擎' } },
+        { id: 'manual_amend', tone: 'rose', title: { en: 'Manual Amend', zh: 'Manual Amend（唯一人工纠偏入口）' }, sub: { en: 'Only human intervention · 4-step safety valve', zh: '全系统唯一人工安全阀 · 四步闭环' } }
+      ]
+    },
+    {
+      label: { en: '3 · Parallel Reporting Engines (50+ Pipelines)', zh: '3 · 并行报送引擎（50+ 流水线）' },
+      items: [
+        { id: 'nfra', tone: 'blue', title: { en: 'NFRA Report Module (1104)', zh: 'NFRA 报送模块（1104 体系）' }, sub: { en: 'Report Gen + Movement → History → Cross-Validation (1104 ↔ EAST)', zh: '生成 + 异动 → 历史快照 → 跨表校验（1104 ↔ EAST 同源）' } },
+        { id: 'pboc', tone: 'blue', title: { en: 'PBOC Report Module', zh: 'PBOC 报送模块（央行体系）' }, sub: { en: 'Report + Movement + History + Cross-Check + Metadata Export', zh: '报表 + 异动 + 留档 + 校验 + 报送元数据导出' } },
+        { id: 'auto_rounding', tone: 'blue', title: { en: 'PBOC Auto Rounding', zh: 'PBOC 自动尾差调平' }, sub: { en: 'Loops back to Auto Query ↻ · Zero-suppression & rounding', zh: '回传 Auto Query ↻ · 舍入与去零调平' } },
+        { id: 'regional', tone: 'blue', title: { en: 'Regional Report Module (20+ Branch Entities)', zh: '分行本地化报送模块（20+ 实体）' }, sub: { en: 'Same validated core data, jurisdiction-specific branch logic', zh: '共用校验底表 · 属地分行差异化输出' } }
+      ]
+    }
+  ];
+
+  const TRACE_NODES_MAP = {
+    green: ['sources', 'core_tables', 'auto_query', 'dq_control', 'data_service', 'nfra', 'pboc', 'regional'],
+    red:   ['dq_control', 'manual_amend', 'amend_tables', 'core_tables'],
+    blue:  ['pboc', 'auto_rounding', 'auto_query']
+  };
+
+  function syncNodeSelection() {
+    document.querySelectorAll('.svg-node, .mt-card').forEach(n => {
+      n.classList.toggle('selected', n.dataset.node === currentNode);
+    });
+  }
+
+  function renderMobileTopo() {
+    const container = document.getElementById('mobileTopo');
+    if (!container) return;
+    const lang = getLang();
+    const allowed = TRACE_NODES_MAP[currentTrace] || [];
+    container.classList.toggle('dim-mode', currentTrace !== 'all');
+    container.innerHTML = MOBILE_TOPO_LAYERS.map(layer => `
+      <div class="mt-layer">
+        <div class="mt-layer-label">${layer.label[lang]}</div>
+        ${layer.items.map(item => {
+          const inTrace = currentTrace !== 'all' && allowed.includes(item.id) ? ' in-trace' : '';
+          const selected = currentNode === item.id ? ' selected' : '';
+          return `<button type="button" class="mt-card ${item.tone}${inTrace}${selected}" data-node="${item.id}">
+            <span class="mt-card-title">${item.title[lang]}</span>
+            <span class="mt-card-sub">${item.sub[lang]}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.mt-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentNode = card.dataset.node;
+        syncNodeSelection();
+        renderInspector();
+        const inspector = document.getElementById('nodeInspector');
+        if (inspector && window.innerWidth <= 960) {
+          inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+  }
+
   function applyTrace() {
     const lang = getLang();
     const stage = document.getElementById('svgStage');
+    const mobileTopo = document.getElementById('mobileTopo');
     const banner = document.getElementById('traceBanner');
     const info = TRACE_INFO[currentTrace];
 
@@ -2065,19 +2142,17 @@
     const nodes = stage.querySelectorAll('.svg-node');
     const flows = stage.querySelectorAll('.svg-flow');
 
-    const traceNodesMap = {
-      green: ['sources', 'core_tables', 'auto_query', 'dq_control', 'data_service', 'nfra', 'pboc', 'regional'],
-      red:   ['dq_control', 'manual_amend', 'amend_tables', 'core_tables'],
-      blue:  ['pboc', 'auto_rounding', 'auto_query']
-    };
-
     if (currentTrace === 'all') {
       stage.classList.remove('dim-mode');
       nodes.forEach(el => el.classList.remove('in-trace'));
       flows.forEach(el => el.classList.remove('in-trace', 'animated-flow'));
+      if (mobileTopo) {
+        mobileTopo.classList.remove('dim-mode');
+        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.remove('in-trace'));
+      }
     } else {
       stage.classList.add('dim-mode');
-      const allowed = traceNodesMap[currentTrace] || [];
+      const allowed = TRACE_NODES_MAP[currentTrace] || [];
       nodes.forEach(el => {
         el.classList.toggle('in-trace', allowed.includes(el.dataset.node));
       });
@@ -2086,6 +2161,10 @@
         el.classList.toggle('in-trace', match);
         el.classList.toggle('animated-flow', match);
       });
+      if (mobileTopo) {
+        mobileTopo.classList.add('dim-mode');
+        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.toggle('in-trace', allowed.includes(el.dataset.node)));
+      }
     }
   }
 
@@ -2167,6 +2246,7 @@
   function renderAllDynamic() {
     updateLangButton();
     renderBA();
+    renderMobileTopo();
     renderInspector();
     applyTrace();
     renderModelDetail();
@@ -2219,7 +2299,7 @@
         if (currentTrace === 'red') currentNode = 'manual_amend';
         else if (currentTrace === 'blue') currentNode = 'auto_rounding';
         else if (currentTrace === 'green') currentNode = 'dq_control';
-        document.querySelectorAll('.svg-node').forEach(n => n.classList.toggle('selected', n.dataset.node === currentNode));
+        syncNodeSelection();
         applyTrace();
         renderInspector();
       });
@@ -2229,8 +2309,7 @@
     document.querySelectorAll('.svg-node').forEach(node => {
       const selectNode = () => {
         currentNode = node.dataset.node;
-        document.querySelectorAll('.svg-node').forEach(n => n.classList.remove('selected'));
-        node.classList.add('selected');
+        syncNodeSelection();
         renderInspector();
       };
       node.setAttribute('role', 'button');

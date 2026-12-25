@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
   <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css?v=2" />
+  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
   <style>
     :root {
           --bg:            #f8fafc;
@@ -126,36 +126,6 @@
     @media (max-width: 760px) { .cta-grid { grid-template-columns: 1fr; } }
     footer { text-align: center; padding: 40px 0 24px; font-size: 12.5px; color: var(--muted); }
     .nav-back, .nav-links a, .lang-toggle { min-height: 44px; display: inline-flex; align-items: center; }
-    .mobile-topo { display: none; }
-    @media (max-width: 640px) {
-          .svg-stage { display: none; }
-          .mobile-topo { display: flex; flex-direction: column; gap: 10px; }
-          .mt-layer {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-            padding: 12px; display: flex; flex-direction: column; gap: 8px;
-          }
-          .mt-layer-label {
-            font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--muted); padding: 0 2px;
-          }
-          .mt-card {
-            width: 100%; text-align: left; background: var(--bg);
-            border: 1px solid var(--border); border-left: 3.5px solid var(--accent);
-            border-radius: 9px; padding: 10px 12px; min-height: 44px;
-            cursor: pointer; font-family: inherit; transition: opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
-            display: flex; flex-direction: column; gap: 2px;
-          }
-          .mt-card.amber { border-left-color: var(--amber); background: #fffdf7; }
-          .mt-card.teal  { border-left-color: var(--accent2); background: #f7fefe; }
-          .mt-card.blue  { border-left-color: var(--accent); background: #f8fbff; }
-          .mt-card-title { font-size: 13px; font-weight: 700; color: var(--heading); line-height: 1.3; }
-          .mt-card-sub { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-          .mt-card.selected {
-            border-color: var(--heading); border-left-color: var(--heading);
-            background: var(--surface); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
-          }
-          .mobile-topo.dim-mode .mt-card:not(.in-trace) { opacity: 0.3; }
-        }
     @media (prefers-reduced-motion: reduce) {
           *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
         }

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
   <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css" />
+  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
   <style>
     :root {
           --bg:            #f8fafc;
@@ -773,6 +773,8 @@
             <path class="svg-flow" data-flow="month" d="M 484 228 L 484 356 L 504 356" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#mb)"/>
           </svg>
         </div>
+
+        <div class="mobile-topo" id="mobileTopo" aria-label="Architecture topology"></div>
 
         <div class="trace-banner" id="traceBanner"></div>
       </div>
@@ -1572,9 +1574,80 @@
     `;
   }
 
+  const MOBILE_TOPO_LAYERS = [
+    {
+      label: { en: '1 · Dual Feeds', zh: '1 · 双路原始输入' },
+      items: [
+        { id: 'od_raw', tone: 'green', title: { en: 'OD Raw Data', zh: 'OD 透支原始数据' }, sub: { en: 'Daily system export · High daily activity', zh: '每日系统直接导出 · 日均发生高频变动' } },
+        { id: 'std_process', tone: 'blue', title: { en: 'Standardized Daily Process', zh: '标准化每日清洗自动流程' }, sub: { en: 'Alteryx (~5m/day)', zh: 'Alteryx（约 5 分钟/天）' } },
+        { id: 'el_manual', tone: 'amber', title: { en: 'EL System Data', zh: 'EL 委贷系统数据' }, sub: { en: 'Low-volume · Manual · Direct structured entry into 5-layer model', zh: '低频发生 · 手工直录 · 按统一字段规矩直接填入五层模型' } }
+      ]
+    },
+    {
+      label: { en: '2 · Unified 5-Layer Model (Excel SSOT)', zh: '2 · 统一五层模型（Excel 单一事实源）' },
+      items: [
+        { id: 'five_layers', tone: 'green', title: { en: '5 Unified Layers', zh: '5 层统一数据结构' }, sub: { en: 'Corp Customer · Loan Contract · Loan Note · Loan Movement · Guarantee', zh: '企业客户 · 贷款合同 · 逐笔借据 · 资金变动 · 押品担保（OD & EL 同源）' } },
+        { id: 'join_check', tone: 'blue', title: { en: 'Join Table + Reasonableness Check Gate', zh: 'Join 汇总宽表 + 合理性校验门禁' }, sub: { en: '1 Unified Detail View · vs Raw Systems & Team Summaries', zh: '单一明细视图 · 对标原始核心系统与业务团队汇总表' } }
+      ]
+    },
+    {
+      label: { en: '3 · 5 Report Branches', zh: '3 · 五大报表输出分支' },
+      items: [
+        { id: 'pboc_reports', tone: 'blue', title: { en: 'PBOC Reports (3)', zh: '人行 PBOC 报表 (3)' }, sub: { en: 'PBOC Daily · PBOC Monthly · PBOC Quarterly', zh: '人行日报 · 人行月报 · 人行季报' } },
+        { id: 'nfra_reports', tone: 'blue', title: { en: 'NFRA Reports (2)', zh: '金监 NFRA 报表 (2)' }, sub: { en: 'NFRA Monthly · NFRA Quarterly', zh: '金监局月报 · 金监局季报' } }
+      ]
+    }
+  ];
+
+  const TRACE_NODES_MAP = {
+    daily: ['od_raw', 'std_process', 'five_layers'],
+    el:    ['el_manual', 'five_layers'],
+    month: ['five_layers', 'join_check', 'pboc_reports', 'nfra_reports']
+  };
+
+  function syncNodeSelection() {
+    document.querySelectorAll('.svg-node, .mt-card').forEach(n => {
+      n.classList.toggle('selected', n.dataset.node === currentNode);
+    });
+  }
+
+  function renderMobileTopo() {
+    const container = document.getElementById('mobileTopo');
+    if (!container) return;
+    const lang = getLang();
+    const allowed = TRACE_NODES_MAP[currentTrace] || [];
+    container.classList.toggle('dim-mode', currentTrace !== 'all');
+    container.innerHTML = MOBILE_TOPO_LAYERS.map(layer => `
+      <div class="mt-layer">
+        <div class="mt-layer-label">${layer.label[lang]}</div>
+        ${layer.items.map(item => {
+          const inTrace = currentTrace !== 'all' && allowed.includes(item.id) ? ' in-trace' : '';
+          const selected = currentNode === item.id ? ' selected' : '';
+          return `<button type="button" class="mt-card ${item.tone}${inTrace}${selected}" data-node="${item.id}">
+            <span class="mt-card-title">${item.title[lang]}</span>
+            <span class="mt-card-sub">${item.sub[lang]}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.mt-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentNode = card.dataset.node;
+        syncNodeSelection();
+        renderInspector();
+        const inspector = document.getElementById('nodeInspector');
+        if (inspector && window.innerWidth <= 960) {
+          inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+  }
+
   function applyTrace() {
     const lang = getLang();
     const stage = document.getElementById('svgStage');
+    const mobileTopo = document.getElementById('mobileTopo');
     const banner = document.getElementById('traceBanner');
     const info = TRACE_INFO[currentTrace];
 
@@ -1584,25 +1657,27 @@
     const nodes = stage.querySelectorAll('.svg-node');
     const flows = stage.querySelectorAll('.svg-flow');
 
-    const traceNodesMap = {
-      daily: ['od_raw', 'std_process', 'five_layers'],
-      el:    ['el_manual', 'five_layers'],
-      month: ['five_layers', 'join_check', 'pboc_reports', 'nfra_reports']
-    };
-
     if (currentTrace === 'all') {
       stage.classList.remove('dim-mode');
       nodes.forEach(el => el.classList.remove('in-trace'));
       flows.forEach(el => el.classList.remove('in-trace', 'animated-flow'));
+      if (mobileTopo) {
+        mobileTopo.classList.remove('dim-mode');
+        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.remove('in-trace'));
+      }
     } else {
       stage.classList.add('dim-mode');
-      const allowed = traceNodesMap[currentTrace] || [];
+      const allowed = TRACE_NODES_MAP[currentTrace] || [];
       nodes.forEach(el => el.classList.toggle('in-trace', allowed.includes(el.dataset.node)));
       flows.forEach(el => {
         const match = el.dataset.flow === currentTrace;
         el.classList.toggle('in-trace', match);
         el.classList.toggle('animated-flow', match);
       });
+      if (mobileTopo) {
+        mobileTopo.classList.add('dim-mode');
+        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.toggle('in-trace', allowed.includes(el.dataset.node)));
+      }
     }
   }
 
@@ -1654,6 +1729,7 @@
   function renderAllDynamic() {
     updateLangButton();
     renderBA();
+    renderMobileTopo();
     renderInspector();
     applyTrace();
     renderModelDetail();
@@ -1703,7 +1779,7 @@
         if (currentTrace === 'daily') currentNode = 'std_process';
         else if (currentTrace === 'el') currentNode = 'el_manual';
         else if (currentTrace === 'month') currentNode = 'join_check';
-        document.querySelectorAll('.svg-node').forEach(n => n.classList.toggle('selected', n.dataset.node === currentNode));
+        syncNodeSelection();
         applyTrace();
         renderInspector();
       });
@@ -1712,8 +1788,7 @@
     document.querySelectorAll('.svg-node').forEach(node => {
       const selectNode = () => {
         currentNode = node.dataset.node;
-        document.querySelectorAll('.svg-node').forEach(n => n.classList.remove('selected'));
-        node.classList.add('selected');
+        syncNodeSelection();
         renderInspector();
       };
       node.setAttribute('role', 'button');
