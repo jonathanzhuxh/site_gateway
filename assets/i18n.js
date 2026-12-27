@@ -23,10 +23,10 @@
     var avatar = document.querySelector('.avatar');
     if (avatar) {
       var showFallback = function () {
-        avatar.style.display = 'none';
+        avatar.classList.add('is-hidden');
         var fallback = avatar.parentNode && avatar.parentNode.nextElementSibling;
         if (fallback && fallback.classList.contains('avatar-placeholder')) {
-          fallback.style.display = 'flex';
+          fallback.classList.remove('is-hidden');
         }
       };
       avatar.addEventListener('error', showFallback);

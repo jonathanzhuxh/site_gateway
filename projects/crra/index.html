@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Tearing Down a "Finished" Bank System — CRRA Story | Jonathan Zhu</title>
   <meta name="description" content="A true story from 2022–2025: why I tore down a bank's legacy reporting system, rebuilt 900+ reports in 3 months with no engineering team, and designed it to outlive both its builder and its software platform." />
   <link rel="canonical" href="https://jonathanzhuxh.com/projects/crra/" />
@@ -19,169 +22,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
-  <style>
-    :root {
-          --bg:            #f8fafc;
-          --surface:       #ffffff;
-          --surface-muted: #f1f5f9;
-          --border:        #e2e8f0;
-          --border-strong: #cbd5e1;
-          --muted:         #64748b;
-          --body:          #334155;
-          --heading:       #0f172a;
-          --accent:        #2563eb;
-          --accent-hover:  #1d4ed8;
-          --accent-soft:   #eff6ff;
-          --green:         #059669;
-          --green-soft:    #ecfdf5;
-          --amber:         #d97706;
-          --amber-soft:    #fffbeb;
-          --rose:          #e11d48;
-          --rose-soft:     #fff1f2;
-          --shadow-sm:     0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-          --shadow-md:     0 8px 28px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-          --font-display:  'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-sans:     'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-          --header-bg:     rgba(248, 250, 252, 0.92);
-        }
-    body {
-          background: var(--bg);
-          color: var(--body);
-          font-family: var(--font-sans);
-          line-height: 1.85;
-          overflow-x: clip;
-          -webkit-font-smoothing: antialiased;
-        }
-    .glow-top {
-          position: fixed; top: -220px; left: 18%; width: 780px; height: 780px;
-          background: radial-gradient(ellipse, rgba(37, 99, 235, 0.05) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .glow-right {
-          position: fixed; bottom: -10%; right: -10%; width: 600px; height: 600px;
-          background: radial-gradient(ellipse, rgba(15, 118, 110, 0.04) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .top-nav {
-          padding: 14px 36px;
-          display: flex; align-items: center; justify-content: space-between; gap: 14px;
-          border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-        }
-    @media (max-width: 820px) {
-          .top-nav {
-            padding: 12px 16px;
-            gap: 8px;
-            flex-wrap: nowrap;
-          }
-          .nav-acts { display: none; }
-          .nav-back, .nav-deep, .lang-toggle {
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-          }
-          .nav-right { gap: 8px; }
-          .nav-deep { padding: 6px 12px; }
-          .mobile-subnav {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            background: var(--header-bg);
-            border-bottom: 1px solid var(--border);
-          }
-          .mobile-subnav::-webkit-scrollbar { display: none; }
-          .subnav-pill {
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            padding: 0 14px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: var(--surface);
-            color: var(--body);
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 500;
-            line-height: 1.3;
-            white-space: nowrap;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-          }
-          .subnav-pill:hover {
-            color: var(--heading);
-            background: var(--surface-muted);
-          }
-          .subnav-pill.active,
-          .subnav-pill.active:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
-            font-weight: 600;
-          }
-        }
-    .lang-toggle {
-          background: var(--surface); border: 1px solid var(--border);
-          border-radius: 999px; padding: 6px 13px;
-          color: var(--body); font-family: var(--font-sans);
-          font-size: 12px; font-weight: 600; cursor: pointer;
-          box-shadow: var(--shadow-sm); transition: all 0.2s;
-        }
-    @media (max-width: 640px) { .page { padding: 0 18px 80px; } }
-    .story-hero {
-          padding: 68px 0 76px;
-          border-bottom: 1px solid var(--border);
-          max-width: 840px;
-        }
-    @media (max-width: 820px) {
-          .story-hero { padding: 40px 0 56px; }
-        }
-    .hero-eyebrow {
-          font-family: var(--font-mono);
-          font-size: 11.5px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase;
-          color: var(--accent);
-          margin-bottom: 18px;
-          display: flex; align-items: center; gap: 12px;
-        }
-    .hero-eyebrow::after {
-          content: ''; width: 56px; height: 1px;
-          background: linear-gradient(to right, rgba(37, 99, 235, 0.5), transparent);
-        }
-    .hero-title {
-          font-family: var(--font-display);
-          font-size: clamp(2.2rem, 5.2vw, 3.5rem);
-          font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
-          color: var(--heading); margin-bottom: 22px;
-        }
-    .hero-subtitle {
-          font-size: 18px; line-height: 1.8; color: var(--body);
-          max-width: 700px; margin-bottom: 0;
-        }
-    @media (max-width: 820px) {
-          .act { scroll-margin-top: 136px; }
-        }
-    @media (max-width: 860px) {
-          .act { grid-template-columns: 1fr; gap: 28px; padding: 60px 0; }
-          .act.reverse .act-copy, .act.reverse .act-art { order: initial; }
-        }
-    .art-toggle-btn.active-calm  { background: var(--green-soft); border-color: #6ee7b7; color: #065f46; }
-    .art-toggle-btn.active-shock { background: var(--amber-soft); border-color: #fbbf24; color: #92400e; }
-    footer { text-align: center; padding: 48px 0 24px; font-size: 12.5px; color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) {
-          .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-        }
-  </style>
+  <script src="/assets/case-study.js?v=2"></script>
+  <script defer src="./story.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/case-study-base.css?v=1" />
 </head>
-<body>
+<body class="story-page">
 
 <div class="glow-top"></div>
 <div class="glow-right"></div>
@@ -208,7 +53,7 @@
         <span class="i18n-en">⚙️ Deep-Dive →</span>
         <span class="i18n-zh">⚙️ 硬核架构 →</span>
       </a>
-      <button id="langToggle" class="lang-toggle" aria-label="Switch language">中文</button>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">中文</button>
     </div>
   </nav>
 
@@ -235,7 +80,7 @@
       <span class="i18n-zh">把“已建好”的银行系统推倒重来：3 个月独立重构 <em>900+ 份报表</em>的豪赌</span>
     </h1>
 
-    <p class="hero-subtitle" style="margin-bottom:0;">
+    <p class="hero-subtitle">
       <span class="i18n-en">
         No dense database diagrams yet. Just the human story of walking into a global bank's "completed" reporting system that broke at 11pm, making the terrifying call to tear it down, losing my favourite tool overnight — and building something that outlived both my tenure and its software platform.
       </span>
@@ -544,7 +389,7 @@
     </div>
 
     <div class="next-story-bar">
-      <span style="font-size:14px; color:var(--body);">
+      <span class="next-story-note">
         <span class="i18n-en">Missed the 2021 prequel story that sparked this entire philosophy?</span>
         <span class="i18n-zh">还没看 2021 年那段催生这一切的前传故事（OD/EL）？</span>
       </span>
@@ -561,126 +406,5 @@
   <a href="https://jonathanzhuxh.com/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
 </footer>
 
-<script>
-  function getLang() {
-    return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-  }
-
-  let shockMode = 'calm';
-
-  function renderShockVisual() {
-    const lang = getLang();
-    const el = document.getElementById('shockVisual');
-    const bCalm = document.getElementById('btnShockCalm');
-    const bHit  = document.getElementById('btnShockHit');
-    bCalm.className = 'art-toggle-btn' + (shockMode === 'calm' ? ' active-calm' : '');
-    bHit.className  = 'art-toggle-btn' + (shockMode === 'hit'  ? ' active-shock' : '');
-
-    if (shockMode === 'calm') {
-      const copy = lang === 'zh'
-        ? {
-            topTitle: '下游：低代码自动化套件（50+ 流水线）',
-            topSub: '业务团队自掌 · 承接所有高频变动的监管报表逻辑',
-            midBadge: '清晰解耦防震层',
-            botTitle: '数仓模型层：3 张模型表 + 6 张调整表',
-            botSub: '稳定业务事实 + 预留字段（财务与业务数出同源）',
-            botStatus: '状态：稳定且口径统一 ✓'
-          }
-        : {
-            topTitle: 'Downstream: Low-Code Automation Suite (50+ Pipelines)',
-            topSub: 'Business-owned · Holds all fast-changing regulatory logic',
-            midBadge: 'CLEAN DECOUPLING',
-            botTitle: 'Data Model Layer: 3 Core + 6 Amend Tables',
-            botSub: 'Stable business facts + reserved fields (1 source for Finance & Ops)',
-            botStatus: 'Status: Stable & Unified ✓'
-          };
-      el.innerHTML = `
-        <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
-          <rect width="440" height="245" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
-          <rect x="24" y="22" width="392" height="72" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
-          <text x="220" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">${copy.topTitle}</text>
-          <text x="220" y="72" text-anchor="middle" font-size="10.2" fill="#2563eb">${copy.topSub}</text>
-
-          <line x1="48" y1="112" x2="392" y2="112" stroke="#94a3b8" stroke-dasharray="5 4"/>
-          <rect x="142" y="101" width="156" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="220" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">${copy.midBadge}</text>
-
-          <rect x="24" y="132" width="392" height="88" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.6"/>
-          <text x="220" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${copy.botTitle}</text>
-          <text x="220" y="182" text-anchor="middle" font-size="10.2" fill="#047857">${copy.botSub}</text>
-          <text x="220" y="203" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">${copy.botStatus}</text>
-        </svg>`;
-    } else {
-      const copy = lang === 'zh'
-        ? {
-            topTitle: '⚡ 冲击已被自动化套件直接吸收！',
-            topSub1: '在模型覆盖范围内？微调低代码套件 → 极速上线（0 IT 排队）',
-            topSub2: '遇到全新陌生字段？预留字段秒级顶上充当手工临时桥梁',
-            midBadge: '0 次底层数仓重建 ✓',
-            botTitle: '数仓数据模型层（3+6）—— 纹丝不动',
-            botSub: 'IT 不用紧急救火 · 预留字段兜住罕见新口径缺口',
-            botStatus: '地基连晃都没晃一下 ✓'
-          }
-        : {
-            topTitle: '⚡ ABSORBED BY AUTOMATION SUITE!',
-            topSub1: 'In model scope? Tweak Low-Code Suite → Live fast (0 IT wait)',
-            topSub2: 'Brand-new field? Reserved fields act as instant manual workaround',
-            midBadge: '0 WAREHOUSE REBUILDS ✓',
-            botTitle: 'Data Model Layer (3+6) — ROCK SOLID',
-            botSub: "Tech doesn't scramble · Reserved fields bridge any rare gap",
-            botStatus: 'Foundation never even shook ✓'
-          };
-      el.innerHTML = `
-        <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
-          <rect width="440" height="245" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
-          <rect x="24" y="20" width="392" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-          <text x="220" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">${copy.topTitle}</text>
-          <text x="220" y="66" text-anchor="middle" font-size="10.3" font-weight="700" fill="#b45309">${copy.topSub1}</text>
-          <text x="220" y="84" text-anchor="middle" font-size="9.5" fill="#92400e">${copy.topSub2}</text>
-
-          <line x1="48" y1="114" x2="392" y2="114" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
-          <rect x="132" y="103" width="176" height="22" rx="11" fill="#ecfdf5" stroke="#34d399"/>
-          <text x="220" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">${copy.midBadge}</text>
-
-          <rect x="24" y="134" width="392" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-          <text x="220" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">${copy.botTitle}</text>
-          <text x="220" y="184" text-anchor="middle" font-size="10.2" fill="#047857">${copy.botSub}</text>
-          <text x="220" y="204" text-anchor="middle" font-size="9.5" font-weight="700" fill="#059669">${copy.botStatus}</text>
-        </svg>`;
-    }
-  }
-
-  function updateLangBtn() {
-    const btn = document.getElementById('langToggle');
-    const l = getLang();
-    btn.textContent = l === 'zh' ? 'EN' : '中文';
-    btn.setAttribute('aria-label', l === 'zh' ? 'Switch to English' : '切换到中文');
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    updateLangBtn();
-    renderShockVisual();
-
-    document.getElementById('langToggle').addEventListener('click', function () {
-      const next = getLang() === 'zh' ? 'en' : 'zh';
-      document.documentElement.setAttribute('data-lang', next);
-      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      try { localStorage.setItem('jz-lang', next); } catch (_) {}
-      updateLangBtn();
-      renderShockVisual();
-    });
-
-    document.getElementById('btnShockCalm').addEventListener('click', () => { shockMode = 'calm'; renderShockVisual(); });
-    document.getElementById('btnShockHit').addEventListener('click', () => { shockMode = 'hit'; renderShockVisual(); });
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  });
-</script>
 </body>
 </html>

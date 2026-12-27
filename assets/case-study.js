@@ -1,16 +1,64 @@
 'use strict';
 
 /**
- * Shared runtime for public bilingual case studies (project_crra, project_odel, project_life_os).
- * Loaded in <head> to apply persisted language before first paint, then wires mobile subnav ScrollSpy.
+ * Shared runtime for public bilingual case studies (CRRA, OD/EL, Life OS).
+ * Loaded in <head> to apply persisted language before first paint, then exposes shared UI helpers.
  */
 (function initCaseStudyRuntime() {
+  var LANG_KEY = 'jz-lang';
   var lang = 'en';
   try {
-    lang = localStorage.getItem('jz-lang') || 'en';
+    lang = localStorage.getItem(LANG_KEY) || 'en';
   } catch (_) {}
   document.documentElement.setAttribute('data-lang', lang);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+  function getLang() {
+    return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  }
+
+  function updateLangButton() {
+    var btn = document.getElementById('langToggle');
+    if (!btn) return;
+    var current = getLang();
+    btn.textContent = current === 'zh' ? 'EN' : '中文';
+    btn.setAttribute('aria-label', current === 'zh' ? 'Switch to English' : '切换到中文');
+  }
+
+  function bindLangToggle(onChange) {
+    updateLangButton();
+    var btn = document.getElementById('langToggle');
+    if (!btn || btn.dataset.langBound === '1') return;
+    btn.dataset.langBound = '1';
+    btn.addEventListener('click', function () {
+      var next = getLang() === 'zh' ? 'en' : 'zh';
+      document.documentElement.setAttribute('data-lang', next);
+      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+      try {
+        localStorage.setItem(LANG_KEY, next);
+      } catch (_) {}
+      updateLangButton();
+      if (typeof onChange === 'function') onChange(next);
+    });
+  }
+
+  function initReveal() {
+    var targets = document.querySelectorAll('.reveal');
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    targets.forEach(function (el) { obs.observe(el); });
+  }
 
   function initMobileSubnav() {
     var mobileSubnav = document.getElementById('mobileSubnav');
@@ -75,6 +123,14 @@
       spyTargets.forEach(function (target) { spyObserver.observe(target); });
     }
   }
+
+  window.CaseStudy = {
+    getLang: getLang,
+    updateLangButton: updateLangButton,
+    bindLangToggle: bindLangToggle,
+    initReveal: initReveal,
+    initMobileSubnav: initMobileSubnav
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initMobileSubnav);

@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Personal &amp; Family Infrastructure — Architecture &amp; Governance | Jonathan Zhu</title>
-  <meta name="description" content="Architecture &amp; governance deep-dive: how a 7-repo symmetric architecture, zero-RSA direct access, and unified meta_workspace standards power 14 personal and family modules across two PWA suites." />
+  <meta name="description" content="Architecture &amp; governance deep-dive: how a 7-repo symmetric architecture, zero-RSA direct access, and unified meta-workspace standards power 15 personal and family modules across two PWA suites." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Personal &amp; Family Infrastructure — Architecture &amp; Governance | Jonathan Zhu" />
   <meta property="og:description" content="Systemic thinking, data standards, and human-AI governance across a zero-backend personal data platform." />
-  <meta name="theme-color" content="#2563eb" />
   <link rel="canonical" href="https://jonathanzhuxh.com/projects/life-os/deep-dive.html" />
   <meta property="og:url" content="https://jonathanzhuxh.com/projects/life-os/deep-dive.html" />
   <meta property="og:image" content="https://jonathanzhuxh.com/assets/avatar.jpg" />
@@ -16,122 +18,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
-  <style>
-    :root {
-          --bg:            #f8fafc;
-          --surface:       #ffffff;
-          --surface-muted: #f1f5f9;
-          --border:        #e2e8f0;
-          --border-strong: #cbd5e1;
-          --muted:         #64748b;
-          --body:          #334155;
-          --heading:       #0f172a;
-          --accent:        #2563eb;
-          --accent-hover:  #1d4ed8;
-          --accent-soft:   #eff6ff;
-          --accent2:       #0f766e;
-          --accent2-soft:  #f0fdfa;
-          --green:         #059669;
-          --green-soft:    #ecfdf5;
-          --amber:         #b45309;
-          --amber-soft:    #fffbeb;
-          --rose:          #e11d48;
-          --rose-soft:     #fff1f2;
-          --shadow-sm:     0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-          --shadow-md:     0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04);
-          --shadow-hover:  0 10px 26px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-          --font-display:  'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-sans:     'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-          --header-bg:     rgba(248, 250, 252, 0.92);
-        }
-    body {
-          background: var(--bg); color: var(--body); font-family: var(--font-sans);
-          font-weight: 400; line-height: 1.78; overflow-x: clip;
-          -webkit-font-smoothing: antialiased;
-        }
-    .glow-top {
-          position: fixed; top: -220px; left: 20%; width: 760px; height: 760px;
-          background: radial-gradient(ellipse, rgba(37, 99, 235, 0.045) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .glow-right {
-          position: fixed; bottom: 0; right: -12%; width: 560px; height: 560px;
-          background: radial-gradient(ellipse, rgba(15, 118, 110, 0.035) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .top-nav {
-          padding: 14px 36px; display: flex; align-items: center; justify-content: space-between;
-          gap: 16px; border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-        }
-    @media (max-width: 820px) {
-          .top-nav { padding: 12px 16px; gap: 8px; flex-wrap: nowrap; }
-          .nav-links { display: none; }
-          .nav-back, .lang-toggle { min-height: 44px; display: inline-flex; align-items: center; }
-          .mobile-subnav {
-            display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
-            padding: 8px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; background: var(--header-bg); border-bottom: 1px solid var(--border);
-          }
-          .mobile-subnav::-webkit-scrollbar { display: none; }
-          .subnav-pill {
-            flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-            min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px;
-            background: var(--surface); color: var(--body); text-decoration: none;
-            font-size: 13.5px; font-weight: 500; line-height: 1.3; white-space: nowrap;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-          }
-          .subnav-pill:hover { color: var(--heading); background: var(--surface-muted); }
-          .subnav-pill.active, .subnav-pill.active:hover {
-            background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600;
-          }
-        }
-    .lang-toggle {
-          background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-          padding: 6px 14px; color: var(--body); font-family: var(--font-sans); font-size: 12px;
-          font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);
-          transition: color 0.2s, border-color 0.2s, background 0.2s;
-        }
-    @media (max-width: 640px) { .page { padding: 0 18px 80px; } }
-    @media (max-width: 820px) { .hero { padding-top: 36px; } }
-    .hero-eyebrow {
-          font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-          color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
-        }
-    .hero-eyebrow::after {
-          content: ''; width: 64px; height: 1px;
-          background: linear-gradient(to right, rgba(37, 99, 235, 0.45), transparent);
-        }
-    .hero-title {
-          font-family: var(--font-display); font-size: clamp(2.15rem, 5vw, 3.35rem);
-          font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--heading);
-          margin-bottom: 18px; max-width: 860px;
-        }
-    @media (max-width: 760px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 820px) { .meta-strip { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 820px) { section { scroll-margin-top: 136px; } }
-    @media (max-width: 760px) { .ba-grid { grid-template-columns: 1fr; } }
-    .trace-btn.active-teal   { background: var(--accent2-soft); color: #0f766e; border-color: #14b8a6; }
-    .trace-btn.active-amber  { background: var(--amber-soft); color: #92400e; border-color: #f59e0b; }
-    .trace-btn.active-blue   { background: var(--accent-soft); color: #1e40af; border-color: #3b82f6; }
-    .trace-banner.mode-teal  { background: var(--accent2-soft); border-color: #99f6e4; color: #0f766e; }
-    .trace-banner.mode-amber { background: var(--amber-soft); border-color: #fde68a; color: #92400e; }
-    @media (max-width: 860px) { .model-layout { grid-template-columns: 1fr; } }
-    .picker-group.gov   .picker-group-title { color: #1e40af; }
-    .picker-group.gov  .picker-badge { background: var(--accent-soft); color: #1d4ed8; }
-    .md-pill.gov  { background: var(--accent-soft); color: #1e40af; }
-    @media (max-width: 760px) { .cta-grid { grid-template-columns: 1fr; } }
-    footer { text-align: center; padding: 40px 0 24px; font-size: 12.5px; color: var(--muted); }
-    .nav-back, .nav-links a, .lang-toggle { min-height: 44px; display: inline-flex; align-items: center; }
-    @media (prefers-reduced-motion: reduce) {
-          *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-        }
-  </style>
+  <script src="/assets/case-study.js?v=2"></script>
+  <script defer src="./deep-dive-data.js?v=1"></script>
+  <script defer src="/assets/case-study-interactive.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/case-study-base.css?v=1" />
+  <link rel="stylesheet" href="../../assets/case-study-viz.css?v=1" />
 </head>
-<body>
+<body class="theme-life-os">
 
 <div class="glow-top"></div>
 <div class="glow-right"></div>
@@ -154,7 +47,7 @@
     </div>
 
     <div class="nav-right">
-      <button id="langToggle" class="lang-toggle" aria-label="Switch language">中文</button>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">中文</button>
     </div>
   </nav>
 
@@ -198,8 +91,8 @@
 
     <div class="hero-kpis">
       <div class="kpi-card">
-        <div class="kpi-val">14<span> (9+5)</span></div>
-        <div class="kpi-label"><span class="i18n-en">Production modules across 2 PWA suites</span><span class="i18n-zh">双套件 9+5 生产级模块</span></div>
+        <div class="kpi-val">15<span> (9+6)</span></div>
+        <div class="kpi-label"><span class="i18n-en">Production modules across 2 PWA suites (incl. Sandbox)</span><span class="i18n-zh">双套件 9+6 生产级模块（含 Sandbox）</span></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-val">7</div>
@@ -222,11 +115,11 @@
       </div>
       <div>
         <div class="meta-item-label"><span class="i18n-en">Governance Core</span><span class="i18n-zh">治理底座</span></div>
-        <div class="meta-item-val">meta_workspace (Standards + AI Context)</div>
+        <div class="meta-item-val"><span class="i18n-en">Cross-Model Meta-Workspace (Standards + AI Context)</span><span class="i18n-zh">跨模型元工作区（标准 + AI 上下文）</span></div>
       </div>
       <div>
         <div class="meta-item-label"><span class="i18n-en">Data Foundations</span><span class="i18n-zh">私有数据仓</span></div>
-        <div class="meta-item-val">meta_family (SQLite v2) · meta_private (Direct R/W)</div>
+        <div class="meta-item-val"><span class="i18n-en">Family Data Repo (SQLite v2) · Personal Data Repo (Direct R/W)</span><span class="i18n-zh">家庭数据仓（SQLite v2）· 私有数据仓库（直连读写）</span></div>
       </div>
       <div>
         <div class="meta-item-label"><span class="i18n-en">Methodology Lineage</span><span class="i18n-zh">方法论渊源</span></div>
@@ -244,17 +137,17 @@
     </h2>
 
     <div class="tab-bar" id="baTabs">
-      <button class="tab-btn active" data-scenario="finance">
+      <button class="tab-btn active" type="button" data-scenario="finance">
         <span class="i18n-en">Scenario A: Cross-Border Family Ops</span>
         <span class="i18n-zh">场景 A：跨国多币种与权限分级</span>
       </button>
-      <button class="tab-btn" data-scenario="orbit">
+      <button class="tab-btn" type="button" data-scenario="orbit">
         <span class="i18n-en">Scenario B: 9-Module Family Suite</span>
         <span class="i18n-zh">场景 B：9 大平权家庭套件</span>
       </button>
-      <button class="tab-btn" data-scenario="career">
-        <span class="i18n-en">Scenario C: Private Suite (5 Modules)</span>
-        <span class="i18n-zh">场景 C：个人套件（5 大生产模块）</span>
+      <button class="tab-btn" type="button" data-scenario="career">
+        <span class="i18n-en">Scenario C: Private Suite (6 Modules)</span>
+        <span class="i18n-zh">场景 C：个人套件（6 大生产模块）</span>
       </button>
     </div>
 
@@ -270,7 +163,7 @@
     </h2>
     <p class="section-intro">
       <span class="i18n-en">
-        Filter the traces below to inspect how family operations, private direct-access data, and <code>meta_workspace</code> governance stay cleanly separated across all 7 repositories. <strong>Click any block</strong> to read its architectural rationale.
+        Filter the traces below to inspect how family operations, private direct-access data, and cross-model governance stay cleanly separated across all 7 repositories. <strong>Click any block</strong> to read its architectural rationale.
       </span>
       <span class="i18n-zh">
         点击下方路径按钮，查看家庭协同流、私人直连流和元规范治理流如何在 7 仓对称架构中各行其道、互不越界。<strong>点击图中任意模块</strong>，右侧会展开其架构定位与底层契约。
@@ -279,20 +172,20 @@
 
     <div class="trace-toolbar">
       <div class="trace-btns" id="traceBtns">
-        <button class="trace-btn active-all" data-trace="all">
-          <span class="dot" style="background:#64748b"></span>
+        <button class="trace-btn active-all" type="button" data-trace="all">
+          <span class="dot dot-slate"></span>
           <span class="i18n-en">Full 7-Repo Ecosystem</span><span class="i18n-zh">7 仓全景视图</span>
         </button>
-        <button class="trace-btn" data-trace="amber">
-          <span class="dot" style="background:#b45309"></span>
+        <button class="trace-btn" type="button" data-trace="amber">
+          <span class="dot dot-amber-deep"></span>
           <span class="i18n-en">Family Suite Flow</span><span class="i18n-zh">家庭套件协同流</span>
         </button>
-        <button class="trace-btn" data-trace="teal">
-          <span class="dot" style="background:#0f766e"></span>
+        <button class="trace-btn" type="button" data-trace="teal">
+          <span class="dot dot-teal"></span>
           <span class="i18n-en">Private Suite Flow</span><span class="i18n-zh">个人套件直连流</span>
         </button>
-        <button class="trace-btn" data-trace="blue">
-          <span class="dot" style="background:#2563eb"></span>
+        <button class="trace-btn" type="button" data-trace="blue">
+          <span class="dot dot-blue"></span>
           <span class="i18n-en">Governance &amp; Shared Core</span><span class="i18n-zh">元规范与公共底座</span>
         </button>
       </div>
@@ -322,10 +215,10 @@
             <rect x="8" y="8" width="664" height="76" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
             <text x="22" y="24" font-size="9.5" font-weight="700" fill="#1e40af" letter-spacing="1">1. UNIFIED META GOVERNANCE (1 REPO · STANDARDS + AI CONTEXT)</text>
 
-            <g class="svg-node selected" data-node="meta_workspace">
+            <g class="svg-node selected" data-node="governance_hub">
               <rect class="node-box" x="20" y="30" width="640" height="44" rx="9" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
-              <text x="340" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="i18n-en">meta_workspace (Private) — Unified Standards &amp; AI Context</tspan><tspan class="i18n-zh">meta_workspace（私有元仓库）— 工程规范与 AI 上下文合一中心</tspan></text>
-              <text x="340" y="64" text-anchor="middle" font-size="9.2" fill="#475569">dev/ (DESIGN.md · Security &amp; SW Rules · 7-Repo Index · Templates)  +  ai/ (Thinking Models · Working Style · ADR)</text>
+              <text x="340" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a"><tspan class="i18n-en">Cross-Model Meta-Workspace (Private) — Unified Standards &amp; AI Context</tspan><tspan class="i18n-zh">跨模型元工作区（私有元仓）— 工程规范与 AI 上下文合一中心</tspan></text>
+              <text x="340" y="64" text-anchor="middle" font-size="9.2" fill="#475569">Design Tokens · Security &amp; SW Rules · Repo Matrix · Templates  +  Thinking Models · Working Style · ADR</text>
             </g>
 
             <!-- Governance Arrows -->
@@ -339,9 +232,9 @@
 
             <g class="svg-node" data-node="family_data">
               <rect class="node-box" x="20" y="132" width="300" height="80" rx="9" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
-              <text x="170" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="i18n-en">meta_family (Family Data Repo)</tspan><tspan class="i18n-zh">meta_family（家庭数据仓）</tspan></text>
+              <text x="170" y="153" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e"><tspan class="i18n-en">Family Data Repo (Private)</tspan><tspan class="i18n-zh">家庭数据仓（私有）</tspan></text>
               <text x="170" y="171" text-anchor="middle" font-size="9.3" fill="#b45309"><tspan class="i18n-en">Sharded JSONL · 3 accounts (parent / child)</tspan><tspan class="i18n-zh">分片 JSONL 日志 · 3 账号权限分级</tspan></text>
-              <text x="170" y="189" text-anchor="middle" font-size="9.2" fill="#475569">→ CI builds SQLite Schema v2 (amount_minor)</text>
+              <text x="170" y="189" text-anchor="middle" font-size="9.2" fill="#475569">→ Automated Build compiles SQLite Schema v2 (minor units)</text>
             </g>
 
             <rect x="348" y="106" width="324" height="116" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.3"/>
@@ -349,18 +242,18 @@
 
             <g class="svg-node" data-node="cold_backup">
               <rect class="node-box" x="360" y="132" width="122" height="80" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-              <text x="421" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Cold Backup</tspan><tspan class="i18n-zh">冷备仓库</tspan></text>
-              <text x="421" y="173" text-anchor="middle" font-size="9" fill="#115e59">backup_obsidian</text>
-              <text x="421" y="191" text-anchor="middle" font-size="8.6" fill="#475569">Memory mirror</text>
+              <text x="421" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Cold Backup</tspan><tspan class="i18n-zh">冷备镜像</tspan></text>
+              <text x="421" y="173" text-anchor="middle" font-size="9" fill="#115e59">Encrypted Mirror</text>
+              <text x="421" y="191" text-anchor="middle" font-size="8.6" fill="#475569">Memory source</text>
             </g>
 
             <path class="svg-flow" data-flow="teal" d="M 482 172 L 502 172" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#m-teal)"/>
 
             <g class="svg-node" data-node="private_data">
               <rect class="node-box" x="504" y="132" width="156" height="80" rx="9" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-              <text x="582" y="153" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e"><tspan class="i18n-en">meta_private</tspan><tspan class="i18n-zh">meta_private（个人仓）</tspan></text>
+              <text x="582" y="153" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Personal Data Repo</tspan><tspan class="i18n-zh">私有数据仓库</tspan></text>
               <text x="582" y="171" text-anchor="middle" font-size="8.8" fill="#115e59">Accounts · Memory · Career</text>
-              <text x="582" y="189" text-anchor="middle" font-size="8.6" fill="#475569">Newspaper (20:00 SGT Auto)</text>
+              <text x="582" y="189" text-anchor="middle" font-size="8.6" fill="#475569">Newspaper (Auto) · Sandbox</text>
             </g>
 
             <!-- Data <-> Suite Direct Scoped PAT Flows -->
@@ -373,8 +266,8 @@
 
             <g class="svg-node" data-node="family_suite">
               <rect class="node-box" x="18" y="278" width="204" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
-              <text x="120" y="298" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e">app_family_suite</text>
-              <text x="120" y="315" text-anchor="middle" font-size="9.2" fill="#b45309">family.jonathanzhuxh.com</text>
+              <text x="120" y="298" text-anchor="middle" font-size="10.8" font-weight="700" fill="#92400e">Family Suite Shell</text>
+              <text x="120" y="315" text-anchor="middle" font-size="9.2" fill="#b45309">Dedicated Family Subdomain</text>
               <text x="120" y="332" text-anchor="middle" font-size="8.7" fill="#475569">Single PWA · Scoped Family PAT</text>
             </g>
 
@@ -387,8 +280,8 @@
 
             <g class="svg-node" data-node="private_suite">
               <rect class="node-box" x="458" y="278" width="204" height="68" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
-              <text x="560" y="298" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e">app_private_suite</text>
-              <text x="560" y="315" text-anchor="middle" font-size="9.2" fill="#115e59">private.jonathanzhuxh.com</text>
+              <text x="560" y="298" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f766e">Private Suite Shell</text>
+              <text x="560" y="315" text-anchor="middle" font-size="9.2" fill="#115e59">Dedicated Private Subdomain</text>
               <text x="560" y="332" text-anchor="middle" font-size="8.7" fill="#475569">Single PWA · Scoped Private PAT</text>
             </g>
 
@@ -409,9 +302,9 @@
 
             <g class="svg-node" data-node="private_apps">
               <rect class="node-box" x="348" y="386" width="324" height="94" rx="12" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-              <text x="510" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Private Suite · 5 Production Modules (Teal)</tspan><tspan class="i18n-zh">Private Suite · 5 大生产模块（Teal）</tspan></text>
-              <text x="510" y="428" text-anchor="middle" font-size="9.3" fill="#334155">Accounts · Memory · Resume · Career · Newspaper</text>
-              <text x="510" y="446" text-anchor="middle" font-size="9.0" fill="#475569">Daily 20:00 SGT Auto · Zero-RSA Direct R/W (+ Sandbox)</text>
+              <text x="510" y="408" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e"><tspan class="i18n-en">Private Suite · 6 Production Modules (Teal)</tspan><tspan class="i18n-zh">Private Suite · 6 大生产模块（Teal）</tspan></text>
+              <text x="510" y="428" text-anchor="middle" font-size="9.1" fill="#334155">Accounts · Memory · Resume · Career · Newspaper · Sandbox</text>
+              <text x="510" y="446" text-anchor="middle" font-size="9.0" fill="#475569">Automated Daily Brief · Zero-RSA Direct R/W · SWR World</text>
               <text x="510" y="464" text-anchor="middle" font-size="8.8" font-weight="600" fill="#0f766e">Client AES-GCM Credentials · Strict SW Exclusions</text>
             </g>
           </svg>
@@ -430,8 +323,8 @@
   <section id="contracts">
     <div class="section-tag"><span class="num">03</span> <span class="i18n-en">Data &amp; Engineering Contracts</span><span class="i18n-zh">底层基建 · 数据契约与套件标准</span></div>
     <h2 class="section-title">
-      <span class="i18n-en">Standards that keep <em>7 repos &amp; 14 modules</em> clean without an IT team</span>
-      <span class="i18n-zh">没有 IT 团队，靠什么让 <em>7 个仓库、14 个模块</em>长期整齐不失控？</span>
+      <span class="i18n-en">Standards that keep <em>7 repos &amp; 15 modules</em> clean without an IT team</span>
+      <span class="i18n-zh">没有 IT 团队，靠什么让 <em>7 个仓库、15 个模块</em>长期整齐不失控？</span>
     </h2>
     <p class="section-intro">
       <span class="i18n-en">
@@ -449,15 +342,15 @@
             <span class="picker-group-title"><span class="i18n-en">Data Contracts</span><span class="i18n-zh">数据规范层</span></span>
             <span class="picker-badge"><span class="i18n-en">Source of Truth</span><span class="i18n-zh">单一事实源</span></span>
           </div>
-          <button class="tbl-btn active" data-table="sharding">
+          <button class="tbl-btn active" type="button" data-table="sharding">
             <span class="tbl-name">JSONL Sharding</span>
             <span class="tbl-sub"><span class="i18n-en">Conflict-free writes</span><span class="i18n-zh">并发无冲突分片</span></span>
           </button>
-          <button class="tbl-btn" data-table="sqlite_compile">
+          <button class="tbl-btn" type="button" data-table="sqlite_compile">
             <span class="tbl-name">SQLite Schema v2</span>
             <span class="tbl-sub"><span class="i18n-en">Minor units &amp; Vault AES</span><span class="i18n-zh">整数金额与字段加密</span></span>
           </button>
-          <button class="tbl-btn" data-table="obsidian_ssot">
+          <button class="tbl-btn" type="button" data-table="obsidian_ssot">
             <span class="tbl-name">Zero-RSA Direct Repo</span>
             <span class="tbl-sub"><span class="i18n-en">Markdown &amp; auto daily</span><span class="i18n-zh">直连私仓与定时出报</span></span>
           </button>
@@ -468,15 +361,15 @@
             <span class="picker-group-title"><span class="i18n-en">Governance Standards</span><span class="i18n-zh">开发与安全规范</span></span>
             <span class="picker-badge"><span class="i18n-en">Guardrails</span><span class="i18n-zh">AI 护栏</span></span>
           </div>
-          <button class="tbl-btn" data-table="domain_isolation">
+          <button class="tbl-btn" type="button" data-table="domain_isolation">
             <span class="tbl-name">3-Domain Isolation</span>
             <span class="tbl-sub"><span class="i18n-en">Least privilege &amp; RBAC</span><span class="i18n-zh">三域隔离与最小权限</span></span>
           </button>
-          <button class="tbl-btn" data-table="design_tokens">
+          <button class="tbl-btn" type="button" data-table="design_tokens">
             <span class="tbl-name">Unified Suite Standard</span>
-            <span class="tbl-sub"><span class="i18n-en">DESIGN.md &amp; 744px PWA</span><span class="i18n-zh">统一视觉与双套件基线</span></span>
+            <span class="tbl-sub"><span class="i18n-en">Design tokens &amp; 744px PWA</span><span class="i18n-zh">统一视觉与双套件基线</span></span>
           </button>
-          <button class="tbl-btn" data-table="ai_contract">
+          <button class="tbl-btn" type="button" data-table="ai_contract">
             <span class="tbl-name">Human-AI Pact</span>
             <span class="tbl-sub"><span class="i18n-en">Ratchet audit loop</span><span class="i18n-zh">人机边界与棘轮审计</span></span>
           </button>
@@ -506,7 +399,7 @@
     <div class="decisions">
       <div class="decision">
         <div class="decision-q"><span class="i18n-en">Principle 01 · Single Source of Truth</span><span class="i18n-zh">原则 01 · 数出同源</span></div>
-        <div class="decision-choice"><span class="i18n-en">CRRA 3+6 Model → meta_family (v2) &amp; meta_private</span><span class="i18n-zh">CRRA 3+6 模型 → 双私有数据仓</span></div>
+        <div class="decision-choice"><span class="i18n-en">CRRA 3+6 Model → Family &amp; Personal Data Repos</span><span class="i18n-zh">CRRA 3+6 模型 → 双私有数据仓</span></div>
         <div class="decision-why">
           <span class="i18n-en">In CRRA, separating stable business facts from volatile reports ended cross-team discrepancies. Here, separating private data repos from replaceable PWA suites ensures Resume facts, finances, and child records never drift out of sync.</span>
           <span class="i18n-zh">在 CRRA 里，把稳定业务事实与多变报表解耦，终结了跨部门对账大战；在这套基础设施里，把底层私有仓和上层 PWA 套件解耦，保证简历底稿、家庭账本和成长档案永远不会多头打架。</span>
@@ -515,10 +408,10 @@
 
       <div class="decision">
         <div class="decision-q"><span class="i18n-en">Principle 02 · Standards Before Scale</span><span class="i18n-zh">原则 02 · 先立标准再成套件</span></div>
-        <div class="decision-choice"><span class="i18n-en">OD/EL Hygiene → meta_workspace &amp; Schema v2</span><span class="i18n-zh">OD/EL 日常清洁 → meta_workspace 与 Schema v2</span></div>
+        <div class="decision-choice"><span class="i18n-en">OD/EL Hygiene → Meta-Workspace &amp; Schema v2</span><span class="i18n-zh">OD/EL 日常清洁 → 跨模型元工作区与 Schema v2</span></div>
         <div class="decision-why">
-          <span class="i18n-en">You never automate chaos. Defining integer currency storage, clean enums, unified 744px suite layouts, and shared security contracts upfront keeps 14 modules consistent without an engineering department.</span>
-          <span class="i18n-zh">绝不把烂流程自动化。提前在 <code>meta_workspace</code> 定好整数金额、枚举映射、统一单 PWA 骨架与安全契约，让 14 个模块无需专门 IT 团队也能长期整齐可控。</span>
+          <span class="i18n-en">You never automate chaos. Defining integer currency storage, clean enums, unified 744px suite layouts, and shared security contracts upfront keeps 15 modules consistent without an engineering department.</span>
+          <span class="i18n-zh">绝不把烂流程自动化。提前在跨模型元工作区定好整数金额、枚举映射、统一单 PWA 骨架与安全契约，让 15 个模块无需专门 IT 团队也能长期整齐可控。</span>
         </div>
       </div>
 
@@ -535,8 +428,8 @@
         <div class="decision-q"><span class="i18n-en">Principle 04 · Suite &amp; Standard Delivery</span><span class="i18n-zh">原则 04 · 交付 Suite 与 Standard</span></div>
         <div class="decision-choice"><span class="i18n-en">Architect &amp; Standard Setter vs. AI Execution</span><span class="i18n-zh">人定套件边界与标准，AI 负责高速实现</span></div>
         <div class="decision-why">
-          <span class="i18n-en">From OD/EL and CRRA to Personal &amp; Family Infrastructure, I never deliver isolated point tools — I deliver a cohesive Suite backed by an explicit Standard. AI accelerates coding inside the guardrails defined in <code>meta_workspace</code>.</span>
-          <span class="i18n-zh">从 OD/EL、CRRA 再到人生基础设施与家庭基础设施，我交付的从来不是零散单点工具，而是一套协同运转的 Suite 与背后的标准。AI 负责在 <code>meta_workspace</code> 的护栏内高速交付实现。</span>
+          <span class="i18n-en">From OD/EL and CRRA to Personal &amp; Family Infrastructure, I never deliver isolated point tools — I deliver a cohesive Suite backed by an explicit Standard. AI accelerates coding inside the guardrails defined in our unified meta-workspace.</span>
+          <span class="i18n-zh">从 OD/EL、CRRA 再到人生基础设施与家庭基础设施，我交付的从来不是零散单点工具，而是一套协同运转的 Suite 与背后的标准。AI 负责在跨模型元工作区的护栏内高速交付实现。</span>
         </div>
       </div>
     </div>
@@ -597,628 +490,5 @@
   <a href="https://jonathanzhuxh.com/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
 </footer>
 
-<script>
-  const BA_DATA = {
-    finance: {
-      before: {
-        pill: { en: 'Off-the-Shelf SaaS', zh: '现成商业软件' },
-        time: { en: 'Fragmented & Locked', zh: '数据割裂且被锁定' },
-        steps: {
-          en: [
-            'Most consumer finance apps assume one user, one currency, and simple cash/card accounts.',
-            '7 real account types (multi-currency cards, investments, annuities, equity) require ugly manual workarounds.',
-            'Exporting full transaction history is paywalled or stripped of structure.',
-            'Concurrent mobile entries across family members overwrite or duplicate records.'
-          ],
-          zh: [
-            '市面记账软件默认单人、单币种、简单现金卡类账户。',
-            '7 类真实资产（多币种银行卡、投资、年金、股权激励）折算净资产只能靠手工拼表。',
-            '想完整导出自己的历史流水，要么收费要么格式残缺。',
-            '家庭成员在手机端并发记账时，极易产生冲突或重复录入。'
-          ]
-        },
-        verdict: { en: 'Result: The tool dictates how you live — and holds your history hostage.', zh: '结果：软件反过来绑架生活习惯，历史数据受制于人。' }
-      },
-      after: {
-        pill: { en: 'Family Suite · Finance', zh: 'Family Suite · Finance' },
-        time: { en: 'Schema v2 & Owned', zh: 'Schema v2 与数据自持' },
-        steps: {
-          en: [
-            'Models real household accounts, daily FX valuation, and 3 role-tiered family accounts (parent / child) with Finance restricted to parents.',
-            'Append-only member-sharded JSONL files prevent mobile write collisions.',
-            'CI compiles shards into SQLite Schema v2 using integer minor-unit currency storage (amount_minor) and strict foreign-key checks.',
-            'One-click export of standard .sqlite, CSV, or JSON snapshots anytime.'
-          ],
-          zh: [
-            '完全贴合真实家庭账户与汇率估值，支持 3 账号权限分级（parent / child，财务模块仅限家长访问）。',
-            '按成员与月份隔离的 JSONL 分片日志，手机端并发记账永不撞车。',
-            '后台流水线自动编译为 SQLite Schema v2（整数最小货币单位 amount_minor + 外键完整性校验）。',
-            '随时一键导出标准 .sqlite、CSV 或完整 JSON 快照，零锁定。'
-          ]
-        },
-        verdict: { en: 'Result: Banking-grade precision, owned forever.', zh: '结果：银行级数据精度 + 底层数据永久自持。' }
-      }
-    },
-    orbit: {
-      before: {
-        pill: { en: 'Scattered Apps & Notes', zh: '分散的软件与聊天记录' },
-        time: { en: 'Lost in Silos', zh: '记录散落各处' },
-        steps: {
-          en: [
-            'Child vaccines, height/weight, medical visits, and dual-city schooling notes sit in chats or vendor clouds.',
-            'Household restocking, tasks, wishlists, and everyday phone contacts live in disconnected apps or inside sensitive ID folders.',
-            'Sensitive family documents and IDs sit on third-party clouds without client-side field encryption.'
-          ],
-          zh: [
-            '孩子的疫苗、体格记录、就医档案和双城升学节点散落在聊天记录和不同 App 里。',
-            '库存补货、待办任务、心愿单和常用联系人各自为政，查电话还得翻进证件文件夹。',
-            '涉及家庭证件与孩子的敏感档案，被迫明文托管在第三方商业服务器上。'
-          ]
-        },
-        verdict: { en: 'Result: High mental load and fragmented household governance.', zh: '结果：日常心智负担重，家庭数据缺乏统一治理。' }
-      },
-      after: {
-        pill: { en: 'Family Suite (9 Equal Modules)', zh: 'Family Suite（9 大平权模块）' },
-        time: { en: 'Unified Single PWA', zh: '统一单 PWA 套件' },
-        steps: {
-          en: [
-            '9 equal-status modules (Finance, Storage, Weather, Tasks, Wishlist, Journal, Vault, Contact, Health) run inside one root PWA at family.jonathanzhuxh.com — with Contact split cleanly from Vault (zero migration) and low-frequency Orbit downgraded to a self-contained HTML attachment under Tasks.',
-            '3-account RBAC: parent accounts manage all modules; child account has scoped access (read-only Weather, add-only Wishlist, self-scoped Journal; Finance/Vault/Contact parent-only).',
-            'Vault and Contact sensitive fields use client-side HKDF + AES-GCM-256 encryption (enc:v1:...) and stay masked by default.',
-            'A single scoped PAT connects strictly to meta_family — never touching personal data repos.'
-          ],
-          zh: [
-            '9 大平权模块（Finance、Storage、Weather、Tasks、Wishlist、Journal、Vault、Contact、Health）收敛于 family.jonathanzhuxh.com 独立单 PWA；其中 Contact 从 Vault 零迁移拆出，原低频 Orbit 降维归并至 Tasks 下的自包含 HTML 附件。',
-            '3 账号权限分级：家长管理全局，孩子账号按域收口权限（如财务、Vault 与 Contact 仅限家长访问）。',
-            'Vault 与 Contact 敏感字段采用浏览器端 HKDF + AES-GCM-256 加密（enc:v1:...），默认脱敏展示。',
-            '统一家庭 PAT 严格限定仅读写 meta_family 单仓，绝不触碰个人数据仓。'
-          ]
-        },
-        verdict: { en: 'Result: One cohesive 9-module suite replaces a dozen fragmented apps.', zh: '结果：一套 9 模块协同套件替代十余个零散 App，稳固且省心。' }
-      }
-    },
-    career: {
-      before: {
-        pill: { en: 'Ad-Hoc Docs & Feeds', zh: '零散文档与算法信息流' },
-        time: { en: 'Repetitive & Noisy', zh: '重复劳动且噪音大' },
-        steps: {
-          en: [
-            'Every job application triggers manual copy-pasting across Word docs, risking inconsistent dates or metrics — or accidentally editing your baseline CV.',
-            'Logins, email aliases, and personal memories sit scattered across spreadsheets and plain folders.',
-            'Daily news feeds flood you with algorithmic noise instead of the focused topics you actually track.'
-          ],
-          zh: [
-            '每次针对不同岗位改简历都要复制粘贴多份文档，极易版本混乱，甚至顺手改乱职业底稿。',
-            '个人注册过的账号、域名邮箱和过往记忆散落在各类表格与文件夹里。',
-            '日常资讯软件被算法噪音淹没，真正关心的本地与行业动态反而漏掉。'
-          ]
-        },
-        verdict: { en: 'Result: Constant context-switching and scattered personal records.', zh: '结果：上下文反复丢失，个人数据支离破碎。' }
-      },
-      after: {
-        pill: { en: 'Private Suite (5 Modules)', zh: 'Private Suite（5 大生产模块）' },
-        time: { en: 'Zero-RSA Direct SSOT', zh: '零 RSA 直连事实源' },
-        steps: {
-          en: [
-            'Runs at private.jonathanzhuxh.com with zero RSA overhead: public shell holds only client-side AES-GCM encrypted credentials; once unlocked, browser reads/writes meta_private directly via scoped PAT.',
-            'Splits Resume (zero-Gemini plain-text career SSOT maintenance) from Career (JD-tailored bilingual CVs, Snippets, and interview prep), alongside Accounts and Memory.',
-            'Newspaper runs an Antigravity Flash scheduled task daily at 20:00 SGT with zero external LLM API cost to generate noise-free briefings into meta_private (+ Sandbox planned).'
-          ],
-          zh: [
-            '部署于 private.jonathanzhuxh.com，彻底取消 RSA 信封加密：公开壳仓只存客户端 AES-GCM 加密凭据，解锁后浏览器凭最小权限 PAT 直连读写 meta_private。',
-            '将零 Gemini 依赖的职业事实源维护（Resume）与求职工作台（Career，含 Snippets 与双语简历输出）拆开，并与 Accounts、Memory 共同沉淀个人事实。',
-            'Newspaper 由 Antigravity Flash 定时任务每日 20:00 SGT 零外部 LLM API 自动生成简报至私有仓，构成 5 大生产模块（另规划 Sandbox）。'
-          ]
-        },
-        verdict: { en: 'Result: Verified, low-maintenance personal infrastructure with zero API overhead.', zh: '结果：高信噪比、低维护且零 API 成本的个人基础设施。' }
-      }
-    }
-  };
-
-  const TRACE_INFO = {
-    all: {
-      cls: '',
-      en: 'Complete 7-Repo Ecosystem: Unified meta_workspace (Blue) governs standards & AI context; meta_family (Amber) and meta_private + backup_obsidian (Teal) stay physically isolated and connect directly to their independent suite domains.',
-      zh: '7 仓对称全景：顶层统一中心 meta_workspace（蓝色）管住标准与 AI 边界；中下层家庭域（琥珀色）与私人域（青色）从私有数据仓到独立子域 PWA 全链路物理隔离、零 RSA 直连。'
-    },
-    amber: {
-      cls: 'mode-amber',
-      en: 'Family Suite Flow (Amber): 3 accounts write sharded JSONL into meta_family → CI compiles SQLite Schema v2 (amount_minor + FK checks) → app_family_suite (family.jonathanzhuxh.com) runs all 9 equal modules via a single family-scoped PAT.',
-      zh: '家庭套件协同流（琥珀色）：3 账号写入分片 JSONL 至 meta_family → CI 编译 SQLite Schema v2 → app_family_suite（family.jonathanzhuxh.com）凭单库 PAT 运行 9 大平权模块。'
-    },
-    teal: {
-      cls: 'mode-teal',
-      en: 'Private Suite Flow (Teal): backup_obsidian syncs Memory into meta_private and a zero-Gemini-API Antigravity Flash scheduled task auto-publishes Newspaper at 20:00 SGT → app_private_suite (private.jonathanzhuxh.com) runs 5 production modules directly over scoped PAT (zero RSA).',
-      zh: '个人套件直连流（青色）：backup_obsidian 同步记忆至 meta_private 且每日 20:00 SGT 零 Gemini API 自动出报 → app_private_suite（private.jonathanzhuxh.com）端侧解锁凭据后直连读写 meta_private（5 大生产模块，零 RSA）。'
-    },
-    blue: {
-      cls: 'mode-blue',
-      en: 'Governance & Public Site (Blue): Unified meta_workspace enforces DESIGN.md, security & SW rules, and ADR decisions across all 7 repos, while site_gateway (jonathanzhuxh.com) stays purely static and decoupled from private/family domains.',
-      zh: '元规范与公开主站（蓝色）：统一仓 meta_workspace 向下输出 DESIGN.md、安全与缓存红线及决策日志；site_gateway（jonathanzhuxh.com）仅承载纯静态主页与公开案例，与私人/家庭域彻底脱钩。'
-    }
-  };
-
-  const NODE_DATA = {
-    meta_workspace: {
-      tag: { en: 'Governance · 1 Unified Repo', zh: '治理层 · 统一元仓库' },
-      title: { en: 'meta_workspace (Standards + AI Context)', zh: 'meta_workspace（工程规范与 AI 上下文合一）' },
-      plain: {
-        en: 'The single governance hub for the entire 7-repo ecosystem. Instead of splitting rules across multiple meta repos, everything lives here: how apps look, how security works, how repos map together, and how AI collaborates inside guardrails.',
-        zh: '全平台 7 仓架构的唯一治理中枢。把工程视觉标准、安全红线、全平台权限索引矩阵，以及个人思考模型、协作契约与架构决策日志（ADR）全部收拢在同一座私有仓库。'
-      },
-      deep: {
-        en: 'Unifies dev/ (DESIGN.md Light-only tokens, security & SW cache rules, PLATFORM_INDEX.md 7-repo matrix, suite templates) and ai/ (working-style, thinking-models, decisions.md ADR) — ensuring both Family and Private suites stay structurally symmetrical.',
-        zh: '内部统一划分为 dev/（DESIGN.md 规范、安全与缓存标准、PLATFORM_INDEX.md 7 仓矩阵、骨架模板）与 ai/（协作方式、思维原则、decisions.md 关键决策日志），确保双域套件长期对称不熵增。'
-      },
-      snippetLabel: { en: 'Unified Standardisation Rule', zh: '统一治理原则' },
-      snippet: `meta_workspace/\n  ├── dev/ (DESIGN.md · PLATFORM_INDEX.md · standards/ · templates/)\n  └── ai/  (profile/ · skills/ · state/decisions.md ADR)`
-    },
-    family_data: {
-      tag: { en: 'Data · Family SSOT', zh: '数据层 · 家庭事实源' },
-      title: { en: 'meta_family (Sharded Logs → SQLite Schema v2)', zh: 'meta_family（分片日志 → SQLite Schema v2）' },
-      plain: {
-        en: 'A private data warehouse for the household with zero cloud database cost. Members append to separate log files, and GitHub Actions compiles them into one clean, verified SQLite Schema v2 archive.',
-        zh: '零服务器成本的家庭专属私有数仓。成员各写各的分片日志文件，互不冲突；后台自动校验外键与完整性后，编译为标准 SQLite Schema v2 数据库。'
-      },
-      deep: {
-        en: 'Uses append-only JSONL sharded by member and month. Schema v2 (user_version = 2) stores currency as exact integer minor units (amount_minor + minor_scale), normalizes lowercase enums, holds Vault & Contact client-encrypted fields (enc:v1:...), and keeps education_orbit.html under tasks/docs/.',
-        zh: '采用按成员与月份隔离的 JSONL 分片日志。Schema v2（user_version = 2）全面采用整数最小货币单位（amount_minor + minor_scale）与纯小写枚举码，Vault/Contact 敏感号码以客户端密文（enc:v1:...）落盘，原 Orbit 归档为 tasks/docs/education_orbit.html。'
-      },
-      snippetLabel: { en: 'Schema v2 & Sharding Pattern', zh: 'Schema v2 与无冲突分片' },
-      snippet: `finance/ledger/YYYY-MM.<memberA|memberB>.jsonl\n  --> CI build_sqlite.py (PRAGMA foreign_key_check)\n  --> db/family.sqlite (user_version = 2, amount_minor)`
-    },
-    cold_backup: {
-      tag: { en: 'Data · Cold Archive', zh: '数据层 · 冷备份仓' },
-      title: { en: 'backup_obsidian (Read-Only Cold Backup)', zh: 'backup_obsidian（个人笔记冷备份仓）' },
-      plain: {
-        en: 'A one-way cold mirror of my personal Obsidian notes on GitHub. Web apps never touch it directly; only a scoped workflow syncs the dedicated Memory chronicle subset forward into meta_private.',
-        zh: '个人笔记库的单向只读冷备份。任何 Web 应用均严禁直连此仓；仅通过最小权限工作流将个人记忆子集单向同步至 meta_private。'
-      },
-      deep: {
-        en: 'Strictly protected against web writes and PAT access. Employs a single-repo fine-grained secret solely to push private memory markdown into meta_private/memory/.',
-        zh: '严禁任何前端或业务 PAT 触碰此仓，仅配置单向同步 Token 将指定记忆 Markdown 同步至 meta_private/memory/，确保核心原件绝对安全。'
-      },
-      snippetLabel: { en: 'Cold Backup Boundary', zh: '冷备安全边界' },
-      snippet: `SOURCE:  Local Vault -> One-way cold mirror (backup_obsidian)\nEXPORT:  Memory subset ONLY -> meta_private/memory/\nBLOCKED: All browser PATs and Family Suite workflows`
-    },
-    private_data: {
-      tag: { en: 'Data · Personal SSOT', zh: '数据层 · 个人事实源' },
-      title: { en: 'meta_private (Direct R/W & Auto Newspaper)', zh: 'meta_private（个人数据仓 · 直连读写与定时出报）' },
-      plain: {
-        en: 'The private single source of truth for Accounts, Memory chronicles, Career Markdown (shared by Resume & Career), and Newspaper editions. With zero RSA encryption overhead, the Private Suite reads and writes directly over GitHub API once unlocked.',
-        zh: '个人域唯一的私有事实源仓，扁平化承载 accounts/、career/（供 Resume 与 Career 复用）、memory/ 与 newspaper/。彻底移除旧版 RSA 加密后，Private Suite 解锁即可通过 API 直连读写。'
-      },
-      deep: {
-        en: 'Houses accounts/registry.json, career/ Markdown & applications/snippets, memory/archive.json (built by sync-memory.yml), and newspaper/{editions,sources}.json generated daily at 20:00 SGT via a zero-Gemini-API Antigravity Flash scheduled task.',
-        zh: '扁平化托管 accounts/registry.json、career/ 原件与求职工作区、memory/archive.json（CI 编译）与 newspaper/{editions,sources}.json（Antigravity Flash 定时任务每日 20:00 SGT 零 Gemini API 生成）。'
-      },
-      snippetLabel: { en: 'Zero-RSA Direct Structure', zh: '零 RSA 扁平结构' },
-      snippet: `meta_private/\n  ├── accounts/   (registry.json -> Accounts direct R/W)\n  ├── career/     (Markdown SSOT -> Resume & Career direct R/W)\n  ├── memory/     (archive.json compiled by sync-memory.yml)\n  └── newspaper/  (editions.json auto-built daily 20:00 SGT)`
-    },
-    family_suite: {
-      tag: { en: 'Domain · Family Shell', zh: '独立子域 · 家庭套件壳' },
-      title: { en: 'app_family_suite (family.jonathanzhuxh.com)', zh: 'app_family_suite（family.jonathanzhuxh.com）' },
-      plain: {
-        en: 'An independent root-scoped PWA hosting the Family Suite on its own custom subdomain. Holds only static UI shells and client-side encrypted tokens — zero plaintext family data lives in the public shell repo.',
-        zh: '部署在独立子域根路径的家庭单 PWA 聚合仓。公开壳仓只存静态壳与端侧对称加密凭据，绝不留存任何家庭业务数据。'
-      },
-      deep: {
-        en: 'Provides 3-account authentication (2 parent / 1 child), unified ?tab={security,sync} settings, sql.js WASM hydration, and a family write-token strictly scoped to meta_family.',
-        zh: '内置 3 账号鉴权（2 家长 / 1 孩子）、极简双 Tab 设置（?tab={security,sync}）、端侧 sql.js 水合以及严格限定 meta_family 单库的写入 PAT。'
-      },
-      snippetLabel: { en: 'Family Domain Isolation', zh: '家庭域隔离边界' },
-      snippet: `DOMAIN:      https://family.jonathanzhuxh.com/ (scope: "/")\nTOKEN_SCOPE: meta_family (Contents: Read & Write ONLY)\nBLOCKED:     meta_private, backup_obsidian, meta_workspace`
-    },
-    site_gateway: {
-      tag: { en: 'Domain · Public Site', zh: '独立主域 · 纯静态公开主站' },
-      title: { en: 'site_gateway (jonathanzhuxh.com)', zh: 'site_gateway（jonathanzhuxh.com 公开主站与案例站）' },
-      plain: {
-        en: 'The decoupled public front door: bilingual portfolio homepage and interactive case studies (OD/EL, CRRA, Personal & Family Infrastructure). Completely decoupled from private/family domains — no private/family redirects, no Service Worker, and zero business apps.',
-        zh: '彻底脱钩的纯静态公开主站：承载中英双语个人主页与代表案例页（OD/EL、CRRA、人生基础设施与家庭基础设施）。不含私人/家庭跳转入口、不部署 sw.js，严守不放交互式业务应用红线。'
-      },
-      deep: {
-        en: 'Pure static public site on GitHub Pages. Contains only homepage links/writing, public /projects/{crra,odel,life-os}/ case studies, and shared case-study assets — zero sw.js, zero private/family domain pointers, and zero business data.',
-        zh: '纯静态公开仓，仅包含首页与 /projects/{crra,odel,life-os}/ 公开案例页及配套静态资源；已移除旧版域间跳转入口与 Service Worker，确保公开边界绝对干净。'
-      },
-      snippetLabel: { en: 'Public Boundary Rule', zh: '公开主站边界红线' },
-      snippet: `HOST:   https://jonathanzhuxh.com/\nROLE:   Bilingual Portfolio + /projects/{crra,odel,life-os}/\nRULE:   Pure static · No sw.js · No private/family links or apps`
-    },
-    private_suite: {
-      tag: { en: 'Domain · Private Shell', zh: '独立子域 · 个人套件壳' },
-      title: { en: 'app_private_suite (private.jonathanzhuxh.com)', zh: 'app_private_suite（private.jonathanzhuxh.com）' },
-      plain: {
-        en: 'An independent root-scoped PWA hosting the Private Suite, completely symmetrical with app_family_suite. Unlocks client-side encrypted credentials in browser memory and connects directly to meta_private.',
-        zh: '部署在独立子域根路径的个人单 PWA 聚合仓，与 app_family_suite 完全同构。端侧内存解锁对称加密凭据后，直接经 GitHub API 读写私有数据仓。'
-      },
-      deep: {
-        en: 'Zero RSA envelopes or public-key build scripts. Stores only vault.json, write-token.enc.json, and shared gemini-key.enc.json (HKDF + AES-GCM), managed via unified ?tab={security,sync} settings and icon-only .project-shell-sync.',
-        zh: '彻底移除 RSA 公私钥信封与跨仓推送；壳仓仅存 vault.json、write-token.enc.json 与共用 gemini-key.enc.json（HKDF+AES-GCM），对齐 ?tab={security,sync} 与极简同步图标。'
-      },
-      snippetLabel: { en: 'Symmetrical Zero-RSA Shell', zh: '零 RSA 同构壳模式' },
-      snippet: `DOMAIN:  https://private.jonathanzhuxh.com/ (scope: "/")\nAUTH:    vault.json + write-token.enc.json -> direct meta_private R/W\nSW_RULE: Static same-origin shell ONLY; exclude auth & APIs`
-    },
-    family_apps: {
-      tag: { en: 'Suite · 9 Modules (Amber)', zh: '套件层 · 9 大平权模块' },
-      title: { en: 'Family Suite: 9 Equal-Status Household Modules', zh: 'Family Suite：9 大平权家庭模块（Amber #b45309）' },
-      plain: {
-        en: 'Nine daily household modules unified under one Amber Light-only suite: Finance, Storage, Weather, Tasks, Wishlist, Journal, Vault, Contact (split cleanly from Vault), and Health. Low-frequency Orbit was folded back as a self-contained HTML attachment under Tasks.',
-        zh: '统一暖琥珀 Light-only 体系下的 9 大平权家庭模块：Finance、Storage、Weather、Tasks、Wishlist、Journal、Vault、Contact（从 Vault 零迁移拆出）与 Health；低频的原 Orbit 已降维归并至 Tasks 下的 HTML 附件。'
-      },
-      deep: {
-        en: 'All 9 modules share one PWA shell, 744px 3-column home grid, >=44px touch targets, and meta_family SQLite v2 backend. Finance, Vault, and Contact are parent-only; Vault/Contact sensitive numbers decrypt only in memory on demand.',
-        zh: '9 大模块共享单 PWA 外壳、744px 三列首页断点与 >=44px 触控规范，统一读写 meta_family；Finance、Vault 与 Contact 仅限家长账号，敏感字段按需端侧解密且默认脱敏。'
-      },
-      snippetLabel: { en: '9-Module Suite Pattern', zh: '9 模块套件结构' },
-      snippet: `MODULES: finance · storage · weather · tasks · wishlist · journal · vault · contact · health\nARCHIVE: Orbit downgraded -> tasks/docs/education_orbit.html\nRBAC:    2 Parent accounts (full) + 1 Child account (scoped modules)`
-    },
-    private_apps: {
-      tag: { en: 'Suite · 5 Production Modules (Teal)', zh: '套件层 · 5 大生产模块' },
-      title: { en: 'Private Suite: Accounts · Memory · Resume · Career · Newspaper', zh: 'Private Suite：Accounts · Memory · Resume · Career · Newspaper（Teal #0f766e）' },
-      plain: {
-        en: 'Five production personal modules under one unified Teal suite: Accounts for login/email registry, Memory for private chronicles, Resume for zero-Gemini career SSOT editing, Career for JD-tailored bilingual CVs & Snippets, and Newspaper for automated daily 20:00 SGT briefings (+ Sandbox planned).',
-        zh: '统一 Teal 体系下的 5 个生产个人模块：Accounts（账号与邮箱台账）、Memory（私人记忆）、Resume（零 Gemini 职业底稿维护）、Career（求职工作台与 Snippets）、Newspaper（每日 20:00 自动出报），另规划 Sandbox。'
-      },
-      deep: {
-        en: 'Built with zero-build ES Modules mirroring app_family_suite (Teal #0f766e, 744px grid, pure Chinese UI with bilingual Career outputs). Reads/writes meta_private directly via scoped PAT without any intermediate encrypted snapshots.',
-        zh: '零构建原生 ES Modules 实现，完全对齐家庭套件交互与 Light-only 规范（仅 Career 在产出物层面保留中英双语），直连读写 meta_private 源数据。'
-      },
-      snippetLabel: { en: '5-Module Suite Pattern', zh: '5 生产模块套件结构' },
-      snippet: `PROD:    /accounts/ · /memory/ · /resume/ (no Gemini) · /career/ · /newspaper/\nPLANNED: /sandbox/\nUI:      Teal #0f766e · Light-only · Single-PWA root`
-    }
-  };
-
-  const CONTRACT_DATA = {
-    sharding: {
-      cat: 'core',
-      badge: { en: 'Data Contract · Concurrency', zh: '数据规范 · 并发无冲突' },
-      name: 'Append-Only Member Sharding (JSONL)',
-      desc: {
-        en: 'Instead of running a central database server to lock rows when family members log expenses or updates on their phones, every write appends a timestamped event line to a member-specific shard file in meta_family.',
-        zh: '无需架设中心数据库服务器来解决并发写锁冲突。每次手机端录入，只往各自专属的月度或模块 JSONL 分片文件末尾追加一行事件，从数据结构上彻底消灭并发冲突。'
-      },
-      why: {
-        en: 'Systemic Thinking: Solve concurrency at the data-model level rather than buying infrastructure complexity.',
-        zh: '全局思维体现：用数据分片设计消灭并发问题，而不是靠堆砌后端基础设施来硬扛。'
-      },
-      snippet: `finance/ledger/2026-12.memberA.jsonl <-- Member A writes only here\nfinance/ledger/2026-12.memberB.jsonl <-- Member B writes only here\n-- Zero merge conflicts, 100% auditable event history.`
-    },
-    sqlite_compile: {
-      cat: 'core',
-      badge: { en: 'Data Contract · Schema v2', zh: '数据规范 · Schema v2' },
-      name: 'SQLite Schema v2 + Field Encryption',
-      desc: {
-        en: 'CI compiles all JSONL shards into a validated SQLite Schema v2 database (user_version = 2): currency values use exact integer minor units (amount_minor + minor_scale), enums use canonical lowercase codes, and Vault/Contact IDs use client-side AES-GCM field encryption.',
-        zh: '自动化流水线将分片日志编译为标准 SQLite Schema v2（user_version = 2）：金额统一使用整数最小货币单位（amount_minor + minor_scale）消除浮点误差，枚举统一小写英文码映射，Vault 与 Contact 敏感字段在浏览器端加密后落盘。'
-      },
-      why: {
-        en: 'Lineage from CRRA: Never let downstream views consume unvalidated or imprecise raw inputs.',
-        zh: '与 CRRA 一脉相承：绝不让未校验或存在精度漂移的数据流入前端视图；在编译期设置强制质量门禁。'
-      },
-      snippet: `PRAGMA user_version = 2;\namount_minor INTEGER NOT NULL   -- e.g. SGD 12.50 -> 1250 (scale 100)\nvault_number TEXT             -- client AES-GCM: "enc:v1:..."`
-    },
-    obsidian_ssot: {
-      cat: 'core',
-      badge: { en: 'Data Contract · Zero-RSA Direct', zh: '数据规范 · 零 RSA 直连' },
-      name: 'Zero-RSA Private Repo & Zero-API Newspaper',
-      desc: {
-        en: 'Retired legacy RSA public-key envelopes completely. Private Suite unlocks client-side AES-GCM credentials in browser memory and reads/writes plain-text Markdown & JSON directly in meta_private (Accounts, Memory, Resume, Career), while Newspaper runs a zero-Gemini-API Antigravity Flash scheduled task daily at 20:00 SGT.',
-        zh: '彻底移除旧版 RSA 信封加密与中间静态快照。Private Suite 在浏览器内存解锁对称加密凭据后，直接读写 meta_private 中的 Markdown 与 JSON（Accounts、Memory、Resume、Career）；Newspaper 由 Antigravity Flash 定时任务每日 20:00 SGT 零外部 LLM API 自动出报。'
-      },
-      why: {
-        en: 'Symmetry & Longevity: Identical security architecture to Family Suite, with plain-text Markdown + Git outliving every framework.',
-        zh: '架构同构与长期主义：与家庭套件完全对等的安全模型；纯文本 Markdown + Git 活得比任何前端框架都久。'
-      },
-      snippet: `Unlock in Browser (HKDF + AES-GCM) -> Scoped PAT\n  ├── Accounts:  Read/Write meta_private/accounts/registry.json\n  ├── Resume:    Read/Write meta_private/career/*.md (Zero Gemini)\n  ├── Career:    Tailor CVs & Snippets over verified facts\n  ├── Memory:    Read meta_private/memory/archive.json\n  └── Newspaper: Read 20:00 SGT auto editions.json (Zero API cost)`
-    },
-    domain_isolation: {
-      cat: 'gov',
-      badge: { en: 'Governance · 3-Domain Isolation', zh: '治理规范 · 三域隔离' },
-      name: '3-Domain Isolation, RBAC & Least Privilege',
-      desc: {
-        en: 'Public (jonathanzhuxh.com), Family (family.jonathanzhuxh.com), and Private (private.jonathanzhuxh.com) are separated across repositories, custom subdomains, visual themes, Service Worker caches, single-repo PATs, and 3-account RBAC (parent / child).',
-        zh: '公开主站、家庭空间与私人空间在仓库、独立子域、主题色、Service Worker 缓存、单库 Fine-grained PAT 以及家庭 3 账号分级权限（parent / child）上实现全方位隔离。'
-      },
-      why: {
-        en: 'Containment by Design: A scoped family token or child session can never access parent-only Finance/Vault/Contact data or private personal repositories.',
-        zh: '架构级风险隔离：家庭令牌或孩子会话绝无可能越权访问家长专属财务/证件/联系人模块或个人隐私数据仓。'
-      },
-      snippet: `FAMILY_PAT:  meta_family ONLY (read/write)\nPRIVATE_PAT: meta_private ONLY (read/write)\nSW_CACHE:    Same-origin static shell ONLY — never auth or data endpoints`
-    },
-    design_tokens: {
-      cat: 'gov',
-      badge: { en: 'Governance · Suite Standard', zh: '治理规范 · 套件标准' },
-      name: 'meta_workspace Unified Suite Standard',
-      desc: {
-        en: 'One unified DESIGN.md and suite architecture standard enforces Light-only Slate/Blue/Teal/Amber tokens, 744px 3-column home grids, >=44px touch targets, icon-only .project-shell-sync indicators, and symmetrical ?tab={security,sync} settings across both suites.',
-        zh: '由 meta_workspace 统一规定 Light-only 色板 Token、744px 三列首页断点、>=44px 移动端触控目标、极简纯图标同步指示器（.project-shell-sync）以及双端完全一致的 ?tab={security,sync} 设置页。'
-      },
-      why: {
-        en: 'Suite & Standard Philosophy: Consistency across 14 modules comes from one enforced standard, not manual pixel-tweaking.',
-        zh: 'Suite 与标准思维：14 个模块体验高度一致靠的是统一标准的约束与复用，而不是每次重复对齐像素。'
-      },
-      snippet: `meta_workspace/dev/\n  ├── DESIGN.md          (Light-only tokens · 744px grid · 44px targets)\n  ├── PLATFORM_INDEX.md  (7-repo matrix & secret permission boundaries)\n  └── standards/01..04   (Encryption, UI, Sync, SW & Deploy)`
-    },
-    ai_contract: {
-      cat: 'gov',
-      badge: { en: 'Governance · AI Control', zh: '治理规范 · 驾驭 AI' },
-      name: 'Human-AI Pact & Ratchet Audit Loop',
-      desc: {
-        en: 'Defines what humans own (problem framing, domain boundaries, data schemas, security contracts, acceptance) vs. what AI executes — reinforced by periodic cross-repo audits that prune clutter and ratchet real-world lessons directly back into meta_workspace.',
-        zh: '明确划定人机权责边界：人类掌握问题定义、域边界、数据契约与验收；AI 在最小改动原则下高速实现。同时通过周期性跨仓审计做减法，把实战发现持续反哺沉淀进 meta_workspace（棘轮机制）。'
-      },
-      why: {
-        en: 'Why It Scales: Rules → Build → Real Use → Cross-Repo Audit → Ratchet raises the quality floor across all 7 repos.',
-        zh: '规模化关键：「规范 → 建造 → 真实使用 → 跨仓审计 → 反哺规则」的棘轮闭环，让 7 仓架构底线持续抬升。'
-      },
-      snippet: `1. Lock domain, data shape, and standard before creating code\n2. Implement inside minimal diffs + run syntax & security checks\n3. Periodic cross-repo audit -> prune clutter & ratchet into meta_workspace`
-    }
-  };
-
-  let currentScenario = 'finance';
-  let currentTrace = 'all';
-  let currentNode = 'meta_workspace';
-  let currentContract = 'sharding';
-
-  function getLang() {
-    return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-  }
-
-  function renderBA() {
-    const lang = getLang();
-    const d = BA_DATA[currentScenario];
-    const html = ['before', 'after'].map(side => {
-      const s = d[side];
-      const items = s.steps[lang].map((txt, i) =>
-        `<li><span class="ba-step-idx">${i + 1}</span><span>${txt}</span></li>`
-      ).join('');
-      return `
-        <div class="ba-card ${side}">
-          <div class="ba-head">
-            <span class="ba-pill">${s.pill[lang]}</span>
-            <span class="ba-time">${s.time[lang]}</span>
-          </div>
-          <ul class="ba-steps">${items}</ul>
-          <div class="ba-verdict">${s.verdict[lang]}</div>
-        </div>
-      `;
-    }).join('');
-    document.getElementById('baContainer').innerHTML = html;
-  }
-
-  function renderInspector() {
-    const lang = getLang();
-    const n = NODE_DATA[currentNode];
-    const plainTitle = lang === 'zh' ? '白话定位：为什么需要这一层？' : 'Plain-English Role';
-    const deepTitle  = lang === 'zh' ? '架构与规范设计' : 'Architecture & Governance Design';
-
-    document.getElementById('nodeInspector').innerHTML = `
-      <div class="inspector-kicker">
-        <span class="inspector-tag">${n.tag[lang]}</span>
-      </div>
-      <div class="inspector-title">${n.title[lang]}</div>
-      <div class="layer-card plain">
-        <div class="layer-card-label">${plainTitle}</div>
-        <p>${n.plain[lang]}</p>
-      </div>
-      <div class="layer-card deep">
-        <div class="layer-card-label">${deepTitle}</div>
-        <p>${n.deep[lang]}</p>
-      </div>
-      <div class="code-snippet-label">${n.snippetLabel[lang]}</div>
-      <div class="code-snippet">${n.snippet}</div>
-    `;
-  }
-
-  const MOBILE_TOPO_LAYERS = [
-    {
-      label: { en: '1 · Unified Meta Governance', zh: '1 · 统一元规范与治理中心' },
-      items: [
-        { id: 'meta_workspace', tone: 'blue', title: { en: 'meta_workspace', zh: 'meta_workspace（私有元仓）' }, sub: { en: 'Standards · DESIGN.md · AI Context · ADR', zh: '工程规范 · 视觉 Token · AI 上下文 · 决策日志' } }
-      ]
-    },
-    {
-      label: { en: '2 · Isolated Private Data Foundations', zh: '2 · 隔离的私有数据底座' },
-      items: [
-        { id: 'family_data', tone: 'amber', title: { en: 'meta_family', zh: 'meta_family（家庭数据仓）' }, sub: { en: 'Sharded JSONL · SQLite Schema v2', zh: '分片 JSONL · SQLite Schema v2' } },
-        { id: 'cold_backup', tone: 'teal', title: { en: 'backup_obsidian', zh: 'backup_obsidian（冷备仓）' }, sub: { en: 'One-way mirror · Memory source', zh: '单向冷备 · Memory 源' } },
-        { id: 'private_data', tone: 'teal', title: { en: 'meta_private', zh: 'meta_private（个人数据仓）' }, sub: { en: 'Accounts · Memory · Career · Newspaper', zh: '台账 · 记忆 · 职业 · 每日自动出报' } }
-      ]
-    },
-    {
-      label: { en: '3 · Three Independent Custom Domains', zh: '3 · 三域独立域名（零 RSA 直连）' },
-      items: [
-        { id: 'family_suite', tone: 'amber', title: { en: 'app_family_suite', zh: 'app_family_suite' }, sub: { en: 'family.jonathanzhuxh.com · Single PWA', zh: 'family.jonathanzhuxh.com · 单 PWA' } },
-        { id: 'site_gateway', tone: 'blue', title: { en: 'site_gateway', zh: 'site_gateway（公开主站）' }, sub: { en: 'jonathanzhuxh.com · Pure Static', zh: 'jonathanzhuxh.com · 纯静态无业务应用' } },
-        { id: 'private_suite', tone: 'teal', title: { en: 'app_private_suite', zh: 'app_private_suite' }, sub: { en: 'private.jonathanzhuxh.com · Single PWA', zh: 'private.jonathanzhuxh.com · 单 PWA' } }
-      ]
-    },
-    {
-      label: { en: '4 · Production Suites (14 Modules)', zh: '4 · 双套件生产模块（9 + 5）' },
-      items: [
-        { id: 'family_apps', tone: 'amber', title: { en: 'Family Suite · 9 Modules', zh: 'Family Suite · 9 大平权模块' }, sub: { en: 'Finance · Storage · Weather · Tasks · Wishlist · Journal · Vault · Contact · Health', zh: '财务 · 库存 · 糗事 · 任务 · 心愿 · 日志 · 证件 · 联系 · 健康' } },
-        { id: 'private_apps', tone: 'teal', title: { en: 'Private Suite · 5 Modules', zh: 'Private Suite · 5 大生产模块' }, sub: { en: 'Accounts · Memory · Resume · Career · Newspaper', zh: '账号台账 · 个人记忆 · 职业档案 · 求职工作台 · 每日简报' } }
-      ]
-    }
-  ];
-
-  const TRACE_NODES_MAP = {
-    amber: ['family_data', 'family_suite', 'family_apps'],
-    teal:  ['cold_backup', 'private_data', 'private_suite', 'private_apps'],
-    blue:  ['meta_workspace', 'site_gateway', 'family_data', 'private_data', 'family_suite', 'private_suite']
-  };
-
-  function syncNodeSelection() {
-    document.querySelectorAll('.svg-node, .mt-card').forEach(n => {
-      n.classList.toggle('selected', n.dataset.node === currentNode);
-    });
-  }
-
-  function renderMobileTopo() {
-    const container = document.getElementById('mobileTopo');
-    if (!container) return;
-    const lang = getLang();
-    const allowed = TRACE_NODES_MAP[currentTrace] || [];
-    container.classList.toggle('dim-mode', currentTrace !== 'all');
-    container.innerHTML = MOBILE_TOPO_LAYERS.map(layer => `
-      <div class="mt-layer">
-        <div class="mt-layer-label">${layer.label[lang]}</div>
-        ${layer.items.map(item => {
-          const inTrace = currentTrace !== 'all' && allowed.includes(item.id) ? ' in-trace' : '';
-          const selected = currentNode === item.id ? ' selected' : '';
-          return `<button type="button" class="mt-card ${item.tone}${inTrace}${selected}" data-node="${item.id}">
-            <span class="mt-card-title">${item.title[lang]}</span>
-            <span class="mt-card-sub">${item.sub[lang]}</span>
-          </button>`;
-        }).join('')}
-      </div>
-    `).join('');
-
-    container.querySelectorAll('.mt-card').forEach(card => {
-      card.addEventListener('click', () => {
-        currentNode = card.dataset.node;
-        syncNodeSelection();
-        renderInspector();
-        const inspector = document.getElementById('nodeInspector');
-        if (inspector && window.innerWidth <= 960) {
-          inspector.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      });
-    });
-  }
-
-  function applyTrace() {
-    const lang = getLang();
-    const stage = document.getElementById('svgStage');
-    const mobileTopo = document.getElementById('mobileTopo');
-    const banner = document.getElementById('traceBanner');
-    const info = TRACE_INFO[currentTrace];
-
-    banner.className = 'trace-banner ' + info.cls;
-    banner.textContent = info[lang];
-
-    const nodes = stage.querySelectorAll('.svg-node');
-    const flows = stage.querySelectorAll('.svg-flow');
-
-    if (currentTrace === 'all') {
-      stage.classList.remove('dim-mode');
-      nodes.forEach(el => el.classList.remove('in-trace'));
-      flows.forEach(el => el.classList.remove('in-trace', 'animated-flow'));
-      if (mobileTopo) {
-        mobileTopo.classList.remove('dim-mode');
-        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.remove('in-trace'));
-      }
-    } else {
-      stage.classList.add('dim-mode');
-      const allowed = TRACE_NODES_MAP[currentTrace] || [];
-      nodes.forEach(el => el.classList.toggle('in-trace', allowed.includes(el.dataset.node)));
-      flows.forEach(el => {
-        const match = el.dataset.flow === currentTrace;
-        el.classList.toggle('in-trace', match);
-        el.classList.toggle('animated-flow', match);
-      });
-      if (mobileTopo) {
-        mobileTopo.classList.add('dim-mode');
-        mobileTopo.querySelectorAll('.mt-card').forEach(el => el.classList.toggle('in-trace', allowed.includes(el.dataset.node)));
-      }
-    }
-  }
-
-  function renderContractDetail() {
-    const lang = getLang();
-    const m = CONTRACT_DATA[currentContract];
-    const label = lang === 'zh' ? '规范契约示意' : 'Contract Pattern';
-
-    document.getElementById('modelDetail').innerHTML = `
-      <div class="md-header">
-        <div class="md-title">${m.name}</div>
-        <span class="md-pill ${m.cat}">${m.badge[lang]}</span>
-      </div>
-      <p class="md-desc">${m.desc[lang]}</p>
-      <div class="md-why">${m.why[lang]}</div>
-      <div class="code-snippet-label" style="margin-top:0; margin-bottom:8px;">${label}</div>
-      <div class="code-snippet">${m.snippet}</div>
-    `;
-  }
-
-  function updateLangButton() {
-    const btn = document.getElementById('langToggle');
-    const lang = getLang();
-    btn.textContent = lang === 'zh' ? 'EN' : '中文';
-    btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
-  }
-
-  function renderAllDynamic() {
-    updateLangButton();
-    renderBA();
-    renderMobileTopo();
-    renderInspector();
-    applyTrace();
-    renderContractDetail();
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-
-    document.getElementById('langToggle').addEventListener('click', function () {
-      const next = getLang() === 'zh' ? 'en' : 'zh';
-      document.documentElement.setAttribute('data-lang', next);
-      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      try { localStorage.setItem('jz-lang', next); } catch (_) {}
-      renderAllDynamic();
-    });
-
-    document.querySelectorAll('#baTabs .tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#baTabs .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentScenario = btn.dataset.scenario;
-        renderBA();
-      });
-    });
-
-    document.querySelectorAll('#traceBtns .trace-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#traceBtns .trace-btn').forEach(b => {
-          b.classList.remove('active-all', 'active-teal', 'active-amber', 'active-blue');
-        });
-        currentTrace = btn.dataset.trace;
-        btn.classList.add('active-' + currentTrace);
-        if (currentTrace === 'amber') currentNode = 'family_data';
-        else if (currentTrace === 'teal') currentNode = 'private_data';
-        else currentNode = 'meta_workspace';
-        syncNodeSelection();
-        applyTrace();
-        renderInspector();
-      });
-    });
-
-    document.querySelectorAll('.svg-node').forEach(node => {
-      const selectNode = () => {
-        currentNode = node.dataset.node;
-        syncNodeSelection();
-        renderInspector();
-      };
-      node.setAttribute('role', 'button');
-      node.setAttribute('tabindex', '0');
-      node.addEventListener('click', selectNode);
-      node.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          selectNode();
-        }
-      });
-    });
-
-    document.querySelectorAll('#tablePicker .tbl-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#tablePicker .tbl-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentContract = btn.dataset.table;
-        renderContractDetail();
-      });
-    });
-
-    renderAllDynamic();
-  });
-</script>
 </body>
 </html>

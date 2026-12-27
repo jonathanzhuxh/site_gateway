@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Personal &amp; Family Infrastructure — Jonathan Zhu</title>
-  <meta name="description" content="Everyday life has dozens of small needs no commercial software fits. With AI giving me the hands to build 14 small tools myself, the real lesson was learning to define needs, split, merge, audit, and set standards." />
+  <meta name="description" content="Everyday life has dozens of small needs no commercial software fits. With AI giving me the hands to build 15 small tools myself, the real lesson was learning to define needs, split, merge, audit, and set standards." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Personal &amp; Family Infrastructure — Jonathan Zhu" />
   <meta property="og:description" content="From scattered everyday needs to two tidy suites and clear rules: what building personal and family tools with AI actually taught me." />
-  <meta name="theme-color" content="#2563eb" />
   <link rel="canonical" href="https://jonathanzhuxh.com/projects/life-os/" />
   <meta property="og:url" content="https://jonathanzhuxh.com/projects/life-os/" />
   <meta property="og:image" content="https://jonathanzhuxh.com/assets/avatar.jpg" />
@@ -20,130 +22,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <script src="/assets/case-study.js?v=1"></script>
-  <link rel="stylesheet" href="../../assets/case-study.css?v=3" />
-  <style>
-    :root {
-          --bg:            #f8fafc;
-          --surface:       #ffffff;
-          --surface-muted: #f1f5f9;
-          --border:        #e2e8f0;
-          --border-strong: #cbd5e1;
-          --muted:         #64748b;
-          --body:          #334155;
-          --heading:       #0f172a;
-          --accent:        #2563eb;
-          --accent-hover:  #1d4ed8;
-          --accent-soft:   #eff6ff;
-          --green:         #059669;
-          --green-soft:    #ecfdf5;
-          --amber:         #b45309;
-          --amber-soft:    #fffbeb;
-          --teal:          #0f766e;
-          --teal-soft:     #f0fdfa;
-          --rose:          #e11d48;
-          --rose-soft:     #fff1f2;
-          --shadow-sm:     0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-          --shadow-md:     0 8px 28px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04);
-          --font-display:  'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-sans:     'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
-          --font-mono:     'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-          --header-bg:     rgba(248, 250, 252, 0.92);
-        }
-    body {
-          background: var(--bg);
-          color: var(--body);
-          font-family: var(--font-sans);
-          line-height: 1.85;
-          overflow-x: clip;
-          -webkit-font-smoothing: antialiased;
-        }
-    .glow-top {
-          position: fixed; top: -220px; left: 18%; width: 780px; height: 780px;
-          background: radial-gradient(ellipse, rgba(37, 99, 235, 0.05) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .glow-right {
-          position: fixed; bottom: -10%; right: -10%; width: 600px; height: 600px;
-          background: radial-gradient(ellipse, rgba(15, 118, 110, 0.04) 0%, transparent 65%);
-          pointer-events: none; z-index: 0;
-        }
-    .top-nav {
-          padding: 14px 36px;
-          display: flex; align-items: center; justify-content: space-between; gap: 14px;
-          border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-        }
-    @media (max-width: 820px) {
-          .top-nav { padding: 12px 16px; gap: 8px; flex-wrap: nowrap; }
-          .nav-acts { display: none; }
-          .nav-back, .nav-deep, .lang-toggle { min-height: 44px; display: inline-flex; align-items: center; }
-          .nav-right { gap: 8px; }
-          .nav-deep { padding: 6px 12px; }
-          .mobile-subnav {
-            display: flex; flex-wrap: nowrap; align-items: center; gap: 8px;
-            padding: 8px 16px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; background: var(--header-bg); border-bottom: 1px solid var(--border);
-          }
-          .mobile-subnav::-webkit-scrollbar { display: none; }
-          .subnav-pill {
-            flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-            min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px;
-            background: var(--surface); color: var(--body); text-decoration: none;
-            font-size: 13.5px; font-weight: 500; line-height: 1.3; white-space: nowrap;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-          }
-          .subnav-pill:hover { color: var(--heading); background: var(--surface-muted); }
-          .subnav-pill.active, .subnav-pill.active:hover {
-            background: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600;
-          }
-        }
-    .lang-toggle {
-          background: var(--surface); border: 1px solid var(--border);
-          border-radius: 999px; padding: 6px 13px; color: var(--body);
-          font-family: var(--font-sans); font-size: 12px; font-weight: 600;
-          cursor: pointer; box-shadow: var(--shadow-sm); transition: all 0.2s;
-        }
-    @media (max-width: 640px) { .page { padding: 0 18px 80px; } }
-    .story-hero { padding: 68px 0 76px; border-bottom: 1px solid var(--border); max-width: 860px; }
-    @media (max-width: 820px) { .story-hero { padding: 40px 0 56px; } }
-    .hero-eyebrow {
-          font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-          letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-          margin-bottom: 18px; display: flex; align-items: center; gap: 12px;
-        }
-    .hero-eyebrow::after {
-          content: ''; width: 56px; height: 1px;
-          background: linear-gradient(to right, rgba(37, 99, 235, 0.5), transparent);
-        }
-    .hero-title {
-          font-family: var(--font-display);
-          font-size: clamp(2.2rem, 5.2vw, 3.45rem);
-          font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
-          color: var(--heading); margin-bottom: 22px;
-        }
-    .hero-subtitle { font-size: 18px; line-height: 1.8; color: var(--body); max-width: 720px; }
-    @media (max-width: 820px) { .act { scroll-margin-top: 136px; } }
-    @media (max-width: 860px) {
-          .act { grid-template-columns: 1fr; gap: 28px; padding: 60px 0; }
-          .act.reverse .act-copy, .act.reverse .act-art { order: initial; }
-        }
-    .act-tag.teal  { background: var(--teal-soft); color: #0f766e; }
-    .act-title {
-          font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.15rem);
-          font-weight: 800; color: var(--heading); line-height: 1.2; letter-spacing: -0.025em;
-          margin-bottom: 18px;
-        }
-    .thought-quote.teal  { border-left-color: var(--teal); }
-    .art-toggle-btn.active-teal  { background: var(--teal-soft); border-color: #5eead4; color: #0f766e; }
-    .art-toggle-btn.active-amber { background: var(--amber-soft); border-color: #fbbf24; color: #92400e; }
-    footer { text-align: center; padding: 48px 0 24px; font-size: 12.5px; color: var(--muted); }
-    @media (prefers-reduced-motion: reduce) {
-          .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-        }
-  </style>
+  <script src="/assets/case-study.js?v=2"></script>
+  <script defer src="./story.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/case-study-base.css?v=1" />
 </head>
-<body>
+<body class="story-page theme-life-os">
 
 <div class="glow-top"></div>
 <div class="glow-right"></div>
@@ -170,7 +53,7 @@
         <span class="i18n-en">⚙️ Architecture →</span>
         <span class="i18n-zh">⚙️ 架构与规范 →</span>
       </a>
-      <button id="langToggle" class="lang-toggle" aria-label="Switch language">中文</button>
+      <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">中文</button>
     </div>
   </nav>
 
@@ -246,7 +129,7 @@
           <text x="325" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">Career &amp; Reading</text>
           <text x="325" y="169" text-anchor="middle" font-size="9.5" fill="#be123c">Rewriting CVs · Noisy news feeds</text>
           <text x="220" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">After Building Fast Came the Real Question:</text>
-          <text x="220" y="249" text-anchor="middle" font-size="10.2" fill="#475569">How do 14 small tools stay light, clear, and easy to live with?</text>
+          <text x="220" y="249" text-anchor="middle" font-size="10.2" fill="#475569">How do 15 small tools stay light, clear, and easy to live with?</text>
         </g>
         <g class="i18n-zh">
           <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1">生活里零碎却真实的小需求</text>
@@ -259,7 +142,7 @@
           <text x="325" y="151" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">求职底稿与简报</text>
           <text x="325" y="169" text-anchor="middle" font-size="9.5" fill="#be123c">改简历太累 · 资讯里全是噪音</text>
           <text x="220" y="229" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">做出来之后，真正的难题才出现：</text>
-          <text x="220" y="249" text-anchor="middle" font-size="10.2" fill="#475569">怎么让 14 个小工具不越用越乱，反而越用越省心？</text>
+          <text x="220" y="249" text-anchor="middle" font-size="10.2" fill="#475569">怎么让 15 个小工具不越用越乱，反而越用越省心？</text>
         </g>
       </svg>
     </div>
@@ -337,10 +220,10 @@
 
     <div class="act-art">
       <div class="art-toggle-row">
-        <button class="art-toggle-btn active-teal" id="btnDomPrivate">
-          <span class="i18n-en">Private Suite (5 Modules)</span><span class="i18n-zh">Private Suite（5 个个人模块）</span>
+        <button class="art-toggle-btn active-teal" id="btnDomPrivate" type="button">
+          <span class="i18n-en">Private Suite (6 Modules)</span><span class="i18n-zh">Private Suite（6 个个人模块）</span>
         </button>
-        <button class="art-toggle-btn" id="btnDomFamily">
+        <button class="art-toggle-btn" id="btnDomFamily" type="button">
           <span class="i18n-en">Family Suite (9 Modules)</span><span class="i18n-zh">Family Suite（9 个家庭模块）</span>
         </button>
       </div>
@@ -356,8 +239,8 @@
         <span class="i18n-zh">拆分是为了不乱，合并是为了不散；再用定期审计，把积灰的多余设计砍掉。</span>
       </h2>
       <p>
-        <span class="i18n-en">Splitting without gathering creates a pile of tiny links. So I pulled everything into two clean suites — <strong>Family Suite</strong> (9 modules) for home and <strong>Private Suite</strong> (5 production modules) for myself — with shared sign-in, settings, layout habits, and sync maintained in one place. Low-frequency items used only a few times a year, like our child's schooling plan, were downgraded from standalone apps into a single attachment inside <strong>Tasks</strong>. One fewer app to maintain means one fewer thing on my mind.</span>
-        <span class="i18n-zh">只会拆、不会收，最后一定会变成一堆零碎小工具，光找入口就烦。于是我反过来做“收口”：入口合并成两个干净的 <strong>Suite</strong>，不管在手机还是电脑上，打开固定入口就能找到全部 14 个常用模块；登录、设置、排版习惯和同步方式合到同一处共用，改一处全部一起变好；一年只翻几次的低频需求——比如孩子的升学规划——不再单独养一个应用，直接并回 <strong>Tasks</strong> 里当成一个附件。</span>
+        <span class="i18n-en">Splitting without gathering creates a pile of tiny links. So I pulled everything into two clean suites — <strong>Family Suite</strong> (9 modules) for home and <strong>Private Suite</strong> (6 modules, including Sandbox) for myself — with shared sign-in, settings, layout habits, and sync maintained in one place. Low-frequency items used only a few times a year, like our child's schooling plan, were downgraded from standalone apps into a single attachment inside <strong>Tasks</strong>. One fewer app to maintain means one fewer thing on my mind.</span>
+        <span class="i18n-zh">只会拆、不会收，最后一定会变成一堆零碎小工具，光找入口就烦。于是我反过来做“收口”：入口合并成两个干净的 <strong>Suite</strong>，不管在手机还是电脑上，打开固定入口就能找到全部 15 个模块；登录、设置、排版习惯和同步方式合到同一处共用，改一处全部一起变好；一年只翻几次的低频需求——比如孩子的升学规划——不再单独养一个应用，直接并回 <strong>Tasks</strong> 里当成一个附件。</span>
       </p>
       <p>
         <span class="i18n-en">Even then, just like a lived-in home gathers dust, tools grow extra buttons and outdated rules over time. Every so often I stop and audit everything from top to bottom: remove homepage numbers nobody looks at, strip out clever-looking but tiring detours, and retire stale entry points. Having the nerve to cut something you spent effort building often matters more than adding another feature.</span>
@@ -377,8 +260,8 @@
         <rect x="24" y="178" width="392" height="88" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
         <g class="i18n-en">
           <text x="24" y="30" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1.2">CONSOLIDATE INTO 2 SUITES · PRUNE REGULARLY</text>
-          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Merge What Should Live Together (14 Production Modules)</text>
-          <text x="42" y="96" font-size="10" fill="#1e40af">• 2 Fixed Homes: Family Suite (9) &amp; Private Suite (5)</text>
+          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">Merge What Should Live Together (15 Modules: 9 + 6)</text>
+          <text x="42" y="96" font-size="10" fill="#1e40af">• 2 Fixed Homes: Family Suite (9) &amp; Private Suite (6, incl. Sandbox)</text>
           <text x="42" y="116" font-size="10" fill="#1e40af">• 1 Shared Base: Sign-in, settings, layout &amp; sync edited once</text>
           <text x="42" y="136" font-size="10" fill="#1e40af">• Low-Frequency Fold: Schooling plan folded into Tasks as an HTML note</text>
           <text x="220" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">Periodic Audit: Subtract More Than You Add</text>
@@ -387,8 +270,8 @@
         </g>
         <g class="i18n-zh">
           <text x="24" y="30" font-size="11" font-weight="800" fill="#1d4ed8" letter-spacing="1">收口合并成两套 Suite，再定期审计做减法</text>
-          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">三层合并：共 14 个常用生产模块（9 + 5）</text>
-          <text x="42" y="96" font-size="10" fill="#1e40af">• 入口合并：Family Suite（9 个）与 Private Suite（5 个）两个固定家</text>
+          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">三层合并：共 15 个生产模块（9 + 6，含 Sandbox）</text>
+          <text x="42" y="96" font-size="10" fill="#1e40af">• 入口合并：Family Suite（9 个）与 Private Suite（6 个）两个固定家</text>
           <text x="42" y="116" font-size="10" fill="#1e40af">• 公共部分合并：登录、设置、排版习惯和同步方式改一处全生效</text>
           <text x="42" y="136" font-size="10" fill="#1e40af">• 低频功能合并：原升学规划不再单独养应用，并回 Tasks 做附件</text>
           <text x="220" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">定期审计：删掉的东西往往比新加的还多</text>
@@ -411,8 +294,8 @@
         <span class="i18n-zh">前面四步做完，如果不立下规矩，下次再冒出一个新需求，还是会从头乱一遍。统一的页面习惯、统一的命名和记录格式、明确的安全底线（比如公开页面绝不挂私人入口、重要信息默认收起来），还有“定下来的事不再反复折腾”的备忘——这些看不见的规矩，才是整套系统里最值钱的部分。隔了很久再打开，或者换了一个新的 AI 助手帮忙，只要先看看这本“规矩”，很快就能接上轨道。</span>
       </p>
       <p>
-        <span class="i18n-en">Looking back, the everyday troubles from the beginning now have quiet homes: my wife checks what's low on her phone before grocery shopping; card expiries are tracked and clinic details pull up cleanly without handwriting mistakes; our child's dual-city vaccines, height, weight, wishlists, and daily notes stay in one quiet place; and my accounts, memories, career baseline, job prep, and 20:00 evening briefing each sit where they belong.</span>
-        <span class="i18n-zh">回头看，开头那些零碎的小麻烦大多有了着落：老婆买菜前不用靠脑袋回忆，打开手机一眼就能看清家里缺什么；证件和银行卡到期前心里有数，去诊所直接调出记录给对方看，不用再手写抄错；孩子两地的疫苗、身高体重、想吃想玩的心愿和每天的日常，都有了一个安静的地方留下来；自己的账号台账、过往记忆、职业底稿、求职准备和每晚八点整理好的精选简报，也各归其位。</span>
+        <span class="i18n-en">Looking back, the everyday troubles from the beginning now have quiet homes: my wife checks what's low on her phone before grocery shopping; card expiries are tracked and clinic details pull up cleanly without handwriting mistakes; our child's dual-city vaccines, height, weight, wishlists, and daily notes stay in one quiet place; and my accounts, memories, career baseline, job prep, daily evening briefing, and world-building sandbox each sit where they belong.</span>
+        <span class="i18n-zh">回头看，开头那些零碎的小麻烦大多有了着落：老婆买菜前不用靠脑袋回忆，打开手机一眼就能看清家里缺什么；证件和银行卡到期前心里有数，去诊所直接调出记录给对方看，不用再手写抄错；孩子两地的疫苗、身高体重、想吃想玩的心愿和每天的日常，都有了一个安静的地方留下来；自己的账号台账、过往记忆、职业底稿、求职准备、每日精选简报与沙盒工作台，也各归其位。</span>
       </p>
       <div class="thought-quote amber">
         <span class="i18n-en">“AI gives ordinary people unprecedented execution power. Saying clearly what you want, knowing how to split and gather, subtracting regularly, and turning experience into rules — that part still belongs to us.”</span>
@@ -428,7 +311,7 @@
         <rect x="228" y="134" width="188" height="130" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.4"/>
         <g class="i18n-en">
           <text x="24" y="30" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">WRITTEN RULES + QUIET EVERYDAY WINS</text>
-          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">The Invisible Rules (meta_workspace)</text>
+          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">The Invisible Rules (Cross-Model Meta-Workspace)</text>
           <text x="220" y="92" text-anchor="middle" font-size="9.6" fill="#b45309">Consistent screens · Unified data formats · Safety lines</text>
           <text x="220" y="109" text-anchor="middle" font-size="9.4" fill="#92400e">Settled choices stay settled — easy for future me &amp; any AI</text>
           <text x="40" y="160" font-size="11" font-weight="800" fill="#0f172a">At Home</text>
@@ -440,11 +323,11 @@
           <text x="244" y="182" font-size="9.6" fill="#047857">✓ Logins &amp; aliases in order</text>
           <text x="244" y="202" font-size="9.6" fill="#047857">✓ Personal memories archived</text>
           <text x="244" y="222" font-size="9.6" fill="#047857">✓ Stable CV baseline + job prep</text>
-          <text x="244" y="242" font-size="9.6" fill="#047857">✓ Quiet 20:00 evening briefing</text>
+          <text x="244" y="242" font-size="9.6" fill="#047857">✓ Daily brief &amp; sandbox tools</text>
         </g>
         <g class="i18n-zh">
           <text x="24" y="30" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1">规矩立住之后，生活里真正变顺的小事</text>
-          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">看不见的规矩最值钱（meta_workspace）</text>
+          <text x="220" y="72" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">看不见的规矩最值钱（跨模型元工作区）</text>
           <text x="220" y="92" text-anchor="middle" font-size="9.6" fill="#b45309">统一页面习惯 · 统一命名与记录格式 · 公开私人安全底线</text>
           <text x="220" y="109" text-anchor="middle" font-size="9.4" fill="#92400e">定下来的事不再反复折腾，隔多久或换个 AI 都能直接接上</text>
           <text x="40" y="160" font-size="11" font-weight="800" fill="#0f172a">家里变顺的小事</text>
@@ -456,7 +339,7 @@
           <text x="244" y="182" font-size="9.6" fill="#047857">✓ 账号邮箱台账清清楚楚</text>
           <text x="244" y="202" font-size="9.6" fill="#047857">✓ 过往记忆和经历各归其位</text>
           <text x="244" y="222" font-size="9.6" fill="#047857">✓ 职业底稿稳、求职准备活</text>
-          <text x="244" y="242" font-size="9.6" fill="#047857">✓ 每晚 20:00 干净简报不吵闹</text>
+          <text x="244" y="242" font-size="9.6" fill="#047857">✓ 每日简报与沙盒各就各位</text>
         </g>
       </svg>
     </div>
@@ -470,12 +353,12 @@
           <span class="i18n-zh">第二层 · 全局架构与底层规范</span>
         </div>
         <h2 class="bridge-title">
-          <span class="i18n-en">Want to see how the 7 repositories, data formats, and 14 modules fit together?</span>
+          <span class="i18n-en">Want to see how the 7 repositories, data formats, and 15 modules fit together?</span>
           <span class="i18n-zh">如果想看技术细节：7 仓拓扑、数据格式与双 Suite 规范</span>
         </h2>
         <p class="bridge-desc">
-          <span class="i18n-en">Step into Page 2 for the technical map behind Personal &amp; Family Infrastructure: how 14 production modules across Family Suite (9) and Private Suite (5) stay separated, how data files work without a server, and how these habits trace back to earlier banking work.</span>
-          <span class="i18n-zh">欢迎进入第二页——用交互式架构图查看家庭（9 个模块）与个人（5 个生产模块）共计 14 个模块如何分域隔离、零服务器怎么存数据，以及这些工程习惯如何和此前的银行案例一脉相承。</span>
+          <span class="i18n-en">Step into Page 2 for the technical map behind Personal &amp; Family Infrastructure: how 15 modules across Family Suite (9) and Private Suite (6, including Sandbox) stay separated, how data files work without a server, and how these habits trace back to earlier banking work.</span>
+          <span class="i18n-zh">欢迎进入第二页——用交互式架构图查看家庭（9 个模块）与个人（6 个模块，含 Sandbox）共计 15 个模块如何分域隔离、零服务器怎么存数据，以及这些工程习惯如何和此前的银行案例一脉相承。</span>
         </p>
         <a href="./deep-dive.html" class="bridge-btn">
           <span class="i18n-en">Enter Architecture Deep-Dive →</span>
@@ -489,7 +372,7 @@
           <span class="i18n-zh">第二页核心内容</span>
         </div>
         <ul class="bridge-list">
-          <li><span class="bridge-dot"></span><span class="i18n-en">Interactive 7-Repo &amp; 3-Domain Topology (9 + 5 Modules)</span><span class="i18n-zh">可点击 7 仓三域全局拓扑图（9 + 5 共 14 模块）</span></li>
+          <li><span class="bridge-dot"></span><span class="i18n-en">Interactive 7-Repo &amp; 3-Domain Topology (9 + 6 Modules)</span><span class="i18n-zh">可点击 7 仓三域全局拓扑图（9 + 6 共 15 模块）</span></li>
           <li><span class="bridge-dot"></span><span class="i18n-en">Data Contracts (Sharded JSONL SQLite v2 &amp; Markdown)</span><span class="i18n-zh">数据契约先于应用（分片 JSONL 编译 SQLite v2 与纯文本底座）</span></li>
           <li><span class="bridge-dot"></span><span class="i18n-en">Symmetrical Zero-RSA Direct-Repo Security Model</span><span class="i18n-zh">双 Suite 零 RSA 对等直连与单库最小权限隔离矩阵</span></li>
           <li><span class="bridge-dot"></span><span class="i18n-en">Lineage: OD/EL → CRRA → Personal &amp; Family Infrastructure</span><span class="i18n-zh">一脉相承：OD/EL → CRRA → 人生基础设施与家庭基础设施</span></li>
@@ -499,7 +382,7 @@
     </div>
 
     <div class="next-story-bar">
-      <span style="font-size:14px; color:var(--body);">
+      <span class="next-story-note">
         <span class="i18n-en">Want to see where these habits were forged in banking?</span>
         <span class="i18n-zh">想回看这些工程习惯在银行实战中的源头案例？</span>
       </span>
@@ -516,121 +399,5 @@
   <a href="https://jonathanzhuxh.com/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
 </footer>
 
-<script>
-  function getLang() {
-    return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-  }
-
-  let domainMode = 'private';
-
-  function renderDomainVisual() {
-    const lang = getLang();
-    const el = document.getElementById('domainVisual');
-    const bPriv = document.getElementById('btnDomPrivate');
-    const bFam  = document.getElementById('btnDomFamily');
-    bPriv.className = 'art-toggle-btn' + (domainMode === 'private' ? ' active-teal' : '');
-    bFam.className  = 'art-toggle-btn' + (domainMode === 'family'  ? ' active-amber' : '');
-
-    if (domainMode === 'private') {
-      const c = lang === 'zh'
-        ? {
-            title: 'Private Suite · private.jonathanzhuxh.com（个人空间）',
-            sub: '只给自己用 · 5 个生产模块 · 界面与数据彻底分开',
-            apps: 'Accounts · Memory · Resume · Career · Newspaper（每晚 20:00）',
-            dataTitle: '怎么做到不乱也不混',
-            data1: '• 账号与记忆：分散的账号邮箱台账和过往记忆各归其位',
-            data2: '• 底稿与求职拆开：Resume 稳住事实底稿，Career 灵活改投递',
-            data3: '• 晚间简报：每晚 20:00 自动出报，过滤噪音只留关心的内容'
-          }
-        : {
-            title: 'Private Suite · private.jonathanzhuxh.com (Personal)',
-            sub: 'Solo space · 5 production modules · UI separated from data',
-            apps: 'Accounts · Memory · Resume · Career · Newspaper (20:00 SGT)',
-            dataTitle: 'How Each Module Stays Focused',
-            data1: '• Accounts & Memory: Logins, aliases, and life notes in one place',
-            data2: '• Career Split: Stable Resume baseline separate from daily job prep',
-            data3: '• Evening Brief: Noise-free daily briefing generated at 20:00 SGT'
-          };
-      el.innerHTML = `
-        <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
-          <rect width="440" height="245" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
-          <rect x="22" y="20" width="396" height="68" rx="10" fill="#ffffff" stroke="#99f6e4"/>
-          <text x="220" y="45" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f766e">${c.title}</text>
-          <text x="220" y="64" text-anchor="middle" font-size="9.8" fill="#115e59">${c.sub}</text>
-          <text x="220" y="79" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f766e">${c.apps}</text>
-          <rect x="22" y="104" width="396" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="40" y="129" font-size="11.5" font-weight="800" fill="#0f172a">${c.dataTitle}</text>
-          <text x="40" y="154" font-size="9.8" fill="#334155">${c.data1}</text>
-          <text x="40" y="177" font-size="9.8" fill="#334155">${c.data2}</text>
-          <text x="40" y="200" font-size="9.8" font-weight="600" fill="#0f766e">${c.data3}</text>
-        </svg>`;
-    } else {
-      const c = lang === 'zh'
-        ? {
-            title: 'Family Suite · family.jonathanzhuxh.com（家庭空间）',
-            sub: '3 个账号分权（家长 / 孩子）· 9 个平权家庭模块',
-            apps: 'Finance · Storage · Weather · Tasks · Wishlist · Journal · Vault · Contact · Health',
-            dataTitle: '怎么做到一家人顺手共用',
-            data1: '• 各做各的事：找电话进 Contact，看证件进 Vault，不再每次翻保险柜',
-            data2: '• 轻重分明：买菜库存、两地疫苗与心愿单随时查；升学规划并回 Tasks',
-            data3: '• 权限清楚：大人管账本与证件，孩子看天气、写日记、加心愿'
-          }
-        : {
-            title: 'Family Suite · family.jonathanzhuxh.com (Household)',
-            sub: '3 accounts (parent / child) · 9 equal everyday modules',
-            apps: 'Finance · Storage · Weather · Tasks · Wishlist · Journal · Vault · Contact · Health',
-            dataTitle: 'How the Household Shares Cleanly',
-            data1: '• One Job Each: Phone lookup (Contact) split cleanly from IDs (Vault)',
-            data2: '• Light Footprint: Groceries, dual-city vaccines & wishlists; schooling in Tasks',
-            data3: '• Clear Roles: Parents manage bills & IDs; child sees weather, journal & wishes'
-          };
-      el.innerHTML = `
-        <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
-          <rect width="440" height="245" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
-          <rect x="22" y="20" width="396" height="68" rx="10" fill="#ffffff" stroke="#fde68a"/>
-          <text x="220" y="45" text-anchor="middle" font-size="11.6" font-weight="800" fill="#b45309">${c.title}</text>
-          <text x="220" y="64" text-anchor="middle" font-size="9.8" fill="#92400e">${c.sub}</text>
-          <text x="220" y="79" text-anchor="middle" font-size="8.0" font-weight="700" fill="#b45309">${c.apps}</text>
-          <rect x="22" y="104" width="396" height="120" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="40" y="129" font-size="11.5" font-weight="800" fill="#0f172a">${c.dataTitle}</text>
-          <text x="40" y="154" font-size="9.6" fill="#334155">${c.data1}</text>
-          <text x="40" y="177" font-size="9.6" fill="#334155">${c.data2}</text>
-          <text x="40" y="200" font-size="9.6" font-weight="600" fill="#b45309">${c.data3}</text>
-        </svg>`;
-    }
-  }
-
-  function updateLangBtn() {
-    const btn = document.getElementById('langToggle');
-    const l = getLang();
-    btn.textContent = l === 'zh' ? 'EN' : '中文';
-    btn.setAttribute('aria-label', l === 'zh' ? 'Switch to English' : '切换到中文');
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    updateLangBtn();
-    renderDomainVisual();
-
-    document.getElementById('langToggle').addEventListener('click', function () {
-      const next = getLang() === 'zh' ? 'en' : 'zh';
-      document.documentElement.setAttribute('data-lang', next);
-      document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      try { localStorage.setItem('jz-lang', next); } catch (_) {}
-      updateLangBtn();
-      renderDomainVisual();
-    });
-
-    document.getElementById('btnDomPrivate').addEventListener('click', () => { domainMode = 'private'; renderDomainVisual(); });
-    document.getElementById('btnDomFamily').addEventListener('click', () => { domainMode = 'family'; renderDomainVisual(); });
-
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  });
-</script>
 </body>
 </html>

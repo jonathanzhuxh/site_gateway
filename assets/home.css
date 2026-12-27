@@ -140,6 +140,10 @@ body::after {
   user-select: none;
 }
 
+.is-hidden {
+  display: none !important;
+}
+
 .profile-meta {
   display: flex;
   flex-direction: column;
